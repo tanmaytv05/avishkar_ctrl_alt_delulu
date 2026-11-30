@@ -47,5 +47,45 @@
     "liveAuctions": "लाइव नीलामी",
     "voiceChat": "आवाज़ चैट",
     "browseMarketplace": "बाज़ार देखें"
+  },
+  "transactions": {
+    "title": "लेन-देन, चालान और परिवहन",
+    "subtitle": "प्रत्येक स्वीकृत बोली पर स्वचालित रूप से चालान (Invoice) और परिवहन (Shipment) बनता है",
+    "loading": "लेन-देन लोड हो रहे हैं…",
+    "empty": "अभी कोई लेन-देन नहीं है।",
+    "exploreAuctions": "लाइव नीलामी देखें",
+    "farmer": "किसान",
+    "buyer": "खरीदार",
+    "delivery": "डिलीवरी",
+    "accepted": "स्वीकृत",
+    "agreedTotal": "तय कुल राशि",
+    "viewInvoice": "चालान देखें / प्रिंट करें",
+    "payWallet": "वॉलेट से भुगतान करें (सैंडबॉक्स)",
+    "paying": "भुगतान हो रहा है…"
+  },
+  "marketplace": {
+    "title": "कृषि बाज़ार",
+    "subtitle": "पूरे भारत से सीधे किसानों की फसलें देखें",
+    "listCrop": "फसल बेचें",
+    "searchPlaceholder": "फसल, किस्म, जिला खोजें…",
+    "allCrops": "सभी फसलें",
+    "allGrades": "सभी ग्रेड",
+    "resetFilters": "फ़िल्टर रीसेट करें",
+    "quantity": "मात्रा",
+    "expectedPrice": "अपेक्षित मूल्य",
+    "quality": "गुणवत्ता",
+    "minPrice": "न्यूनतम मूल्य",
+    "seller": "विक्रेता",
+    "viewDetails": "विवरण देखें"
+  },
+  "auctions": {
+    "title": "लाइव फसल नीलामी",
+    "subtitle": "स्टॉक-मार्केट जैसी पारदर्शी और रीयल-टाइम बोली प्रक्रिया",
+    "quantity": "मात्रा",
+    "startingPrice": "शुरुआती कीमत",
+    "highestBid": "वर्तमान उच्चतम बोली",
+    "noBids": "अभी कोई बोली नहीं",
+    "totalBids": "कुल बोलियाँ",
+    "enterRoom": "बोली कक्ष में जाएं"
   }
 }

@@ -47,5 +47,45 @@
     "liveAuctions": "Live Auctions",
     "voiceChat": "Voice Chat",
     "browseMarketplace": "Browse Marketplace"
+  },
+  "transactions": {
+    "title": "Transactions, Invoices & Shipments",
+    "subtitle": "Every accepted bid automatically generates an itemized Invoice and Transportation Shipment",
+    "loading": "Loading transactions…",
+    "empty": "No transactions yet.",
+    "exploreAuctions": "Explore Live Auctions",
+    "farmer": "Farmer",
+    "buyer": "Buyer",
+    "delivery": "Delivery",
+    "accepted": "Accepted",
+    "agreedTotal": "Agreed Total",
+    "viewInvoice": "View / Print Invoice",
+    "payWallet": "Pay via Wallet (Sandbox)",
+    "paying": "Paying…"
+  },
+  "marketplace": {
+    "title": "Agricultural Marketplace",
+    "subtitle": "Browse direct farm produce across India",
+    "listCrop": "List Your Crop",
+    "searchPlaceholder": "Search crop, variety, district…",
+    "allCrops": "All Crops",
+    "allGrades": "All Grades",
+    "resetFilters": "Reset Filters",
+    "quantity": "Quantity",
+    "expectedPrice": "Expected Price",
+    "quality": "Quality",
+    "minPrice": "Min Price",
+    "seller": "Seller",
+    "viewDetails": "View Details"
+  },
+  "auctions": {
+    "title": "Live Crop Auctions",
+    "subtitle": "Stock-market-style competitive bidding — transparent, real-time, and farmer-approved",
+    "quantity": "Quantity",
+    "startingPrice": "Starting Price",
+    "highestBid": "Current Highest Bid",
+    "noBids": "No bids yet",
+    "totalBids": "Total Bids",
+    "enterRoom": "Enter Bidding Room"
   }
 }

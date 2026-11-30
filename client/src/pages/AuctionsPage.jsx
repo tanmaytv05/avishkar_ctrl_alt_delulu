@@ -3,6 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiClock, FiTrendingUp, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -16,6 +17,7 @@ const formatTimeLeft = (endTime) => {
 };
 
 export default function AuctionsPage() {
+  const { t } = useTranslation();
   const [auctions, setAuctions] = useState([]);
   const [statusFilter, setStatusFilter] = useState('ACTIVE');
   const [loading, setLoading] = useState(true);
@@ -39,9 +41,9 @@ export default function AuctionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Live Crop Auctions</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('auctions.title')}</h1>
           <p className="text-sm text-gray-500">
-            Stock-market-style competitive bidding — transparent, real-time, and farmer-approved
+            {t('auctions.subtitle')}
           </p>
         </div>
 

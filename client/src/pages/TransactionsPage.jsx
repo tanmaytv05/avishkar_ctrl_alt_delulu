@@ -3,6 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   FiFileText, FiCheckCircle, FiCreditCard, FiTruck,
   FiPrinter, FiX,
@@ -13,6 +14,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function TransactionsPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [payingId, setPayingId] = useState(null);
@@ -62,20 +64,20 @@ export default function TransactionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Transactions, Invoices & Shipments</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('transactions.title')}</h1>
         <p className="text-sm text-gray-500">
-          Every accepted bid automatically generates an itemized Invoice and Transportation Shipment
+          {t('transactions.subtitle')}
         </p>
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-gray-500">Loading transactions…</div>
+        <div className="py-12 text-center text-gray-500">{t('transactions.loading')}</div>
       ) : transactions.length === 0 ? (
         <div className="card py-12 text-center">
           <FiFileText className="mx-auto text-gray-400" size={32} />
-          <p className="mt-3 font-medium text-gray-600">No transactions yet.</p>
+          <p className="mt-3 font-medium text-gray-600">{t('transactions.empty')}</p>
           <Link to="/dashboard/auctions" className="btn-primary mt-4 inline-block text-sm">
-            Explore Live Auctions
+            {t('transactions.exploreAuctions')}
           </Link>
         </div>
       ) : (
@@ -107,16 +109,16 @@ export default function TransactionsPage() {
                   {txn.cropName} — {txn.quantity} {txn.unit}
                 </h3>
                 <p className="text-sm text-gray-600">
-                  Farmer: <strong>{txn.farmer?.name}</strong> · Buyer: <strong>{txn.buyer?.name}</strong>
+                  {t('transactions.farmer')}: <strong>{txn.farmer?.name}</strong> · {t('transactions.buyer')}: <strong>{txn.buyer?.name}</strong>
                 </p>
                 <p className="text-xs text-gray-400">
-                  Delivery: {txn.deliveryTerms} · Accepted {new Date(txn.acceptedAt).toLocaleString('en-IN')}
+                  {t('transactions.delivery')}: {txn.deliveryTerms} · {t('transactions.accepted')} {new Date(txn.acceptedAt).toLocaleString('en-IN')}
                 </p>
               </div>
 
               <div className="text-left sm:text-right space-y-2">
                 <div>
-                  <p className="text-xs text-gray-500">Agreed Total</p>
+                  <p className="text-xs text-gray-500">{t('transactions.agreedTotal')}</p>
                   <p className="text-2xl font-extrabold text-primary-700">
                     ₹{txn.totalAmount.toLocaleString('en-IN')}
                   </p>
@@ -131,7 +133,7 @@ export default function TransactionsPage() {
                     disabled={loadingInvoice}
                     className="btn-secondary inline-flex items-center gap-1.5 text-xs py-1.5 px-3"
                   >
-                    <FiFileText /> View / Print Invoice
+                    <FiFileText /> {t('transactions.viewInvoice')}
                   </button>
 
                   {txn.status === 'PENDING_PAYMENT' &&
@@ -142,7 +144,7 @@ export default function TransactionsPage() {
                         className="btn-primary inline-flex items-center gap-1.5 text-xs py-1.5 px-3"
                       >
                         <FiCreditCard />
-                        {payingId === txn._id ? 'Paying…' : 'Pay via Wallet (Sandbox)'}
+                        {payingId === txn._id ? t('transactions.paying') : t('transactions.payWallet')}
                       </button>
                     )}
                 </div>

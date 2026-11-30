@@ -3,6 +3,7 @@
  */
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiSearch, FiMapPin, FiPlus, FiFilter, FiCheckCircle } from 'react-icons/fi';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -24,6 +25,7 @@ const STATUS_BADGES = {
 
 export default function MarketplacePage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
@@ -74,15 +76,15 @@ export default function MarketplacePage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Agricultural Marketplace</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('marketplace.title')}</h1>
           <p className="text-sm text-gray-500">
-            Browse direct farm produce across India ({pagination.total} listings available)
+            {t('marketplace.subtitle')} ({pagination.total})
           </p>
         </div>
 
         {['farmer', 'fpo', 'admin'].includes(user?.role) && (
           <Link to="/dashboard/listings/new" className="btn-primary inline-flex items-center gap-2 text-sm">
-            <FiPlus /> List Your Crop
+            <FiPlus /> {t('marketplace.listCrop')}
           </Link>
         )}
       </div>
