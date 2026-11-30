@@ -61,9 +61,9 @@ export default function MainLayout() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
-      {/* Sidebar */}
+      {/* Sidebar (collapsible drawer on all screen sizes) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-gradient-to-b from-primary-900 to-primary-800 text-white shadow-xl transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-gradient-to-b from-primary-900 to-primary-800 text-white shadow-xl transition-transform duration-200 ease-in-out ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -73,7 +73,7 @@ export default function MainLayout() {
             <span>🌾</span>
             <span>AgriConnect AI</span>
           </Link>
-          <button className="lg:hidden rounded-lg p-1 hover:bg-white/10" onClick={() => setSidebarOpen(false)}>
+          <button className="rounded-lg p-1 hover:bg-white/10" onClick={() => setSidebarOpen(false)} aria-label="Close menu">
             <FiX size={20} />
           </button>
         </div>
@@ -128,10 +128,10 @@ export default function MainLayout() {
         </div>
       </aside>
 
-      {/* Overlay for mobile sidebar */}
+      {/* Overlay when sidebar is open */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-20 bg-black/40"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -142,7 +142,7 @@ export default function MainLayout() {
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-8">
           <div className="flex items-center gap-3">
             <button
-              className="rounded-lg p-1.5 text-gray-600 hover:bg-gray-100 lg:hidden"
+              className="rounded-lg p-1.5 text-gray-600 hover:bg-gray-100"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
             >
