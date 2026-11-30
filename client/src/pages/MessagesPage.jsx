@@ -86,7 +86,18 @@ export default function MessagesPage() {
     };
   }, [activeConv?._id]);
 
-  const speakText = (content, langCode) => {
+  const speakText = async (content, langCode) => {
+    try {
+      const res = await api.post('/languages/tts', { text: content, languageCode: langCode });
+      if (res.data?.data?.audioBase64) {
+        const audio = new Audio(`data:audio/wav;base64,${res.data.data.audioBase64}`);
+        await audio.play();
+        return;
+      }
+    } catch {
+      // Fall through to browser speechSynthesis
+    }
+
     if (!('speechSynthesis' in window)) {
       toast.error('Speech synthesis is not supported in this browser');
       return;

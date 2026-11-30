@@ -27,6 +27,7 @@ const config = {
 
   // External APIs (keys loaded from env, not hardcoded)
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
+  SARVAM_API_KEY: process.env.SARVAM_API_KEY || '',
   BHASHINI_API_KEY: process.env.BHASHINI_API_KEY || '',
   BHASHINI_USER_ID: process.env.BHASHINI_USER_ID || '',
   RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID || '',

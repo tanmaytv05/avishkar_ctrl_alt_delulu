@@ -4,7 +4,11 @@
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.js';
 import { SCHEDULED_LANGUAGES, DIALECT_FALLBACKS } from './languageRegistry.js';
-import { translateTextService, extractListingIntent } from './bhashini.service.js';
+import {
+  translateTextService,
+  textToSpeechService,
+  extractListingIntent,
+} from './bhashini.service.js';
 
 const router = Router();
 
@@ -47,6 +51,17 @@ router.post('/translate', authenticate, async (req, res, next) => {
       success: true,
       data: result,
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** POST /api/languages/tts – Generate speech audio via Sarvam AI */
+router.post('/tts', authenticate, async (req, res, next) => {
+  try {
+    const { text, languageCode } = req.body;
+    const result = await textToSpeechService({ text, languageCode });
+    res.json({ success: true, data: result });
   } catch (error) {
     next(error);
   }
