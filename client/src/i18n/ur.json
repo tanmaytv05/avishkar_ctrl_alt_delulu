@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "تجارت",
+    "aiVoice": "اے آئی اور وائس",
+    "services": "خدمات اور اکاؤنٹ",
+    "dashboard": "ڈیش بورڈ",
+    "marketplace": "مارکیٹ پلیس",
+    "auctions": "لائیو نیلامی",
+    "marketIntel": "مارکیٹ انٹیل",
+    "aiAssistant": "اے آئی اسسٹنٹ",
+    "messages": "وائس چیٹ",
+    "easyMode": "آسان موڈ",
+    "transactions": "لین دین",
+    "quality": "کوالٹی اور کیو آر",
+    "logistics": "لاجسٹکس",
+    "community": "کمیونٹی",
+    "rewards": "انعامات",
+    "equipment": "سامان کی دکان",
+    "wallet": "خریدار کا والٹ",
+    "disputes": "تنازعات",
+    "admin": "ایڈمن پینل",
+    "profile": "میرا پروفائل",
+    "logout": "لاگ آؤٹ"
+  },
+  "landing": {
+    "login": "لاگ ان",
+    "register": "مفت رجسٹر کریں",
+    "headline1": "ایک قوم۔ کئی زبانیں۔",
+    "headline2": "ایک زرعی مارکیٹ پلیس۔",
+    "startSelling": "فروخت شروع کریں",
+    "startBuying": "خریداری شروع کریں",
+    "whyTitle": "ایگری کنیکٹ اے آئی کیوں؟"
+  },
+  "dashboard": {
+    "welcome": "خوش آمدید",
+    "quickActions": "فوری اقدامات",
+    "myListings": "میری فہرستیں",
+    "activeAuctions": "فعال نیلامی",
+    "estimatedEarnings": "متوقع آمدنی",
+    "rewardPoints": "انعامی پوائنٹس"
+  },
+  "marketplace": {
+    "title": "زرعی مارکیٹ پلیس",
+    "listCrop": "اپنی فصل درج کروائیں",
+    "allCrops": "تمام فصلیں",
+    "allGrades": "تمام درجات",
+    "quantity": "مقدار",
+    "expectedPrice": "متوقع قیمت",
+    "quality": "معیار",
+    "minPrice": "کم سے کم قیمت",
+    "seller": "فروخت کنندہ",
+    "viewDetails": "تفصیلات دیکھیں"
+  },
+  "crops": {
+    "Rice": "چاول",
+    "Wheat": "گندم",
+    "Maize": "مکئی",
+    "Tomato": "ٹماٹر",
+    "Onion": "پیاز",
+    "Cotton": "کپاس",
+    "Sugarcane": "گنا",
+    "Potato": "آلو",
+    "Pulses": "دالیں",
+    "Fruits": "پھل",
+    "Vegetables": "سبزیاں",
+    "Other": "دیگر"
+  },
+  "grades": {
+    "A": "گریڈ اے",
+    "B": "گریڈ بی",
+    "C": "گریڈ سی",
+    "Standard": "معیار",
+    "Organic": "نامیاتی"
+  },
+  "units": {
+    "quintal": "کوئنٹل",
+    "kg": "کلوگرام (kg)",
+    "ton": "ٹن"
+  },
+  "auth": {
+    "loginSubtitle": "اپنے اکاؤنٹ میں لاگ ان کریں",
+    "mobile": "موبائل نمبر",
+    "loginBtn": "لاگ ان",
+    "registerTitle": "ایگری کنیکٹ اے آئی پر رجسٹر کریں",
+    "registerBtn": "مفت رجسٹر کریں۔"
+  }
+}

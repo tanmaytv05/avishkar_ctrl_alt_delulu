@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "تجارت",
+    "aiVoice": "اے آی تہٕ آواز",
+    "services": "خدمات تہٕ کھاتہٕ",
+    "dashboard": "ڈیش بورڈ",
+    "marketplace": "مارکیٹ پلیس",
+    "auctions": "لائیو آکشن",
+    "marketIntel": "مارکیٹ انٹیل",
+    "aiAssistant": "اے آی اسسٹنٹ",
+    "messages": "آواز چیٹ",
+    "easyMode": "آسان موڈ",
+    "transactions": "لین دین",
+    "quality": "کوالٹی تہٕ کیو آر",
+    "logistics": "لاجسٹکس",
+    "community": "کمیونٹی",
+    "rewards": "اِنعام",
+    "equipment": "سامان سٹور",
+    "wallet": "خریدار والٹ",
+    "disputes": "تنازعات",
+    "admin": "ایڈمن پینل",
+    "profile": "میٚژ پروفایل",
+    "logout": "لاگ آؤٹ"
+  },
+  "landing": {
+    "login": "لاگ اِن",
+    "register": "مفت رجسٹر کٔرِو",
+    "headline1": "اَکھ مُلُک۔ واریاہ زبانہٕ۔",
+    "headline2": "اَکھ زرعی مارکیٹ پلیس۔",
+    "startSelling": "فروخت کَرُن شروٗع کٔرِو",
+    "startBuying": "خریٖد کَرُن شروٗع کٔرِو",
+    "whyTitle": "ایگری کنیکٹ اے آی کیٛازِ؟"
+  },
+  "dashboard": {
+    "welcome": "خوٗش آمدیٖد",
+    "quickActions": "تیز کاروٲیی",
+    "myListings": "میٚژ لِسٹِنٛگ",
+    "activeAuctions": "فعال آکشن",
+    "estimatedEarnings": "تخمینہٕ کَرنہٕ آمٕژ کَمٲیی",
+    "rewardPoints": "اِنعام پویِنٛٹ"
+  },
+  "marketplace": {
+    "title": "زٔمیٖنی بازر",
+    "listCrop": "پنُن فصٕل کٔرِو دَرٕج",
+    "allCrops": "سٲرِوٕے فصٕل",
+    "allGrades": "سٲرِوٕے گریڈ",
+    "quantity": "مِقدار",
+    "expectedPrice": "توقع کَرنہٕ آمُت قٲمَت",
+    "quality": "معیار",
+    "minPrice": "کم کھۄتہٕ کم قٲمَت",
+    "seller": "فروخت کَرن وٲلۍ",
+    "viewDetails": "تفصیٖل وُچھِو"
+  },
+  "crops": {
+    "Rice": "توٗمُل",
+    "Wheat": "کَنٕک",
+    "Maize": "مکٲی",
+    "Tomato": "ٹماٹر",
+    "Onion": "پیاز",
+    "Cotton": "کپاس",
+    "Sugarcane": "گنہٕ",
+    "Potato": "آلو",
+    "Pulses": "دال",
+    "Fruits": "پھل",
+    "Vegetables": "سَبزی",
+    "Other": "باقی"
+  },
+  "grades": {
+    "A": "گریڈ اے",
+    "B": "گریڈ بی",
+    "C": "گریڈ سی",
+    "Standard": "معیار",
+    "Organic": "نامیٲتی"
+  },
+  "units": {
+    "quintal": "کوینٹل",
+    "kg": "کِلۄگرام (کِلوگرام)",
+    "ton": "ٹَن"
+  },
+  "auth": {
+    "loginSubtitle": "پنٛنِس کھاتس منٛز لاگ اِن کٔرِو",
+    "mobile": "موبٲیِل نمبر",
+    "loginBtn": "لاگ اِن کٔرِو",
+    "registerTitle": "ایگری کنیکٹ اے آی پٮ۪ٹھ کٔرِو رِجِسٹَر",
+    "registerBtn": "مُفت کٔرِو رِجِسٹَر"
+  }
+}

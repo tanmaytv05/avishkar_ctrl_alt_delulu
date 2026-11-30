@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "व्यापारः",
+    "aiVoice": "कृत्रिमबुद्धिः स्वरश्च",
+    "services": "सेवाः लेखा च",
+    "dashboard": "दशपट्टिका",
+    "marketplace": "विपणनक्षेत्रम्",
+    "auctions": "प्रत्यक्षनीलामी",
+    "marketIntel": "विपण्यं सूचना",
+    "aiAssistant": "कृत्रिमबुद्धि सहायिका",
+    "messages": "स्वरवार्तालापः",
+    "easyMode": "सरलविधिः",
+    "transactions": "व्यवहाराः",
+    "quality": "गुणवत्ता क्यू आर् च",
+    "logistics": "परिवहनम्",
+    "community": "समुदायः",
+    "rewards": "पुरस्काराः",
+    "equipment": "उपकरणभण्डारः",
+    "wallet": "क्रेतृकोषः",
+    "disputes": "विवादाः",
+    "admin": "प्रशासनपटलम्",
+    "profile": "मम रूपरेखा",
+    "logout": "निर्गमनम्"
+  },
+  "landing": {
+    "login": "प्रवेशः",
+    "register": "निःशुल्कं पंजीकरणम्",
+    "headline1": "एकं राष्ट्रम्। बह्व्यः भाषाः।",
+    "headline2": "एकं कृषिविपणिस्थलम्।",
+    "startSelling": "विक्रयणम् आरभ्यताम्",
+    "startBuying": "क्रयणम् आरभ्यताम्",
+    "whyTitle": "कृषिसंयोजनं किमर्थम्?"
+  },
+  "dashboard": {
+    "welcome": "स्वागतम्",
+    "quickActions": "शीघ्रकार्यक्रमाः",
+    "myListings": "मम सूचयः",
+    "activeAuctions": "सक्रियनीलामी",
+    "estimatedEarnings": "अनुमितलाभः",
+    "rewardPoints": "पुरस्कारबिन्दवः"
+  },
+  "marketplace": {
+    "title": "कृषि विपणिः",
+    "listCrop": "स्वस्य सस्यस्य सूचीं कुरु",
+    "allCrops": "सर्वे सस्यानि",
+    "allGrades": "सर्वे श्रेणयः",
+    "quantity": "परिमाणम्",
+    "expectedPrice": "अपेक्षितं मूल्यम्",
+    "quality": "गुणवत्ता",
+    "minPrice": "न्यूनतमं मूल्यम्",
+    "seller": "विक्रेत्री",
+    "viewDetails": "विवरणानि पश्य"
+  },
+  "crops": {
+    "Rice": "तण्डुलः",
+    "Wheat": "गोधूमः",
+    "Maize": "मक्का",
+    "Tomato": "टमाटरः",
+    "Onion": "प्याजः",
+    "Cotton": "कार्पासः",
+    "Sugarcane": "इक्षुः",
+    "Potato": "आलुः",
+    "Pulses": "दालः",
+    "Fruits": "फलानि",
+    "Vegetables": "शाकानि",
+    "Other": "अन्ये"
+  },
+  "grades": {
+    "A": "श्रेणी ए",
+    "B": "श्रेणी बी",
+    "C": "श्रेणी सी",
+    "Standard": "मानकम्",
+    "Organic": "जैविकम्"
+  },
+  "units": {
+    "quintal": "क्विण्टल्",
+    "kg": "किलोग्राम् (kg)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "स्वस्य खाते प्रवेशं कुरु",
+    "mobile": "दूरवाणी संख्या",
+    "loginBtn": "प्रवेशः",
+    "registerTitle": "एग्रीकनेक्ट् ए.आई. मध्ये पंजीकरणं कुरु",
+    "registerBtn": "निःशुल्कं पंजीकरणं कुरु"
+  }
+}

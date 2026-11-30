@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "वेपार",
+    "aiVoice": "ए.आय. आनी आवाज",
+    "services": "सेवा आनी खातें",
+    "dashboard": "डॅशबोर्ड",
+    "marketplace": "बाजारपेठ",
+    "auctions": "थेट निलामी",
+    "marketIntel": "बाजार म्हायती",
+    "aiAssistant": "ए.आय. सहाय्यक",
+    "messages": "आवाज गजाली",
+    "easyMode": "सुलभ पद्दत",
+    "transactions": "वेव्हार",
+    "quality": "गुणवत्ता आनी क्यू.आर.",
+    "logistics": "लॉजिस्टिक्स",
+    "community": "समुदाय",
+    "rewards": "इनामां",
+    "equipment": "उपकरणो दुकानांत",
+    "wallet": "खरेदीदाराचें पाकीट",
+    "disputes": "वाद",
+    "admin": "प्रशासक मंडळ",
+    "profile": "म्हजी प्रोफाइल",
+    "logout": "लॉगआउट"
+  },
+  "landing": {
+    "login": "लॉगिन",
+    "register": "फुकट नोंदणी करात",
+    "headline1": "एक राश्ट्र. जायत्यो भासो.",
+    "headline2": "एक शेतकी बाजारपेठ.",
+    "startSelling": "विकपाक सुरू करात",
+    "startBuying": "खरेदी करपाक सुरू करात",
+    "whyTitle": "ऍग्रीकनेक्ट ए.आय. कित्याक?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत",
+    "quickActions": "बेगीन कृती",
+    "myListings": "म्हजी वळेरी",
+    "activeAuctions": "सक्रीय निलामी",
+    "estimatedEarnings": "अंदाजीत येणावळ",
+    "rewardPoints": "इनाम गूण"
+  },
+  "marketplace": {
+    "title": "कृषी बाजारपेठ",
+    "listCrop": "तुमचें पीक नोंद करात",
+    "allCrops": "सगळीं पिकां",
+    "allGrades": "सगळे ग्रेड",
+    "quantity": "प्रमाण",
+    "expectedPrice": "अपेक्षित दर",
+    "quality": "गुणवत्ता",
+    "minPrice": "उण्यांत उणो दर",
+    "seller": "विक्रेती",
+    "viewDetails": "तपशील पळयात"
+  },
+  "crops": {
+    "Rice": "तांदूळ",
+    "Wheat": "गंव",
+    "Maize": "मको",
+    "Tomato": "टोमॅटो",
+    "Onion": "कांदो",
+    "Cotton": "कापूस",
+    "Sugarcane": "उशी",
+    "Potato": "बटाट",
+    "Pulses": "कडधान्य",
+    "Fruits": "फळां",
+    "Vegetables": "भाजयो",
+    "Other": "हेर"
+  },
+  "grades": {
+    "A": "ग्रेड ए",
+    "B": "ग्रेड बी",
+    "C": "ग्रेड सी",
+    "Standard": "मानक",
+    "Organic": "सेंद्रिय"
+  },
+  "units": {
+    "quintal": "क्विंटल",
+    "kg": "किलोग्रॅम (kg)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "तुमच्या खात्यांत लॉग इन करात",
+    "mobile": "मोबायल नंबर",
+    "loginBtn": "लॉग इन करात",
+    "registerTitle": "एग्रीकनेक्ट ए.आय. चेर नोंदणी करात",
+    "registerBtn": "नोंदणी करात"
+  }
+}

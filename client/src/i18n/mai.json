@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "व्यापार",
+    "aiVoice": "एआई आ आवाज",
+    "services": "सेवा आ खाता",
+    "dashboard": "डैशबोर्ड",
+    "marketplace": "बाजार",
+    "auctions": "लाइव नीलामी",
+    "marketIntel": "बाजार जानकारी",
+    "aiAssistant": "एआई सहायक",
+    "messages": "आवाज चैट",
+    "easyMode": "आसान मोड",
+    "transactions": "लेनदेन",
+    "quality": "गुणवत्ता आ क्यूआर",
+    "logistics": "लॉजिस्टिक्स",
+    "community": "समुदाय",
+    "rewards": "पुरस्कार",
+    "equipment": "उपकरण भंडार",
+    "wallet": "क्रेता वॉलेट",
+    "disputes": "विवाद",
+    "admin": "प्रशासनिक पैनल",
+    "profile": "हमर प्रोफाइल",
+    "logout": "लॉगआउट"
+  },
+  "landing": {
+    "login": "लॉगिन",
+    "register": "मुफ्त पंजीकरण",
+    "headline1": "एक राष्ट्र। बहुत भाषा।",
+    "headline2": "एक कृषि बाजार।",
+    "startSelling": "बेचब शुरू करू",
+    "startBuying": "खरीदब शुरू करू",
+    "whyTitle": "एग्रीकनेक्ट एआई किएक?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत",
+    "quickActions": "त्वरित क्रिया",
+    "myListings": "हमर सूची",
+    "activeAuctions": "सक्रिय नीलामी",
+    "estimatedEarnings": "अनुमानित कमाई",
+    "rewardPoints": "पुरस्कार अंक"
+  },
+  "marketplace": {
+    "title": "कृषि बाजार",
+    "listCrop": "अपन फसलक सूची बनाउ",
+    "allCrops": "सभ फसल",
+    "allGrades": "सभ ग्रेड",
+    "quantity": "मात्रा",
+    "expectedPrice": "अपेक्षित मूल्य",
+    "quality": "गुणवत्ता",
+    "minPrice": "न्यूनतम मूल्य",
+    "seller": "विक्रेता",
+    "viewDetails": "विवरण देखू"
+  },
+  "crops": {
+    "Rice": "चाउर",
+    "Wheat": "गेहूँ",
+    "Maize": "मक्का",
+    "Tomato": "टमाटर",
+    "Onion": "प्याज",
+    "Cotton": "कपास",
+    "Sugarcane": "गन्ना",
+    "Potato": "आलू",
+    "Pulses": "दाल",
+    "Fruits": "फल",
+    "Vegetables": "सब्जी",
+    "Other": "अन्य"
+  },
+  "grades": {
+    "A": "ग्रेड ए",
+    "B": "ग्रेड बी",
+    "C": "ग्रेड सी",
+    "Standard": "मानक",
+    "Organic": "जैविक"
+  },
+  "units": {
+    "quintal": "क्विंटल",
+    "kg": "किलोग्राम (किलो)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "अपन खाता मे लॉग इन करू",
+    "mobile": "मोबाइल नंबर",
+    "loginBtn": "लॉग इन करू",
+    "registerTitle": "एग्रीकनेक्ट एआई पर रजिस्टर करू",
+    "registerBtn": "मुफ्त मे रजिस्टर करू"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "फालांगि",
+    "aiVoice": "ए.आइ. आरो गारां",
+    "services": "मावख'फोर आरो एकाउन्ट",
+    "dashboard": "डेशब'र्ड",
+    "marketplace": "बजार",
+    "auctions": "लाइभ निलाम",
+    "marketIntel": "बजारनि खौरां",
+    "aiAssistant": "ए.आइ. हेफाजाबगिरि",
+    "messages": "गारां सावरायनाय",
+    "easyMode": "इजि मड",
+    "transactions": "लेन-देन",
+    "quality": "गुण आरो किउ.आर.",
+    "logistics": "लजिस्टिक्स",
+    "community": "माहारि",
+    "rewards": "बान्था",
+    "equipment": "आगजुफोरनि द'खा",
+    "wallet": "बायगिरिनि रां थुफि",
+    "disputes": "गोरोबलायै",
+    "admin": "एडमिन पेनेल",
+    "profile": "आंनि प्रफाइल",
+    "logout": "लगआउट"
+  },
+  "landing": {
+    "login": "लगइन",
+    "register": "उदांयै रेजिस्टार खालाम",
+    "headline1": "मोनसे हादोर। गोबां राव।",
+    "headline2": "मोनसे आबादारी बजार।",
+    "startSelling": "फाननो जागाय",
+    "startBuying": "बायनो जागाय",
+    "whyTitle": "एग्रिकनेकट ए.आइ.खौ मानो?"
+  },
+  "dashboard": {
+    "welcome": "खुलुमबाय",
+    "quickActions": "थाबैनो खामानि माव",
+    "myListings": "आंनि फारिलाइफोर",
+    "activeAuctions": "खामानि मावबाय थानाय निलाम",
+    "estimatedEarnings": "अनुमान खालामनाय आय",
+    "rewardPoints": "बान्था पइन्टफोर"
+  },
+  "marketplace": {
+    "title": "आबाद हाथाइ",
+    "listCrop": "नोंनि आबादखौ फारिलाइ खालाम।",
+    "allCrops": "गासैबो आबादफोर",
+    "allGrades": "गासै थाखोफोर",
+    "quantity": "बिबां",
+    "expectedPrice": "मिजिं थिनाय बेसेन",
+    "quality": "गुन",
+    "minPrice": "खमसिन बेसेन",
+    "seller": "फानग्रा",
+    "viewDetails": "गुदि बाथ्राफोरखौ नाय"
+  },
+  "crops": {
+    "Rice": "माइरं",
+    "Wheat": "गम",
+    "Maize": "गम",
+    "Tomato": "टमेट'",
+    "Onion": "सामब्राम गोजा",
+    "Cotton": "खुन",
+    "Sugarcane": "खुसेर",
+    "Potato": "आलु",
+    "Pulses": "दालि",
+    "Fruits": "फिथाइफोर",
+    "Vegetables": "मैगंफोर",
+    "Other": "गुबुन"
+  },
+  "grades": {
+    "A": "ग्रेड ए",
+    "B": "ग्रेड बि",
+    "C": "ग्रेड सि",
+    "Standard": "मानथाखो",
+    "Organic": "जिबआरि"
+  },
+  "units": {
+    "quintal": "क्विन्टल",
+    "kg": "किल'ग्राम (के.जि.)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "नोंथांनि एकाउन्टाव लगइन खालाम।",
+    "mobile": "मबाइल नम्बर",
+    "loginBtn": "ल'गिन",
+    "registerTitle": "एग्रिकनेक्ट ए.आइ. आव रेजिस्टार खालाम।",
+    "registerBtn": "बेसेन नाङै रेबथुम।"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "ᱵᱮᱯᱟᱨ",
+    "aiVoice": "ᱮ ᱟᱭ ᱟᱨ ᱵᱷᱚᱭᱤᱥ",
+    "services": "ᱥᱮᱵᱟ ᱟᱨ ᱮᱠᱟᱣᱩᱱᱴ",
+    "dashboard": "ᱰᱮᱥᱵᱚᱨᱰ",
+    "marketplace": "ᱵᱟᱡᱟᱨ",
+    "auctions": "ᱞᱟᱭᱤᱵᱽ ᱟᱠᱥᱚᱱ",
+    "marketIntel": "ᱵᱟᱡᱟᱨ ᱤᱱᱴᱮᱞ",
+    "aiAssistant": "ᱮ ᱟᱭ ᱮᱥᱤᱥᱴᱮᱱᱴ",
+    "messages": "ᱵᱷᱚᱭᱤᱥ ᱪᱮᱴ",
+    "easyMode": "ᱤᱡᱤ ᱢᱳᱰ",
+    "transactions": "ᱴᱨᱟᱱᱥᱮᱠᱥᱚᱱ",
+    "quality": "ᱠᱣᱟᱞᱤᱴᱤ ᱟᱨ ᱠᱤᱭᱩ ᱟᱨ",
+    "logistics": "ᱞᱚᱡᱤᱥᱴᱤᱠᱥ",
+    "community": "ᱠᱚᱢᱤᱭᱩᱱᱤᱴᱤ",
+    "rewards": "ᱨᱤᱣᱟᱨᱰ",
+    "equipment": "ᱥᱟᱯᱟᱛ ᱫᱳᱠᱟᱱ",
+    "wallet": "ᱠᱤᱨᱤᱧᱤᱭᱟᱹ ᱣᱟᱞᱞᱮᱴ",
+    "disputes": "ᱵᱤᱵᱟᱫ",
+    "admin": "ᱮᱰᱢᱤᱱ ᱯᱮᱱᱮᱞ",
+    "profile": "ᱤᱧᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
+    "logout": "ᱞᱚᱜᱽ ᱟᱣᱩᱴ"
+  },
+  "landing": {
+    "login": "ᱞᱚᱜᱤᱱ",
+    "register": "ᱵᱮᱜᱚᱨ ᱯᱷᱤᱥ ᱨᱮᱡᱤᱥᱴᱟᱨ",
+    "headline1": "ᱢᱤᱫ ᱫᱤᱥᱚᱢ ᱾ ᱟᱭᱢᱟ ᱯᱟᱹᱨᱥᱤ ᱾",
+    "headline2": "ᱢᱤᱫ ᱪᱟᱥᱤ ᱵᱟᱡᱟᱨ ᱾",
+    "startSelling": "ᱟᱹᱠᱷᱨᱤᱧ ᱮᱛᱚᱦᱚᱵᱽ ᱢᱮ",
+    "startBuying": "ᱠᱤᱨᱤᱧ ᱮᱛᱚᱦᱚᱵᱽ ᱢᱮ",
+    "whyTitle": "ᱪᱮᱫᱟᱜ ᱮᱜᱽᱨᱤᱠᱚᱱᱮᱠᱴ ᱮ ᱟᱭ?"
+  },
+  "dashboard": {
+    "welcome": "ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ",
+    "quickActions": "ᱩᱥᱟᱹᱨᱟ ᱠᱟᱹᱢᱤ",
+    "myListings": "ᱤᱧᱟᱜ ᱞᱤᱥᱴᱤᱝ",
+    "activeAuctions": "ᱪᱟᱞᱟᱜ ᱟᱠᱟᱱ ᱟᱠᱥᱚᱱ",
+    "estimatedEarnings": "ᱟᱹᱭ ᱩᱢᱟᱹᱱ ᱟᱨᱡᱟᱣ",
+    "rewardPoints": "ᱨᱤᱣᱟᱨᱰ ᱯᱚᱭᱮᱱᱴ"
+  },
+  "marketplace": {
+    "title": "ᱪᱟᱥ ᱵᱟᱡᱟᱨ",
+    "listCrop": "ᱟᱢᱟᱜ ᱪᱟᱥ ᱥᱩᱪᱤ ᱵᱮᱱᱟᱣ ᱢᱮ",
+    "allCrops": "ᱡᱚᱛᱚ ᱪᱟᱥ",
+    "allGrades": "ᱡᱚᱛᱚ ᱜᱨᱮᱰ",
+    "quantity": "ᱯᱚᱨᱤᱢᱟᱱ",
+    "expectedPrice": "ᱟᱥᱟ ᱟᱠᱟᱱ ᱫᱟᱢ",
+    "quality": "ᱜᱩᱱᱚᱛᱛᱟ",
+    "minPrice": "ᱠᱚᱢ ᱫᱟᱢ",
+    "seller": "ᱟᱹᱠᱷᱨᱤᱧᱤᱡ",
+    "viewDetails": "ᱵᱤᱵᱚᱨᱚᱱ ᱧᱮᱞ ᱢᱮ"
+  },
+  "crops": {
+    "Rice": "ᱪᱟᱣᱞᱮ",
+    "Wheat": "ᱜᱩᱦᱩᱢ",
+    "Maize": "ᱢᱟᱠᱟᱭ",
+    "Tomato": "ᱴᱚᱢᱟᱴᱚ",
+    "Onion": "ᱯᱮᱸᱭᱟᱡᱽ",
+    "Cotton": "ᱛᱩᱞᱟᱹᱢ",
+    "Sugarcane": "ᱟᱸᱠᱷ",
+    "Potato": "ᱟᱹᱞᱩ",
+    "Pulses": "ᱫᱟᱹᱞ",
+    "Fruits": "ᱡᱚᱢᱟᱜ",
+    "Vegetables": "ᱥᱟᱠᱟᱢ",
+    "Other": "ᱮᱴᱟᱜ"
+  },
+  "grades": {
+    "A": "ᱜᱨᱮᱰ ᱮ",
+    "B": "ᱜᱨᱮᱰ ᱵᱤ",
+    "C": "ᱜᱨᱮᱰ ᱥᱤ",
+    "Standard": "ᱢᱟᱯ",
+    "Organic": "ᱚᱨᱜᱮᱱᱤᱠ"
+  },
+  "units": {
+    "quintal": "ᱠᱩᱭᱤᱱᱴᱟᱞ",
+    "kg": "ᱠᱤᱞᱚᱜᱨᱟᱢ (ᱠᱤᱞᱤ)",
+    "ton": "ᱴᱚᱱ"
+  },
+  "auth": {
+    "loginSubtitle": "ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱞᱚᱜᱤᱱ ᱢᱮ",
+    "mobile": "ᱢᱚᱵᱟᱭᱤᱞ ᱱᱚᱢᱵᱚᱨ",
+    "loginBtn": "ᱞᱚᱜᱤᱱ ᱢᱮ",
+    "registerTitle": "ᱮᱜᱽᱨᱤᱠᱚᱱᱮᱠᱴ ᱮ ᱟᱭ ᱨᱮ ᱨᱮᱡᱤᱥᱴᱟᱨ ᱢᱮ",
+    "registerBtn": "ᱵᱮᱜᱚᱨ ᱠᱷᱚᱨᱪᱟ ᱨᱮ ᱨᱮᱡᱤᱥᱴᱟᱨ ᱢᱮ"
+  }
+}

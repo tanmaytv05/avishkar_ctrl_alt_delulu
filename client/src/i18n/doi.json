@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "बपार",
+    "aiVoice": "एआई ते अबाज",
+    "services": "सेवां ते खाता",
+    "dashboard": "डैशबोर्ड",
+    "marketplace": "बाजार",
+    "auctions": "लाइव नलामें",
+    "marketIntel": "बाजार दी जानकारी",
+    "aiAssistant": "एआई सहायक",
+    "messages": "अबाज चैट",
+    "easyMode": "आसान मोड",
+    "transactions": "लेन-देन",
+    "quality": "गुणवत्ता ते क्यूआर",
+    "logistics": "लजिस्टिक्स",
+    "community": "समुदाय",
+    "rewards": "पुरस्कार",
+    "equipment": "उपकरणें दी दुकान",
+    "wallet": "खरीदार दी बटुए",
+    "disputes": "झगड़े",
+    "admin": "प्रशासनिक पैनल",
+    "profile": "मेरी प्रोफाइल",
+    "logout": "लागआउट"
+  },
+  "landing": {
+    "login": "लागइन",
+    "register": "मुफ्त पंजीकरण करोआओ",
+    "headline1": "इक राश्ट्र। मतियां भाशां।",
+    "headline2": "इक खेतीबाड़ी बाजार।",
+    "startSelling": "बिकना शुरू करो",
+    "startBuying": "खरीदना शुरू करो",
+    "whyTitle": "एग्रीकानैक्ट एआई कीऽ?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत",
+    "quickActions": "त्वरित कार्रवाई",
+    "myListings": "मेरी सूची",
+    "activeAuctions": "सक्रिय नलामें",
+    "estimatedEarnings": "अनुमानत कमाई",
+    "rewardPoints": "पुरस्कार अंक"
+  },
+  "marketplace": {
+    "title": "करसानी बजार",
+    "listCrop": "अपनी फसल दी सूची बनाओ",
+    "allCrops": "सभनें फसलें",
+    "allGrades": "सभनें ग्रेडें",
+    "quantity": "मात्रा",
+    "expectedPrice": "अपेक्षत कीमत",
+    "quality": "गुणवत्ता",
+    "minPrice": "घट्टोघट्ट कीमत",
+    "seller": "बिक्रेता",
+    "viewDetails": "विवरण दिक्खो"
+  },
+  "crops": {
+    "Rice": "चौल",
+    "Wheat": "कनक",
+    "Maize": "मक्का",
+    "Tomato": "टमाटर",
+    "Onion": "गंढै",
+    "Cotton": "कपास",
+    "Sugarcane": "गन्ने",
+    "Potato": "आलू",
+    "Pulses": "दाल",
+    "Fruits": "फल",
+    "Vegetables": "सब्जियां",
+    "Other": "होर"
+  },
+  "grades": {
+    "A": "ग्रेड ए",
+    "B": "ग्रेड बी",
+    "C": "ग्रेड सी",
+    "Standard": "मानक",
+    "Organic": "जैवक"
+  },
+  "units": {
+    "quintal": "क्विंटल",
+    "kg": "किलोग्राम (किलो)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "अपने खाते च लागइन करो",
+    "mobile": "मोबाइल नंबर",
+    "loginBtn": "लागइन",
+    "registerTitle": "एग्रीकानैक्ट एआई उप्पर रजिस्टर करो",
+    "registerBtn": "मुफ्त रजिस्टर करो"
+  }
+}

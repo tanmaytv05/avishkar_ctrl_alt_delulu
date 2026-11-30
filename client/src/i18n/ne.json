@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "व्यापार",
+    "aiVoice": "एआई र आवाज",
+    "services": "सेवाहरू र खाता",
+    "dashboard": "ड्यासबोर्ड",
+    "marketplace": "बजार",
+    "auctions": "प्रत्यक्ष लिलामी",
+    "marketIntel": "बजार जानकारी",
+    "aiAssistant": "एआई सहायक",
+    "messages": "आवाज कुराकानी",
+    "easyMode": "सजिलो मोड",
+    "transactions": "लेनदेन",
+    "quality": "गुणस्तर र क्यूआर",
+    "logistics": "लजिस्टिक",
+    "community": "समुदाय",
+    "rewards": "पुरस्कारहरू",
+    "equipment": "उपकरण भण्डार",
+    "wallet": "क्रेताको वालेट",
+    "disputes": "विवादहरू",
+    "admin": "प्रशासनिक प्यानल",
+    "profile": "मेरो प्रोफाइल",
+    "logout": "लगआउट"
+  },
+  "landing": {
+    "login": "लगइन",
+    "register": "नि: शुल्क दर्ता",
+    "headline1": "एक राष्ट्र। धेरै भाषाहरू।",
+    "headline2": "एक कृषि बजार।",
+    "startSelling": "बेच्न सुरु गर्नुहोस्",
+    "startBuying": "किन्न सुरु गर्नुहोस्",
+    "whyTitle": "एग्रीकनेक्ट एआई किन?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत छ",
+    "quickActions": "छिटो कार्यहरू",
+    "myListings": "मेरो सूचीहरू",
+    "activeAuctions": "सक्रिय लिलामीहरू",
+    "estimatedEarnings": "अनुमानित आम्दानी",
+    "rewardPoints": "पुरस्कार अंकहरू"
+  },
+  "marketplace": {
+    "title": "कृषि बजार",
+    "listCrop": "आफ्नो बाली सूचीकृत गर्नुहोस्",
+    "allCrops": "सबै बालीहरू",
+    "allGrades": "सबै ग्रेडहरू",
+    "quantity": "परिमाण",
+    "expectedPrice": "अपेक्षित मूल्य",
+    "quality": "गुणस्तर",
+    "minPrice": "न्यूनतम मूल्य",
+    "seller": "विक्रेता",
+    "viewDetails": "विवरण हेर्नुहोस्"
+  },
+  "crops": {
+    "Rice": "चामल",
+    "Wheat": "गहुँ",
+    "Maize": "मकै",
+    "Tomato": "भर्सो",
+    "Onion": "प्याज",
+    "Cotton": "कपास",
+    "Sugarcane": "उखु",
+    "Potato": "आलु",
+    "Pulses": "दाल",
+    "Fruits": "फलफूल",
+    "Vegetables": "तरकारी",
+    "Other": "अन्य"
+  },
+  "grades": {
+    "A": "ग्रेड ए",
+    "B": "ग्रेड बी",
+    "C": "ग्रेड सी",
+    "Standard": "मानक",
+    "Organic": "जैविक"
+  },
+  "units": {
+    "quintal": "क्विन्टल",
+    "kg": "किलोग्राम (kg)",
+    "ton": "टन"
+  },
+  "auth": {
+    "loginSubtitle": "आफ्नो खातामा लगइन गर्नुहोस्",
+    "mobile": "मोबाइल नम्बर",
+    "loginBtn": "लगइन",
+    "registerTitle": "एग्रीकनेक्ट एआईमा दर्ता गर्नुहोस्",
+    "registerBtn": "नि:शुल्क दर्ता गर्नुहोस्"
+  }
+}

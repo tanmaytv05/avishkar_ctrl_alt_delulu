@@ -12,6 +12,18 @@ import gu from './gu.json';
 import ml from './ml.json';
 import pa from './pa.json';
 import or from './or.json';
+import asLang from './as.json';
+import ur from './ur.json';
+import brx from './brx.json';
+import doi from './doi.json';
+import ks from './ks.json';
+import kok from './kok.json';
+import mai from './mai.json';
+import mni from './mni.json';
+import ne from './ne.json';
+import sa from './sa.json';
+import sat from './sat.json';
+import sd from './sd.json';
 
 i18n
   .use(LanguageDetector)
@@ -29,6 +41,18 @@ i18n
       ml: { translation: ml },
       pa: { translation: pa },
       or: { translation: or },
+      as: { translation: asLang },
+      ur: { translation: ur },
+      brx: { translation: brx },
+      doi: { translation: doi },
+      ks: { translation: ks },
+      kok: { translation: kok },
+      mai: { translation: mai },
+      mni: { translation: mni },
+      ne: { translation: ne },
+      sa: { translation: sa },
+      sat: { translation: sat },
+      sd: { translation: sd },
     },
     fallbackLng: 'en',
     interpolation: { escapeValue: false },

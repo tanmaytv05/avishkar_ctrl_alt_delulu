@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "trading": "লেনদেন",
+    "aiVoice": "এ আই আৰু ভইচ",
+    "services": "সেৱা আৰু একাউণ্ট",
+    "dashboard": "ডেশ্বব'ৰ্ড",
+    "marketplace": "বজাৰ",
+    "auctions": "লাইভ নিলাম",
+    "marketIntel": "বজাৰৰ তথ্য",
+    "aiAssistant": "এ আই সহকাৰী",
+    "messages": "ভইচ চ্যাট",
+    "easyMode": "ইজি মোড",
+    "transactions": "লেনদেন",
+    "quality": "গুণাগুণ আৰু কিউআৰ",
+    "logistics": "লজিষ্টিক",
+    "community": "সমাজ",
+    "rewards": "পুৰস্কাৰ",
+    "equipment": "সঁজুলিৰ দোকান",
+    "wallet": "ক্ৰিতাপৰ ৱালেট",
+    "disputes": "বিবাদ",
+    "admin": "এডমিন পেনেল",
+    "profile": "মোৰ প্ৰফাইল",
+    "logout": "লগআউট"
+  },
+  "landing": {
+    "login": "লগইন",
+    "register": "বিনামূল্যে পঞ্জীয়ন কৰক",
+    "headline1": "এক ৰাষ্ট্ৰ। বহু ভাষা।",
+    "headline2": "এক কৃষি বজাৰ।",
+    "startSelling": "বিক্ৰী আৰম্ভ কৰক",
+    "startBuying": "ক্ৰয় আৰম্ভ কৰক",
+    "whyTitle": "এগ্ৰি কানেক্ট এ আই কিয়?"
+  },
+  "dashboard": {
+    "welcome": "স্বাগতম",
+    "quickActions": "দ্ৰুত কাৰ্যসমূহ",
+    "myListings": "মোৰ তালিকা",
+    "activeAuctions": "সক্ৰিয় নিলাম",
+    "estimatedEarnings": "আনুমানিক উপাৰ্জন",
+    "rewardPoints": "পুৰস্কাৰ পইণ্ট"
+  },
+  "marketplace": {
+    "title": "কৃষি বজাৰ",
+    "listCrop": "আপোনাৰ শস্য তালিকাভুক্ত কৰক",
+    "allCrops": "সকলো শস্য",
+    "allGrades": "সকলো গ্ৰেড",
+    "quantity": "পৰিমাণ",
+    "expectedPrice": "প্ৰত্যাশিত মূল্য",
+    "quality": "গুণাগুণ",
+    "minPrice": "নিম্নতম মূল্য",
+    "seller": "বিক্ৰেতা",
+    "viewDetails": "বিৱৰণ চাওক"
+  },
+  "crops": {
+    "Rice": "চাউল",
+    "Wheat": "ঘেঁহু",
+    "Maize": "ভূঁই-কঁহ",
+    "Tomato": "বিলাহী",
+    "Onion": "পিঁয়াজ",
+    "Cotton": "কপাহ",
+    "Sugarcane": "কুঁহিয়াৰ",
+    "Potato": "আলু",
+    "Pulses": "মাহজাতীয় শস্য",
+    "Fruits": "ফল",
+    "Vegetables": "শাক-পাচলি",
+    "Other": "অন্যান্য"
+  },
+  "grades": {
+    "A": "গ্ৰেড এ",
+    "B": "গ্ৰেড বি",
+    "C": "গ্ৰেড চি",
+    "Standard": "মানক",
+    "Organic": "জৈৱিক"
+  },
+  "units": {
+    "quintal": "কুইণ্টল",
+    "kg": "কিলোগ্ৰাম (কেজি)",
+    "ton": "টন"
+  },
+  "auth": {
+    "loginSubtitle": "আপোনাৰ একাউণ্টত লগইন কৰক",
+    "mobile": "মোবাইল নম্বৰ",
+    "loginBtn": "লগইন",
+    "registerTitle": "এগ্ৰি কানেক্ট এ আইত পঞ্জীয়ন কৰক",
+    "registerBtn": "বিনামূল্যে পঞ্জীয়ন কৰক"
+  }
+}
