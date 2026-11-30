@@ -140,10 +140,19 @@ export default function MainLayout() {
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Top bar */}
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-8">
-          <button className="lg:hidden" onClick={() => setSidebarOpen(true)}>
-            <FiMenu size={22} />
-          </button>
-          <div className="hidden lg:block" />
+          <div className="flex items-center gap-3">
+            <button
+              className="rounded-lg p-1.5 text-gray-600 hover:bg-gray-100 lg:hidden"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open menu"
+            >
+              <FiMenu size={22} />
+            </button>
+            <Link to="/dashboard" className="flex items-center gap-2 text-lg font-bold text-primary-700">
+              <span>🌾</span>
+              <span>AgriConnect AI</span>
+            </Link>
+          </div>
 
           <div className="flex items-center gap-4">
             <select
