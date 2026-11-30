@@ -16,6 +16,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import farmerRoutes from './modules/farmers/farmer.routes.js';
 import buyerRoutes from './modules/buyers/buyer.routes.js';
+import listingRoutes from './modules/listings/listing.routes.js';
 
 const app = express();
 
@@ -60,6 +61,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/farmers', farmerRoutes);
 app.use('/api/buyers', buyerRoutes);
+app.use('/api/listings', listingRoutes);
 // Future routes will be registered here as modules are built:
 // app.use('/api/listings', listingRoutes);
 // app.use('/api/auctions', auctionRoutes);

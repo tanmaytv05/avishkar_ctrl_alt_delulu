@@ -14,6 +14,10 @@ import RegisterPage from './pages/RegisterPage';
 import VerifyOtpPage from './pages/VerifyOtpPage';
 import DashboardPage from './pages/DashboardPage';
 import ProfilePage from './pages/ProfilePage';
+import MarketplacePage from './pages/MarketplacePage';
+import CreateListingPage from './pages/CreateListingPage';
+import ListingDetailPage from './pages/ListingDetailPage';
+import MyListingsPage from './pages/MyListingsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -43,6 +47,10 @@ function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="marketplace" element={<MarketplacePage />} />
+        <Route path="my-listings" element={<MyListingsPage />} />
+        <Route path="listings/new" element={<CreateListingPage />} />
+        <Route path="listings/:id" element={<ListingDetailPage />} />
         {/* Future child routes will be added per module */}
       </Route>
 

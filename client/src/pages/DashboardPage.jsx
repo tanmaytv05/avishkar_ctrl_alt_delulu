@@ -81,24 +81,26 @@ export default function DashboardPage() {
           )}
           {user?.role === 'farmer' && (
             <>
-              <button className="btn-secondary text-sm" disabled>+ List Crop (Phase 2)</button>
+              <Link to="/dashboard/listings/new" className="btn-primary text-sm">+ List Crop</Link>
+              <Link to="/dashboard/my-listings" className="btn-secondary text-sm">My Listings</Link>
+              <Link to="/dashboard/marketplace" className="btn-secondary text-sm">Browse Marketplace</Link>
               <button className="btn-secondary text-sm" disabled>AI Assistant (Phase 4)</button>
             </>
           )}
           {user?.role === 'buyer' && (
             <>
-              <button className="btn-secondary text-sm" disabled>Browse Marketplace (Phase 2)</button>
+              <Link to="/dashboard/marketplace" className="btn-primary text-sm">Browse Marketplace</Link>
               <button className="btn-secondary text-sm" disabled>Add Funds (Phase 6)</button>
             </>
           )}
         </div>
       </div>
 
-      {/* Phase 1 Notice */}
+      {/* Phase 2 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 1 – Profiles & Authentication Active.</strong> You can now verify your mobile via OTP,
-          complete your Farmer/Buyer profile, and configure language & Easy Mode preferences.
+          <strong>Phase 2 – Direct Marketplace Active.</strong> Farmers can publish crop listings, and buyers
+          can search, filter, and atomically reserve produce lots.
         </p>
       </div>
     </div>
