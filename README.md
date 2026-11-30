@@ -111,7 +111,25 @@ Open **http://localhost:5173** in your browser.
 | POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Login |
 | POST | `/api/auth/verify-otp` | Verify OTP |
-| GET | `/api/auth/me` | Get current user (protected) |
+| GET | `/api/listings` | Search & filter crop listings |
+| POST | `/api/auctions/:id/bids` | Place live competitive bid |
+| POST | `/api/auctions/:id/accept-bid` | Accept bid + auto-generate Invoice & Shipment |
+| POST | `/api/ai/chat` | Conversational AI assistant |
+| POST | `/api/languages/translate` | Sarvam AI 22-language translation |
+| GET | `/api/wallet` | Buyer prepaid wallet (Sandbox) |
+| GET | `/api/admin/dashboard` | Admin platform KPIs & moderation |
+
+👉 **Full API & Socket.IO reference:** [docs/API.md](./docs/API.md)
+
+---
+
+## Dataset Sources & Attribution
+
+- **AGMARKNET (Directorate of Marketing & Inspection, Govt. of India):** Reference mandi min/max/modal price structure (`server/src/modules/market-data/marketData.service.js`). Sample demonstration records are explicitly marked `isSampleData: true`.
+- **data.gov.in & e-NAM:** Agricultural market dataset references and MSP procurement agency metadata.
+- **Sarvam AI (`sarvam-translate:v1` & `bulbul:v3`):** Indian-language machine translation and text-to-speech across the 22 constitutionally scheduled languages.
+- **Google Gemini API (`gemini-2.0-flash`):** Optional conversational AI engine (with deterministic grounded fallback).
+- **Razorpay Sandbox:** Payment gateway integration boundary for buyer prepaid wallet demonstration.
 
 ---
 

@@ -18,6 +18,7 @@ export default function EquipmentStorePage() {
   const [cart, setCart] = useState([]);
   const [rewardPoints, setRewardPoints] = useState(0);
   const [usePoints, setUsePoints] = useState(false);
+  const [compareIds, setCompareIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [placing, setPlacing] = useState(false);
 
@@ -59,6 +60,18 @@ export default function EquipmentStorePage() {
   const removeFromCart = (productId) => {
     setCart((prev) => prev.filter((i) => i.product._id !== productId));
   };
+
+  const toggleCompare = (productId) => {
+    setCompareIds((prev) =>
+      prev.includes(productId)
+        ? prev.filter((id) => id !== productId)
+        : prev.length >= 3
+        ? [...prev.slice(1), productId]
+        : [...prev, productId]
+    );
+  };
+
+  const comparedProducts = products.filter((p) => compareIds.includes(p._id));
 
   const subtotal = cart.reduce((s, i) => s + i.product.price * i.quantity, 0);
   const discountTotal = cart.reduce(
@@ -144,12 +157,25 @@ export default function EquipmentStorePage() {
                   <span className="text-lg font-extrabold text-gray-900">
                     ₹{p.price.toLocaleString('en-IN')}
                   </span>
-                  <button
-                    onClick={() => addToCart(p)}
-                    className="btn-primary inline-flex items-center gap-1 text-xs py-2 px-3"
-                  >
-                    <FiPlus /> Add to Cart
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(p._id)}
+                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                        compareIds.includes(p._id)
+                          ? 'border-primary-600 bg-primary-50 text-primary-700'
+                          : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                      }`}
+                    >
+                      {compareIds.includes(p._id) ? '✓ Compare' : 'Compare'}
+                    </button>
+                    <button
+                      onClick={() => addToCart(p)}
+                      className="btn-primary inline-flex items-center gap-1 text-xs py-2 px-3"
+                    >
+                      <FiPlus /> Add to Cart
+                    </button>
+                  </div>
                 </div>
               </div>
             ))
@@ -246,6 +272,50 @@ export default function EquipmentStorePage() {
           )}
         </div>
       </div>
+
+      {/* Product Side-by-Side Comparison */}
+      {comparedProducts.length >= 2 && (
+        <div className="card overflow-x-auto space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-gray-900">Product Comparison ({comparedProducts.length})</h2>
+            <button onClick={() => setCompareIds([])} className="text-xs text-primary-600 hover:underline">
+              Clear Comparison
+            </button>
+          </div>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-200 text-xs uppercase text-gray-500">
+                <th className="py-2 pr-4">Feature</th>
+                {comparedProducts.map((p) => (
+                  <th key={p._id} className="py-2 pr-4">{p.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 text-xs">
+              <tr>
+                <td className="py-2 pr-4 font-semibold">Category</td>
+                {comparedProducts.map((p) => <td key={p._id} className="py-2 pr-4">{p.category}</td>)}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-semibold">MRP</td>
+                {comparedProducts.map((p) => <td key={p._id} className="py-2 pr-4">₹{p.price.toLocaleString('en-IN')}</td>)}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-semibold">Farmer Discount</td>
+                {comparedProducts.map((p) => <td key={p._id} className="py-2 pr-4 text-green-700 font-bold">{p.farmerDiscountPercent}% OFF</td>)}
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-semibold">Effective Price</td>
+                {comparedProducts.map((p) => (
+                  <td key={p._id} className="py-2 pr-4 font-bold text-primary-700">
+                    ₹{Math.round(p.price * (1 - (p.farmerDiscountPercent || 0) / 100)).toLocaleString('en-IN')}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

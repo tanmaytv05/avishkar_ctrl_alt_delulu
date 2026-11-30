@@ -200,4 +200,78 @@ router.get('/transactions', authenticate, authorize('buyer', 'fpo', 'company', '
   }
 });
 
+/** POST /api/wallet/refund – Idempotent refund to buyer wallet for a cancelled/disputed PAID transaction */
+router.post('/refund', authenticate, authorize('buyer', 'fpo', 'company', 'admin'), async (req, res, next) => {
+  try {
+    const { transactionId, reason } = req.body;
+    const cropTxn = await Transaction.findById(transactionId);
+    if (!cropTxn) {
+      return res.status(404).json({ success: false, message: 'Transaction not found' });
+    }
+
+    if (cropTxn.status !== 'PAID') {
+      return res.status(400).json({
+        success: false,
+        message: `Only PAID transactions can be refunded (current status: ${cropTxn.status})`,
+      });
+    }
+
+    const isAllowed = req.user.role === 'admin' || cropTxn.buyer.toString() === req.user.id;
+    if (!isAllowed) {
+      return res.status(403).json({ success: false, message: 'Not authorized to refund this transaction' });
+    }
+
+    const refundKey = `refund-txn-${cropTxn._id}`;
+    const existingRefund = await WalletTransaction.findOne({ idempotencyKey: refundKey });
+    if (existingRefund) {
+      const wallet = await Wallet.findOne({ user: cropTxn.buyer });
+      return res.json({
+        success: true,
+        message: 'Refund already processed (idempotent)',
+        data: { wallet, walletTransaction: existingRefund },
+      });
+    }
+
+    const wallet = await getOrCreateWallet(cropTxn.buyer);
+    const updatedWallet = await Wallet.findOneAndUpdate(
+      { _id: wallet._id },
+      { $inc: { balance: cropTxn.totalAmount } },
+      { new: true }
+    );
+
+    cropTxn.status = 'CANCELLED';
+    await cropTxn.save();
+
+    await Invoice.findOneAndUpdate(
+      { transaction: cropTxn._id },
+      { $set: { status: 'CANCELLED' } }
+    );
+
+    const walletTxn = await WalletTransaction.create({
+      wallet: wallet._id,
+      user: cropTxn.buyer,
+      type: 'REFUND',
+      amount: cropTxn.totalAmount,
+      status: 'SUCCESS',
+      paymentMode: 'WALLET_SANDBOX_REFUND',
+      paymentId: `RFD-${uuidv4().slice(0, 10).toUpperCase()}`,
+      idempotencyKey: refundKey,
+      description: reason || `Refund for cancelled transaction ${cropTxn.transactionCode}`,
+      relatedTransaction: cropTxn._id,
+    });
+
+    res.json({
+      success: true,
+      message: `₹${cropTxn.totalAmount.toLocaleString('en-IN')} refunded to buyer wallet (Sandbox Mode)`,
+      data: {
+        wallet: updatedWallet,
+        walletTransaction: walletTxn,
+        transaction: cropTxn,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default router;

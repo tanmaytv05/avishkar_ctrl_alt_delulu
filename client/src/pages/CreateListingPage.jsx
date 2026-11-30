@@ -36,6 +36,7 @@ export default function CreateListingPage() {
     village: user?.village || '',
     pickupInstructions: '',
     storageConditions: '',
+    imageUrl: '',
   });
 
   const handleChange = (e) => {
@@ -75,6 +76,7 @@ export default function CreateListingPage() {
           village: form.village,
           pickupInstructions: form.pickupInstructions,
         },
+        images: form.imageUrl.trim() ? [form.imageUrl.trim()] : [],
         storageConditions: form.storageConditions,
       };
 
@@ -188,13 +190,24 @@ export default function CreateListingPage() {
               <input type="date" name="harvestDate" value={form.harvestDate} onChange={handleChange} className="input-field mt-1" />
             </div>
           </div>
-          <div className="mt-3">
-            <label className="block text-sm font-medium text-gray-700">Storage Conditions (optional)</label>
-            <input
-              name="storageConditions" value={form.storageConditions} onChange={handleChange}
-              placeholder="e.g. Dry covered warehouse, jute bags"
-              className="input-field mt-1"
-            />
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Storage Conditions (optional)</label>
+              <input
+                name="storageConditions" value={form.storageConditions} onChange={handleChange}
+                placeholder="e.g. Dry covered warehouse, jute bags"
+                className="input-field mt-1"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Crop Photo URL (optional)</label>
+              <input
+                type="url"
+                name="imageUrl" value={form.imageUrl} onChange={handleChange}
+                placeholder="https://example.com/maize.jpg"
+                className="input-field mt-1"
+              />
+            </div>
           </div>
         </div>
 
