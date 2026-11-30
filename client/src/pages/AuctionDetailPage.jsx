@@ -135,7 +135,11 @@ export default function AuctionDetailPage() {
     setSubmitting(true);
     try {
       const res = await api.post(`/auctions/${id}/accept-bid`, { bidId });
-      toast.success(`Deal finalized! Transaction ${res.data.data.transaction.transactionCode}`);
+      const { transaction, invoice, shipment } = res.data.data;
+      toast.success(
+        `Deal finalized! ${transaction.transactionCode} | Invoice ${invoice?.invoiceNumber} | Shipment ${shipment?.shipmentCode}`,
+        { duration: 6000 }
+      );
       await loadAuction();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to accept bid');

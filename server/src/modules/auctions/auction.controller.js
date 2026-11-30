@@ -7,6 +7,7 @@ import Auction from './auction.model.js';
 import Bid from '../bids/bid.model.js';
 import CropListing from '../listings/listing.model.js';
 import Transaction from '../transactions/transaction.model.js';
+import { generateInvoiceAndShipmentForTransaction } from '../transactions/invoice.service.js';
 
 /** POST /api/auctions – Farmer launches an auction for an AVAILABLE listing */
 export const createAuction = async (req, res, next) => {
@@ -387,6 +388,12 @@ export const acceptBid = async (req, res, next) => {
       status: 'PENDING_PAYMENT',
     });
 
+    // Automatically generate Invoice and Transportation Shipment
+    const { invoice, shipment } = await generateInvoiceAndShipmentForTransaction(
+      transaction,
+      auction.listing
+    );
+
     const io = req.app.get('io');
     if (io) {
       io.to(`auction:${auction._id}`).emit('auction:completed', {
@@ -394,15 +401,19 @@ export const acceptBid = async (req, res, next) => {
         winningBidId: bid._id.toString(),
         agreedPricePerUnit: bid.amountPerUnit,
         transactionCode: transaction.transactionCode,
+        invoiceNumber: invoice.invoiceNumber,
+        shipmentCode: shipment.shipmentCode,
       });
     }
 
     res.json({
       success: true,
-      message: 'Bid accepted! Transaction created and lot locked.',
+      message: 'Bid accepted! Transaction, Invoice, and Transportation Shipment generated.',
       data: {
         auction: lockedAuction,
         transaction,
+        invoice,
+        shipment,
       },
     });
   } catch (error) {

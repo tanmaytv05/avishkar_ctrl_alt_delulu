@@ -9,6 +9,7 @@ import { authenticate, authorize } from '../../middleware/auth.js';
 import config from '../../config/env.js';
 import { Wallet, WalletTransaction } from './wallet.model.js';
 import Transaction from '../transactions/transaction.model.js';
+import Invoice from '../transactions/invoice.model.js';
 import { awardPointsIdempotent } from '../rewards/reward.routes.js';
 
 const router = Router();
@@ -147,6 +148,12 @@ router.post('/pay-transaction', authenticate, authorize('buyer', 'fpo', 'company
 
     cropTxn.status = 'PAID';
     await cropTxn.save();
+
+    // Also mark auto-generated Invoice as PAID
+    await Invoice.findOneAndUpdate(
+      { transaction: cropTxn._id },
+      { $set: { status: 'PAID', paidAt: new Date() } }
+    );
 
     const walletTxn = await WalletTransaction.create({
       wallet: wallet._id,
