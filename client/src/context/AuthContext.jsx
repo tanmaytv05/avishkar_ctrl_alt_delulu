@@ -62,6 +62,15 @@ export const AuthProvider = ({ children }) => {
     return res.data;
   }, []);
 
+  const sendOtp = useCallback(async (mobile) => {
+    const res = await api.post('/auth/send-otp', { mobile });
+    return res.data;
+  }, []);
+
+  const updateUser = useCallback((updatedUser) => {
+    setUser((prev) => ({ ...prev, ...updatedUser }));
+  }, []);
+
   const logout = useCallback(() => {
     setUser(null);
     setToken(null);
@@ -87,6 +96,8 @@ export const AuthProvider = ({ children }) => {
     register,
     login,
     verifyOtp,
+    sendOtp,
+    updateUser,
     logout,
     fetchMe,
   };

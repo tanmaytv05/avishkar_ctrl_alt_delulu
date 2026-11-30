@@ -12,6 +12,7 @@ import { useState } from 'react';
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: FiHome },
+  { label: 'My Profile', path: '/dashboard/profile', icon: FiUser },
   // These will be enabled as modules are built:
   // { label: 'Marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
   // { label: 'Auctions', path: '/dashboard/auctions', icon: FiBarChart2 },

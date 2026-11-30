@@ -172,3 +172,66 @@ export const getMe = async (req, res, next) => {
     next(error);
   }
 };
+
+/** POST /api/auth/send-otp – request a fresh OTP for verification or OTP login */
+export const sendOtp = async (req, res, next) => {
+  try {
+    const { mobile } = req.body;
+    const user = await User.findOne({ mobile });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'No account found for this mobile number' });
+    }
+
+    user.otp = config.DEMO_OTP;
+    user.otpExpiry = new Date(Date.now() + config.OTP_EXPIRY_MINUTES * 60 * 1000);
+    await user.save();
+
+    res.json({
+      success: true,
+      message: 'OTP sent successfully (demo mode)',
+      data: {
+        demoOtp: config.NODE_ENV === 'development' ? config.DEMO_OTP : undefined,
+        expiresInMinutes: config.OTP_EXPIRY_MINUTES,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/** PATCH /api/auth/language-preference – update preferred language and accessibility settings */
+export const updateLanguagePreference = async (req, res, next) => {
+  try {
+    const { preferredLanguage, voiceEnabled, autoTranslate, easyMode, audioPlaybackEnabled } = req.body;
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    if (preferredLanguage !== undefined) {
+      user.preferredLanguage = preferredLanguage;
+    }
+
+    const currentSettings = user.languageSettings?.toObject?.() || user.languageSettings || {};
+    user.languageSettings = {
+      ...currentSettings,
+      ...(voiceEnabled !== undefined && { voiceEnabled: Boolean(voiceEnabled) }),
+      ...(autoTranslate !== undefined && { autoTranslate: Boolean(autoTranslate) }),
+      ...(easyMode !== undefined && { easyMode: Boolean(easyMode) }),
+      ...(audioPlaybackEnabled !== undefined && { audioPlaybackEnabled: Boolean(audioPlaybackEnabled) }),
+    };
+
+    await user.save();
+
+    res.json({
+      success: true,
+      message: 'Language preferences updated',
+      data: {
+        preferredLanguage: user.preferredLanguage,
+        languageSettings: user.languageSettings,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};

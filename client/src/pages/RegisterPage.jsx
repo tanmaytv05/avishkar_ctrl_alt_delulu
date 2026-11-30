@@ -58,7 +58,9 @@ export default function RegisterPage() {
       if (res.data?.demoOtp) {
         toast(`Demo OTP: ${res.data.demoOtp}`, { icon: '🔑', duration: 8000 });
       }
-      navigate('/dashboard');
+      navigate('/verify-otp', {
+        state: { mobile: form.mobile, demoOtp: res.data?.demoOtp || '123456' },
+      });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed');
     }

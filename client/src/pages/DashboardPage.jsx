@@ -1,8 +1,9 @@
 /**
  * Dashboard page – role-aware home after login.
  */
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiPackage, FiDollarSign, FiAward, FiUsers, FiTrendingUp, FiShoppingCart } from 'react-icons/fi';
+import { FiPackage, FiDollarSign, FiAward, FiUsers, FiTrendingUp, FiShoppingCart, FiUserCheck, FiAlertCircle } from 'react-icons/fi';
 
 const StatCard = ({ icon: Icon, label, value, color }) => (
   <div className="card flex items-center gap-4">
@@ -70,26 +71,34 @@ export default function DashboardPage() {
       <div className="mt-10">
         <h2 className="text-lg font-semibold text-gray-900">Quick Actions</h2>
         <div className="mt-4 flex flex-wrap gap-3">
+          <Link to="/dashboard/profile" className="btn-primary flex items-center gap-2 text-sm">
+            <FiUserCheck /> Complete Profile ({user?.profileCompletion ?? 0}%)
+          </Link>
+          {!user?.isVerified && (
+            <Link to="/verify-otp" className="btn-accent flex items-center gap-2 text-sm">
+              <FiAlertCircle /> Verify Mobile (OTP)
+            </Link>
+          )}
           {user?.role === 'farmer' && (
             <>
-              <button className="btn-primary text-sm" disabled>+ List Crop (Coming Soon)</button>
-              <button className="btn-secondary text-sm" disabled>AI Assistant (Coming Soon)</button>
+              <button className="btn-secondary text-sm" disabled>+ List Crop (Phase 2)</button>
+              <button className="btn-secondary text-sm" disabled>AI Assistant (Phase 4)</button>
             </>
           )}
           {user?.role === 'buyer' && (
             <>
-              <button className="btn-primary text-sm" disabled>Browse Marketplace (Coming Soon)</button>
-              <button className="btn-secondary text-sm" disabled>Add Funds (Coming Soon)</button>
+              <button className="btn-secondary text-sm" disabled>Browse Marketplace (Phase 2)</button>
+              <button className="btn-secondary text-sm" disabled>Add Funds (Phase 6)</button>
             </>
           )}
         </div>
       </div>
 
-      {/* Phase 0 Notice */}
-      <div className="mt-10 card border-amber-200 bg-amber-50">
-        <p className="text-sm text-amber-800">
-          <strong>Phase 0 – Foundation Complete.</strong> Core project structure, authentication, and dashboards are set up.
-          Marketplace, bidding, AI assistant and other modules will be built in subsequent phases.
+      {/* Phase 1 Notice */}
+      <div className="mt-10 card border-green-200 bg-green-50">
+        <p className="text-sm text-green-800">
+          <strong>Phase 1 – Profiles & Authentication Active.</strong> You can now verify your mobile via OTP,
+          complete your Farmer/Buyer profile, and configure language & Easy Mode preferences.
         </p>
       </div>
     </div>
