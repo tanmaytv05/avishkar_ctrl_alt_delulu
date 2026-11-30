@@ -121,7 +121,7 @@ export default function EquipmentStorePage() {
                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
             }`}
           >
-            {c}
+            {t(`equipmentCategories.${c}`, c)}
           </button>
         ))}
       </div>

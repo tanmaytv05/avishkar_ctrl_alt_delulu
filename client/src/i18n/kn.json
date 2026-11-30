@@ -278,5 +278,94 @@
     "verifyBtn": "OTP ದೃಢೀಕರಿಸಿ",
     "resendOtp": "OTP ಮರುಕಳುಹಿಸಿ",
     "skip": "ಈಗ ಬಿಡಿ →"
+  },
+  "roles": {
+    "farmer": "ರೈತರು",
+    "buyer": "ಖರೀದಿದಾರರು / ವ್ಯಾಪಾರಿಗಳು",
+    "company": "ಕೃಷಿ ಕಂಪನಿ",
+    "fpo": "ಎಫ್ಪಿಒ / ರೈತ ಸಂಘ",
+    "transporter": "ಸಾಗಣೆದಾರರು",
+    "verifier": "ಗುಣಮಟ್ಟ ಪರಿಶೀಲಕರು",
+    "admin": "ನಿರ್ವಾಹಕರು"
+  },
+  "farmingTypes": {
+    "conventional": "ಸಾಂಪ್ರದಾಯಿಕ",
+    "organic": "ಸಾವಯವ",
+    "natural": "ನೈಸರ್ಗಿಕ ಕೃಷಿ",
+    "mixed": "ಮಿಶ್ರ"
+  },
+  "irrigationTypes": {
+    "rainfed": "ಮಳೆ ಆಶ್ರಿತ",
+    "canal": "ಕಾಲುವೆ",
+    "borewell": "ಬೋರ್",
+    "drip": "ಡ್ರಿಪ್",
+    "sprinkler": "ಸಿಂಪರಣೆ",
+    "mixed": "ಮಿಶ್ರ"
+  },
+  "buyerTypes": {
+    "wholesaler": "ಸಗಟು ವ್ಯಾಪಾರಿ",
+    "retailer": "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ",
+    "processor": "ಆಹಾರ ಸಂಸ್ಕರಣೆ",
+    "exporter": "ರಫ್ತುದಾರರು",
+    "fpo": "ಎಫ್ಪಿಒ",
+    "consumer": "ನೇರ ಗ್ರಾಹಕರು"
+  },
+  "deliveryTerms": {
+    "Ex-Farm Pickup": "ಮಾಜಿ-ಫಾರ್ಮ್ ಪಿಕಪ್ (ಖರೀದಿದಾರರ ಸಾರಿಗೆ)",
+    "Mandi Delivery": "ಮಂಡಿ ವಿತರಣೆ",
+    "Shared Transport": "ಹಂಚಿಕೆಯ ಸಾರಿಗೆ"
+  },
+  "disputeCategories": {
+    "QUALITY_MISMATCH": "ಗುಣಮಟ್ಟದ ವ್ಯತ್ಯಾಸ",
+    "QUANTITY_MISMATCH": "ಪ್ರಮಾಣದ ವ್ಯತ್ಯಾಸ",
+    "DELAYED_DELIVERY": "ವಿಳಂಬಿತ ವಿತರಣೆ",
+    "NON_PAYMENT": "ಖರೀದಿದಾರರಿಂದ ಪಾವತಿ ಮಾಡದಿರುವುದು",
+    "PAYMENT_STATUS": "ಪಾವತಿ ಸ್ಥಿತಿ",
+    "OTHER": "ಇತರೆ"
+  },
+  "equipmentCategories": {
+    "All": "ಎಲ್ಲಾ",
+    "Machinery": "ಯಂತ್ರೋಪಕರಣಗಳು",
+    "Tools": "ಉಪಕರಣಗಳು",
+    "Seeds": "ಬೀಜಗಳು",
+    "Fertilizers": "ರಸಗೊಬ್ಬರಗಳು",
+    "Irrigation": "ನೀರಾವರಿ",
+    "Sprayers": "ಸಿಂಪಡಿಸುವ ಯಂತ್ರಗಳು",
+    "Harvesting": "ಕೊಯ್ಲು"
+  },
+  "auctionStatuses": {
+    "ACTIVE": "ಚಾಲ್ತಿಯಲ್ಲಿರುವ",
+    "COMPLETED": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "SCHEDULED": "ನಿಗದಿತ"
+  },
+  "states": {
+    "Andhra Pradesh": "ಆಂಧ್ರ ಪ್ರದೇಶ",
+    "Arunachal Pradesh": "ಅರುಣಾಚಲ ಪ್ರದೇಶ",
+    "Assam": "ಅಸ್ಸಾಂ",
+    "Bihar": "ಬಿಹಾರ",
+    "Chhattisgarh": "ಛತ್ತೀಸ್‌ಗಢ",
+    "Goa": "ಗೋವಾ",
+    "Gujarat": "ಗುಜರಾತ್",
+    "Haryana": "ಹರಿಯಾಣ",
+    "Himachal Pradesh": "ಹಿಮಾಚಲ ಪ್ರದೇಶ",
+    "Jharkhand": "ಜಾರ್ಖಂಡ್",
+    "Karnataka": "ಕರ್ನಾಟಕ",
+    "Kerala": "ಕೇರಳ",
+    "Madhya Pradesh": "ಮಧ್ಯ ಪ್ರದೇಶ",
+    "Maharashtra": "ಮಹಾರಾಷ್ಟ್ರ",
+    "Manipur": "ಮಣಿಪುರ",
+    "Meghalaya": "ಮೇಘಾಲಯ",
+    "Mizoram": "ಮಿಜೋರಾಂ",
+    "Nagaland": "ನಾಗಾಲ್ಯಾಂಡ್",
+    "Odisha": "ಒಡಿಶಾ",
+    "Punjab": "ಪಂಜಾಬ್",
+    "Rajasthan": "ರಾಜಸ್ಥಾನ",
+    "Sikkim": "ಸಿಕ್ಕಿಂ",
+    "Tamil Nadu": "ತಮಿಳುನಾಡು",
+    "Telangana": "ತೆಲಂಗಾಣ",
+    "Tripura": "ತ್ರಿಪುರ",
+    "Uttar Pradesh": "ಉತ್ತರ ಪ್ರದೇಶ",
+    "Uttarakhand": "ಉತ್ತರಾಖಂಡ್",
+    "West Bengal": "ಪಶ್ಚಿಮ ಬಂಗಾಳ"
   }
 }

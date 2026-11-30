@@ -95,60 +95,60 @@ export default function RegisterPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700">{t('auth.iAmA')}</label>
             <select name="role" value={form.role} onChange={handleChange} className="input-field mt-1">
-              <option value="farmer">Farmer</option>
-              <option value="buyer">Buyer / Trader</option>
-              <option value="company">Agricultural Company</option>
-              <option value="fpo">FPO / Farmer Organization</option>
-              <option value="transporter">Transporter</option>
+              <option value="farmer">{t('roles.farmer')}</option>
+              <option value="buyer">{t('roles.buyer')}</option>
+              <option value="company">{t('roles.company')}</option>
+              <option value="fpo">{t('roles.fpo')}</option>
+              <option value="transporter">{t('roles.transporter')}</option>
             </select>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-gray-700">Full Name</label>
+              <label className="block text-sm font-medium text-gray-700">{t('auth.fullName')}</label>
               <input name="name" value={form.name} onChange={handleChange} required className="input-field mt-1" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">Mobile Number</label>
+              <label className="block text-sm font-medium text-gray-700">{t('auth.mobile')}</label>
               <input
                 type="tel" name="mobile" value={form.mobile} onChange={handleChange}
-                maxLength={10} required placeholder="10-digit mobile" className="input-field mt-1"
+                maxLength={10} required placeholder={t('auth.mobilePlaceholder')} className="input-field mt-1"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700">Password (optional)</label>
+            <label className="block text-sm font-medium text-gray-700">{t('auth.passwordOptional')}</label>
             <input type="password" name="password" value={form.password} onChange={handleChange} className="input-field mt-1" />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700">State</label>
+              <label className="block text-sm font-medium text-gray-700">{t('auth.state')}</label>
               <select name="state" value={form.state} onChange={handleChange} className="input-field mt-1">
-                <option value="">Select</option>
-                {INDIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
+                <option value="">{t('auth.state')}</option>
+                {INDIAN_STATES.map((s) => <option key={s} value={s}>{t(`states.${s}`, s)}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">District</label>
+              <label className="block text-sm font-medium text-gray-700">{t('auth.district')}</label>
               <input name="district" value={form.district} onChange={handleChange} className="input-field mt-1" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">Village</label>
+              <label className="block text-sm font-medium text-gray-700">{t('auth.village')}</label>
               <input name="village" value={form.village} onChange={handleChange} className="input-field mt-1" />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700">Preferred Language</label>
+            <label className="block text-sm font-medium text-gray-700">{t('auth.preferredLanguage')}</label>
             <select name="preferredLanguage" value={form.preferredLanguage} onChange={handleChange} className="input-field mt-1">
               {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
             </select>
           </div>
 
           <button type="submit" disabled={loading} className="btn-primary w-full mt-2">
-            {loading ? 'Registering…' : 'Register Free'}
+            {loading ? t('auth.registering') : t('auth.registerBtn')}
           </button>
         </form>
 

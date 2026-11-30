@@ -278,5 +278,94 @@
     "verifyBtn": "Verify OTP",
     "resendOtp": "Resend OTP",
     "skip": "Skip for now →"
+  },
+  "roles": {
+    "farmer": "Farmer",
+    "buyer": "Buyer / Trader",
+    "company": "Agricultural Company",
+    "fpo": "FPO / Farmer Organization",
+    "transporter": "Transporter",
+    "verifier": "Quality Verifier",
+    "admin": "Administrator"
+  },
+  "farmingTypes": {
+    "conventional": "Conventional",
+    "organic": "Organic",
+    "natural": "Natural Farming",
+    "mixed": "Mixed"
+  },
+  "irrigationTypes": {
+    "rainfed": "Rainfed",
+    "canal": "Canal",
+    "borewell": "Borewell",
+    "drip": "Drip",
+    "sprinkler": "Sprinkler",
+    "mixed": "Mixed"
+  },
+  "buyerTypes": {
+    "wholesaler": "Wholesaler",
+    "retailer": "Retailer",
+    "processor": "Food Processor",
+    "exporter": "Exporter",
+    "fpo": "FPO",
+    "consumer": "Direct Consumer"
+  },
+  "deliveryTerms": {
+    "Ex-Farm Pickup": "Ex-Farm Pickup (Buyer Transport)",
+    "Mandi Delivery": "Mandi Delivery",
+    "Shared Transport": "Shared Transport"
+  },
+  "disputeCategories": {
+    "QUALITY_MISMATCH": "Quality Difference",
+    "QUANTITY_MISMATCH": "Quantity Difference",
+    "DELAYED_DELIVERY": "Delayed Delivery",
+    "NON_PAYMENT": "Buyer Non-Payment",
+    "PAYMENT_STATUS": "Payment Status",
+    "OTHER": "Other"
+  },
+  "equipmentCategories": {
+    "All": "All",
+    "Machinery": "Machinery",
+    "Tools": "Tools",
+    "Seeds": "Seeds",
+    "Fertilizers": "Fertilizers",
+    "Irrigation": "Irrigation",
+    "Sprayers": "Sprayers",
+    "Harvesting": "Harvesting"
+  },
+  "auctionStatuses": {
+    "ACTIVE": "ACTIVE",
+    "COMPLETED": "COMPLETED",
+    "SCHEDULED": "SCHEDULED"
+  },
+  "states": {
+    "Andhra Pradesh": "Andhra Pradesh",
+    "Arunachal Pradesh": "Arunachal Pradesh",
+    "Assam": "Assam",
+    "Bihar": "Bihar",
+    "Chhattisgarh": "Chhattisgarh",
+    "Goa": "Goa",
+    "Gujarat": "Gujarat",
+    "Haryana": "Haryana",
+    "Himachal Pradesh": "Himachal Pradesh",
+    "Jharkhand": "Jharkhand",
+    "Karnataka": "Karnataka",
+    "Kerala": "Kerala",
+    "Madhya Pradesh": "Madhya Pradesh",
+    "Maharashtra": "Maharashtra",
+    "Manipur": "Manipur",
+    "Meghalaya": "Meghalaya",
+    "Mizoram": "Mizoram",
+    "Nagaland": "Nagaland",
+    "Odisha": "Odisha",
+    "Punjab": "Punjab",
+    "Rajasthan": "Rajasthan",
+    "Sikkim": "Sikkim",
+    "Tamil Nadu": "Tamil Nadu",
+    "Telangana": "Telangana",
+    "Tripura": "Tripura",
+    "Uttar Pradesh": "Uttar Pradesh",
+    "Uttarakhand": "Uttarakhand",
+    "West Bengal": "West Bengal"
   }
 }

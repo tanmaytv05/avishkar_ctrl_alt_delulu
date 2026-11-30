@@ -4,6 +4,7 @@
  */
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   FiArrowLeft, FiClock, FiTrendingUp, FiCheckCircle,
   FiXCircle, FiAward, FiUsers,
@@ -16,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 export default function AuctionDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
+  const { t } = useTranslation();
 
   const [auction, setAuction] = useState(null);
   const [bids, setBids] = useState([]);
@@ -360,9 +362,9 @@ export default function AuctionDetailPage() {
                     onChange={(e) => setDeliveryTerms(e.target.value)}
                     className="input-field mt-1"
                   >
-                    <option value="Ex-Farm Pickup">Ex-Farm Pickup (Buyer Transport)</option>
-                    <option value="Mandi Delivery">Mandi Delivery</option>
-                    <option value="Shared Transport">Shared Transport</option>
+                    <option value="Ex-Farm Pickup">{t('deliveryTerms.Ex-Farm Pickup')}</option>
+                    <option value="Mandi Delivery">{t('deliveryTerms.Mandi Delivery')}</option>
+                    <option value="Shared Transport">{t('deliveryTerms.Shared Transport')}</option>
                   </select>
                 </div>
 

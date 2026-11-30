@@ -91,12 +91,12 @@ export default function DisputesPage() {
               onChange={(e) => setForm({ ...form, category: e.target.value })}
               className="input-field mt-1 text-sm"
             >
-              <option value="QUALITY_MISMATCH">Quality Difference</option>
-              <option value="QUANTITY_MISMATCH">Quantity Difference</option>
-              <option value="DELAYED_DELIVERY">Delayed Delivery</option>
-              <option value="NON_PAYMENT">Buyer Non-Payment</option>
-              <option value="PAYMENT_STATUS">Payment Status</option>
-              <option value="OTHER">Other</option>
+              <option value="QUALITY_MISMATCH">{t('disputeCategories.QUALITY_MISMATCH')}</option>
+              <option value="QUANTITY_MISMATCH">{t('disputeCategories.QUANTITY_MISMATCH')}</option>
+              <option value="DELAYED_DELIVERY">{t('disputeCategories.DELAYED_DELIVERY')}</option>
+              <option value="NON_PAYMENT">{t('disputeCategories.NON_PAYMENT')}</option>
+              <option value="PAYMENT_STATUS">{t('disputeCategories.PAYMENT_STATUS')}</option>
+              <option value="OTHER">{t('disputeCategories.OTHER')}</option>
             </select>
           </div>
         </div>

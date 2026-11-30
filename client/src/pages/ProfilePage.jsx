@@ -281,9 +281,9 @@ export default function ProfilePage() {
             <div>
               <label className="block text-sm font-medium text-gray-700">State</label>
               <select name="state" value={form.state} onChange={handleChange} className="input-field mt-1">
-                <option value="">Select State</option>
+                <option value="">{t('auth.state')}</option>
                 {INDIAN_STATES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>{t(`states.${s}`, s)}</option>
                 ))}
               </select>
             </div>
@@ -321,21 +321,21 @@ export default function ProfilePage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700">Farming Type</label>
                 <select name="farmingType" value={form.farmingType} onChange={handleChange} className="input-field mt-1">
-                  <option value="conventional">Conventional</option>
-                  <option value="organic">Organic</option>
-                  <option value="natural">Natural Farming</option>
-                  <option value="mixed">Mixed</option>
+                  <option value="conventional">{t('farmingTypes.conventional')}</option>
+                  <option value="organic">{t('farmingTypes.organic')}</option>
+                  <option value="natural">{t('farmingTypes.natural')}</option>
+                  <option value="mixed">{t('farmingTypes.mixed')}</option>
                 </select>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700">Irrigation Type</label>
                 <select name="irrigationType" value={form.irrigationType} onChange={handleChange} className="input-field mt-1">
-                  <option value="rainfed">Rainfed</option>
-                  <option value="canal">Canal</option>
-                  <option value="borewell">Borewell</option>
-                  <option value="drip">Drip</option>
-                  <option value="sprinkler">Sprinkler</option>
-                  <option value="mixed">Mixed</option>
+                  <option value="rainfed">{t('irrigationTypes.rainfed')}</option>
+                  <option value="canal">{t('irrigationTypes.canal')}</option>
+                  <option value="borewell">{t('irrigationTypes.borewell')}</option>
+                  <option value="drip">{t('irrigationTypes.drip')}</option>
+                  <option value="sprinkler">{t('irrigationTypes.sprinkler')}</option>
+                  <option value="mixed">{t('irrigationTypes.mixed')}</option>
                 </select>
               </div>
             </div>
@@ -407,12 +407,12 @@ export default function ProfilePage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700">Buyer Type</label>
                 <select name="buyerType" value={form.buyerType} onChange={handleChange} className="input-field mt-1">
-                  <option value="wholesaler">Wholesaler</option>
-                  <option value="retailer">Retailer</option>
-                  <option value="processor">Food Processor</option>
-                  <option value="exporter">Exporter</option>
-                  <option value="fpo">FPO</option>
-                  <option value="consumer">Direct Consumer</option>
+                  <option value="wholesaler">{t('buyerTypes.wholesaler')}</option>
+                  <option value="retailer">{t('buyerTypes.retailer')}</option>
+                  <option value="processor">{t('buyerTypes.processor')}</option>
+                  <option value="exporter">{t('buyerTypes.exporter')}</option>
+                  <option value="fpo">{t('buyerTypes.fpo')}</option>
+                  <option value="consumer">{t('buyerTypes.consumer')}</option>
                 </select>
               </div>
               <div>

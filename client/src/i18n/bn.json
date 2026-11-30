@@ -22,24 +22,71 @@
     "profile": "আমার প্রোফাইল",
     "logout": "লগ আউট"
   },
-  "landing": {
-    "login": "লগইন",
-    "register": "বিনামূল্যে নিবন্ধন",
-    "headline1": "এক দেশ। বহু ভাষা।",
-    "headline2": "এক কৃষি বাজার।",
-    "startSelling": "বিক্রি শুরু করুন",
-    "startBuying": "কেনাকাটা শুরু করুন",
-    "whyTitle": "কেন AgriConnect AI?"
-  },
   "dashboard": {
     "welcome": "স্বাগতম",
-    "quickActions": "দ্রুত পদক্ষেপ"
+    "farmerSubtitle": "আপনার ফসল পরিচালনা করুন, লাইভ বিড দেখুন এবং আয় ট্র্যাক করুন।",
+    "buyerSubtitle": "নতুন ফসল আবিষ্কার করুন, বিড দিন এবং অর্ডার পরিচালনা করুন।",
+    "adminSubtitle": "প্ল্যাটফর্মের কার্যকলাপ নিরীক্ষণ করুন এবং ব্যবহারকারীদের পরিচালনা করুন।",
+    "otherSubtitle": "আপনার এগ্রিকানেক্ট এআই ড্যাশবোর্ড।",
+    "myListings": "আমার তালিকা",
+    "activeAuctions": "সক্রিয় নিলাম",
+    "estimatedEarnings": "আনুমানিক আয়",
+    "rewardPoints": "পুরস্কার পয়েন্ট",
+    "myBids": "আমার বিড",
+    "wonAuctions": "জয়ী নিলাম",
+    "walletBalance": "ওয়ালেট ব্যালেন্স",
+    "totalUsers": "মোট ব্যবহারকারী",
+    "activeListings": "সক্রিয় তালিকা",
+    "transactions": "লেনদেন",
+    "totalBids": "মোট বিড",
+    "quickActions": "দ্রুত পদক্ষেপ",
+    "completeProfile": "সম্পূর্ণ প্রোফাইল",
+    "verifyOtp": "মোবাইল যাচাই করুন (ওটিপি)",
+    "easyMode": "সহজ মোড",
+    "listCrop": "+ ফসলের তালিকা",
+    "liveAuctions": "সক্রিয় নিলাম",
+    "voiceChat": "ভয়েস চ্যাট",
+    "browseMarketplace": "মার্কেটপ্লেস ব্রাউজ করুন"
+  },
+  "transactions": {
+    "title": "লেনদেন, চালান ও শিপমেন্ট",
+    "subtitle": "প্রত্যেক গৃহীত বিড স্বয়ংক্রিয়ভাবে একটি আইটেমাইজড চালান এবং পরিবহন চালান তৈরি করে",
+    "loading": "লেনদেন লোড হচ্ছে...",
+    "empty": "এখনো কোনো লেনদেন হয়নি।",
+    "exploreAuctions": "সরাসরি নিলাম দেখুন",
+    "farmer": "কৃষক",
+    "buyer": "ক্রেতা",
+    "delivery": "ডেলিভারি",
+    "accepted": "গ্রহণযোগ্য",
+    "agreedTotal": "সম্মত মোট",
+    "viewInvoice": "ইনভয়েস দেখুন / প্রিন্ট করুন",
+    "payWallet": "ওয়ালেট (স্যান্ডবক্স) এর মাধ্যমে পরিশোধ করুন",
+    "paying": "পরিশোধ করা হচ্ছে..."
   },
   "marketplace": {
     "title": "কৃষি বাজার",
+    "subtitle": "সারা ভারত জুড়ে সরাসরি খামারজাত পণ্য দেখুন",
     "listCrop": "ফসল যোগ করুন",
+    "searchPlaceholder": "ফসল, জাত, জেলা... অনুসন্ধান করুন",
     "allCrops": "সব ফসল",
-    "allGrades": "সব গ্রেড"
+    "allGrades": "সব গ্রেড",
+    "statePlaceholder": "রাজ্য (যেমন কর্ণাটক)",
+    "sortNewest": "সর্বশেষ আগে",
+    "sortPriceAsc": "দাম: কম থেকে বেশি",
+    "sortPriceDesc": "দাম: বেশি থেকে কম",
+    "sortQtyDesc": "পরিমাণ: বেশি থেকে কম",
+    "maxPriceLabel": "সর্বোচ্চ প্রত্যাশিত দাম (₹/ইউনিট):",
+    "any": "যেকোনো",
+    "resetFilters": "ফিল্টার রিসেট করুন",
+    "loading": "ফসল তালিকা লোড হচ্ছে...",
+    "emptyTitle": "আপনার অনুসন্ধানের সাথে কোনো ফসলের তালিকা মেলে না।",
+    "emptySubtitle": "ফিল্টার ক্লিয়ার করার চেষ্টা করুন অথবা শীঘ্রই আবার চেষ্টা করুন।",
+    "quantity": "পরিমাণ",
+    "expectedPrice": "প্রত্যাশিত দাম",
+    "quality": "গুণমান",
+    "minPrice": "সর্বনিম্ন মূল্য",
+    "seller": "বিক্রেতা",
+    "viewDetails": "বিস্তারিত দেখুন"
   },
   "crops": {
     "Rice": "ধান / চাল",
@@ -66,5 +113,259 @@
     "quintal": "কুইন্টাল",
     "kg": "কেজি",
     "ton": "টন"
+  },
+  "auctions": {
+    "title": "সরাসরি শস্য নিলাম",
+    "subtitle": "শেয়ার-বাজার-শৈলীর প্রতিযোগিতামূলক বিডিং — স্বচ্ছ, রিয়েল-টাইম এবং কৃষক-অনুমোদিত",
+    "quantity": "পরিমাণ",
+    "startingPrice": "শুরুর দাম",
+    "highestBid": "বর্তমান সর্বোচ্চ দর",
+    "noBids": "এখনো কোনো দর নেই",
+    "totalBids": "মোট দর",
+    "enterRoom": "বিডিং রুমে প্রবেশ করুন"
+  },
+  "easyMode": {
+    "title": "কৃষক সহজ মোড",
+    "subtitle": "বড় বোতাম এবং ভয়েস-ফার্স্ট ট্রেডিং",
+    "listenGuide": "শুনুন নির্দেশাবলী",
+    "checkBids": "সরাসরি দর দেখুন",
+    "marketPrices": "বাজার মূল্য",
+    "talkBuyer": "ক্রেতার সাথে কথা বলুন",
+    "voiceListingTitle": "আপনার ভয়েস ব্যবহার করে শস্য তালিকাভুক্ত করুন",
+    "tapSpeak": "ট্যাপ করুন এবং বলুন",
+    "listening": "শুনছি...",
+    "extract": "এক্সট্রাক্ট",
+    "confirmPublish": "নিশ্চিত করুন এবং শস্য তালিকা প্রকাশ করুন"
+  },
+  "marketIntel": {
+    "title": "এআই মার্কেট ইন্টেলিজেন্স",
+    "subtitle": "সরকারি এমএসপি, মান্ডি রেফারেন্স মূল্য এবং লাইভ এগ্রিকনাক্ট এআই ক্রেতার বিড তুলনা করুন",
+    "mspTitle": "সরকারি এমএসপি রেফারেন্স",
+    "mandiTitle": "মান্ডি মোদাল রেফারেন্স",
+    "topBidTitle": "এগ্রিকনাক্ট এআই-এর সর্বোচ্চ দর",
+    "comparisonTitle": "বাজার-বুদ্ধি দাম তুলনা"
+  },
+  "aiAssistant": {
+    "title": "এআই কৃষি সহায়িকা ও নেট-রিটার্ন উপদেষ্টা",
+    "subtitle": "সরাসরি এগ্রিকনাক্ট এআই-এর তালিকা, দরপত্র এবং রেফারেন্স মান্ডি মূল্যের উপর ভিত্তি করে তৈরি।",
+    "chatTitle": "এগ্রিকনাক্ট এআই চ্যাট",
+    "netReturnTitle": "নেট-রিটার্ন এবং ক্রেতা মেলানোর ইঞ্জিন",
+    "calculateBtn": "নিট রিটার্ন গণনা করুন এবং ক্রেতাদের সাথে মেলান।",
+    "send": "প্রেরণ করুন"
+  },
+  "messages": {
+    "title": "রিয়েল-টাইম বহুভাষিক ও ভয়েস চ্যাট",
+    "subtitle": "ভারতীয় রাজ্যগুলির মধ্যে যোগাযোগ করুন — কন্নড় ↔ হিন্দি ↔ ইংরেজি মূল + অনূদিত প্রদর্শন সহ",
+    "activeChats": "সক্রিয় চ্যাটসমূহ",
+    "startNew": "নতুন চ্যাট শুরু করুন",
+    "send": "প্রেরণ করুন"
+  },
+  "quality": {
+    "title": "গুণমান যাচাইকরণ ও ডিজিটাল লট ট্র্যাকিং",
+    "subtitle": "কৃষক-ঘোষিত এবং যাচাইকারী-পরিমাপকৃত গুণমানকে আলাদা করুন, সাথে থাকবে স্বতন্ত্র লট আইডি।",
+    "verifyBtn": "লট রিপোর্ট যাচাই করুন",
+    "reportsTitle": "ডিজিটাল লট রিপোর্ট"
+  },
+  "logistics": {
+    "title": "লজিস্টিকস ও পরিবহন",
+    "subtitle": "পিকআপ, পরিবহনের মূল্য এবং মাইলফলক-ভিত্তিক চালানের ট্র্যাকিং সমন্বিত করুন।",
+    "scheduleTitle": "নতুন চালান নির্ধারণ করুন",
+    "scheduleBtn": "শিপমেন্টের সময়সূচী তৈরি করুন",
+    "yourShipments": "আপনার চালানসমূহ"
+  },
+  "community": {
+    "title": "আন্তঃ-রাজ্য কৃষক সম্প্রদায়",
+    "subtitle": "Connect across Karnataka, Rajasthan, Maharashtra & all India — translate posts to your language",
+    "groupsTitle": "Farmer Groups",
+    "postBtn": "Post to Group"
+  },
+  "rewards": {
+    "title": "Rewards & Loyalty Points",
+    "subtitle": "Earn points for completing profiles, listing crops, and closing sales",
+    "redeemBtn": "Redeem in Equipment Store",
+    "available": "Available Points",
+    "earned": "Total Earned",
+    "redeemed": "Total Redeemed",
+    "ledger": "Reward Ledger"
+  },
+  "equipment": {
+    "title": "Agricultural Equipment & Inputs Store",
+    "subtitle": "Tools, seeds, sprayers & irrigation kits — redeem your loyalty points for extra discounts",
+    "addToCart": "Add to Cart",
+    "placeOrder": "Place Order"
+  },
+  "wallet": {
+    "title": "Buyer Prepaid Wallet (Sandbox)",
+    "subtitle": "Manage simulated funds for crop auction settlements",
+    "balanceLabel": "Available Sandbox Balance",
+    "addFundsTitle": "Add Sandbox Funds",
+    "addFundsBtn": "Add Funds (Sandbox)",
+    "ledgerTitle": "Wallet Transaction Ledger"
+  },
+  "disputes": {
+    "title": "Dispute Resolution Center",
+    "subtitle": "Report quantity, quality, delivery, or payment issues for human administrator review",
+    "raiseTitle": "Raise a Dispute",
+    "submitBtn": "Submit Dispute",
+    "yourDisputes": "Your Submitted Disputes"
+  },
+  "admin": {
+    "title": "Administrator Dashboard",
+    "subtitle": "Platform-wide monitoring, verification, disputes & trust review",
+    "scanBtn": "Run Rule-Based Fraud Scan"
+  },
+  "profile": {
+    "completion": "Profile Completion",
+    "personalTitle": "Personal & Location Details",
+    "farmingTitle": "Farming Information",
+    "businessTitle": "Business & Procurement Details",
+    "languageTitle": "Language & Voice Accessibility",
+    "saveBtn": "Save Profile"
+  },
+  "createListing": {
+    "title": "List Agricultural Produce",
+    "subtitle": "Publish your crop lot directly to verified buyers across India",
+    "publishBtn": "Publish Listing"
+  },
+  "myListings": {
+    "title": "My Crop Listings",
+    "subtitle": "Manage your produce lots and track reservations",
+    "addBtn": "+ List New Crop"
+  },
+  "landing": {
+    "login": "লগইন",
+    "register": "বিনামূল্যে নিবন্ধন",
+    "headline1": "এক দেশ। বহু ভাষা।",
+    "headline2": "এক কৃষি বাজার।",
+    "startSelling": "বিক্রি শুরু করুন",
+    "startBuying": "কেনাকাটা শুরু করুন",
+    "heroDesc": "Sell your crops directly to buyers across India through transparent competitive bidding. Communicate in your own language. Get AI-powered market insights. Earn rewards.",
+    "whyTitle": "কেন AgriConnect AI?",
+    "f1Title": "Live Bidding",
+    "f1Desc": "Stock-market-style competitive bidding for your crops.",
+    "f2Title": "22 Languages",
+    "f2Desc": "Trade in your language – Kannada, Hindi, Tamil, Telugu and more.",
+    "f3Title": "Voice First",
+    "f3Desc": "List crops and trade using voice commands in your language.",
+    "f4Title": "Transparent & Secure",
+    "f4Desc": "Compare bids, net returns and choose the best buyer.",
+    "footer": "AgriConnect AI. Built for Indian Farmers."
+  },
+  "auth": {
+    "loginSubtitle": "Login to your account",
+    "mobile": "Mobile Number",
+    "mobilePlaceholder": "Enter 10-digit mobile",
+    "passwordOptional": "Password (optional)",
+    "passwordPlaceholder": "Enter password",
+    "otpHint": "Leave blank for OTP-only login",
+    "loginBtn": "Login",
+    "loggingIn": "Logging in…",
+    "noAccount": "Don't have an account?",
+    "registerTitle": "Register on AgriConnect AI",
+    "registerSubtitle": "Free registration for farmers",
+    "iAmA": "I am a",
+    "fullName": "Full Name",
+    "state": "State",
+    "district": "District",
+    "village": "Village",
+    "preferredLanguage": "Preferred Language",
+    "registerBtn": "Register Free",
+    "registering": "Registering…",
+    "haveAccount": "Already have an account?",
+    "verifyTitle": "Verify Mobile Number",
+    "verifySubtitle": "Enter the 6-digit OTP to verify your AgriConnect AI account",
+    "otpCode": "OTP Code",
+    "verifyBtn": "Verify OTP",
+    "resendOtp": "Resend OTP",
+    "skip": "Skip for now →"
+  },
+  "roles": {
+    "farmer": "Farmer",
+    "buyer": "Buyer / Trader",
+    "company": "Agricultural Company",
+    "fpo": "FPO / Farmer Organization",
+    "transporter": "Transporter",
+    "verifier": "Quality Verifier",
+    "admin": "Administrator"
+  },
+  "farmingTypes": {
+    "conventional": "Conventional",
+    "organic": "Organic",
+    "natural": "Natural Farming",
+    "mixed": "Mixed"
+  },
+  "irrigationTypes": {
+    "rainfed": "Rainfed",
+    "canal": "Canal",
+    "borewell": "Borewell",
+    "drip": "Drip",
+    "sprinkler": "Sprinkler",
+    "mixed": "Mixed"
+  },
+  "buyerTypes": {
+    "wholesaler": "Wholesaler",
+    "retailer": "Retailer",
+    "processor": "Food Processor",
+    "exporter": "Exporter",
+    "fpo": "FPO",
+    "consumer": "Direct Consumer"
+  },
+  "deliveryTerms": {
+    "Ex-Farm Pickup": "Ex-Farm Pickup (Buyer Transport)",
+    "Mandi Delivery": "Mandi Delivery",
+    "Shared Transport": "Shared Transport"
+  },
+  "disputeCategories": {
+    "QUALITY_MISMATCH": "Quality Difference",
+    "QUANTITY_MISMATCH": "Quantity Difference",
+    "DELAYED_DELIVERY": "Delayed Delivery",
+    "NON_PAYMENT": "Buyer Non-Payment",
+    "PAYMENT_STATUS": "Payment Status",
+    "OTHER": "Other"
+  },
+  "equipmentCategories": {
+    "All": "All",
+    "Machinery": "Machinery",
+    "Tools": "Tools",
+    "Seeds": "Seeds",
+    "Fertilizers": "Fertilizers",
+    "Irrigation": "Irrigation",
+    "Sprayers": "Sprayers",
+    "Harvesting": "Harvesting"
+  },
+  "auctionStatuses": {
+    "ACTIVE": "ACTIVE",
+    "COMPLETED": "COMPLETED",
+    "SCHEDULED": "SCHEDULED"
+  },
+  "states": {
+    "Andhra Pradesh": "Andhra Pradesh",
+    "Arunachal Pradesh": "Arunachal Pradesh",
+    "Assam": "Assam",
+    "Bihar": "Bihar",
+    "Chhattisgarh": "Chhattisgarh",
+    "Goa": "Goa",
+    "Gujarat": "Gujarat",
+    "Haryana": "Haryana",
+    "Himachal Pradesh": "Himachal Pradesh",
+    "Jharkhand": "Jharkhand",
+    "Karnataka": "Karnataka",
+    "Kerala": "Kerala",
+    "Madhya Pradesh": "Madhya Pradesh",
+    "Maharashtra": "Maharashtra",
+    "Manipur": "Manipur",
+    "Meghalaya": "Meghalaya",
+    "Mizoram": "Mizoram",
+    "Nagaland": "Nagaland",
+    "Odisha": "Odisha",
+    "Punjab": "Punjab",
+    "Rajasthan": "Rajasthan",
+    "Sikkim": "Sikkim",
+    "Tamil Nadu": "Tamil Nadu",
+    "Telangana": "Telangana",
+    "Tripura": "Tripura",
+    "Uttar Pradesh": "Uttar Pradesh",
+    "Uttarakhand": "Uttarakhand",
+    "West Bengal": "West Bengal"
   }
 }
