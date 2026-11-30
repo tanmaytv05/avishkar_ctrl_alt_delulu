@@ -12,7 +12,7 @@ import {
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import api from '../services/api';
+import LanguageSwitcher from '../components/common/LanguageSwitcher';
 
 const navSections = [
   {
@@ -50,20 +50,10 @@ const navSections = [
 ];
 
 export default function MainLayout() {
-  const { user, logout, updateUser } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { t, i18n } = useTranslation();
-
-  const handleLanguageChange = async (newLang) => {
-    await i18n.changeLanguage(newLang);
-    updateUser({ preferredLanguage: newLang });
-    try {
-      await api.patch('/auth/language-preference', { preferredLanguage: newLang });
-    } catch {
-      // Non-blocking: UI language still switches immediately
-    }
-  };
+  const { t } = useTranslation();
 
   const handleLogout = () => {
     logout();
@@ -166,16 +156,7 @@ export default function MainLayout() {
           </div>
 
           <div className="flex items-center gap-4">
-            <select
-              value={i18n.language?.slice(0, 2) || 'en'}
-              onChange={(e) => handleLanguageChange(e.target.value)}
-              className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-medium text-gray-700"
-              aria-label="Interface language"
-            >
-              <option value="en">English</option>
-              <option value="hi">हिन्दी (Hindi)</option>
-              <option value="kn">ಕನ್ನಡ (Kannada)</option>
-            </select>
+            <LanguageSwitcher />
             <span className="text-sm text-gray-600">
               {user?.name} <span className="text-xs capitalize text-gray-400">({user?.role})</span>
             </span>

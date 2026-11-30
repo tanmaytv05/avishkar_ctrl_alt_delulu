@@ -239,5 +239,33 @@
     "headline2": "एक कृषि बाज़ार।",
     "startSelling": "बेचना शुरू करें",
     "startBuying": "खरीदना शुरू करें"
+  },
+  "auth": {
+    "loginSubtitle": "अपने खाते में लॉग इन करें",
+    "mobile": "मोबाइल नंबर",
+    "mobilePlaceholder": "10-अंकीय मोबाइल नंबर दर्ज करें",
+    "passwordOptional": "पासवर्ड (वैकल्पिक)",
+    "passwordPlaceholder": "पासवर्ड दर्ज करें",
+    "otpHint": "केवल OTP लॉग इन के लिए खाली छोड़ें",
+    "loginBtn": "लॉग इन",
+    "loggingIn": "लॉग इन हो रहा है…",
+    "noAccount": "खाता नहीं है?",
+    "registerTitle": "AgriConnect AI पर पंजीकरण करें",
+    "registerSubtitle": "किसानों के लिए मुफ़्त पंजीकरण",
+    "iAmA": "मैं हूँ",
+    "fullName": "पूरा नाम",
+    "state": "राज्य",
+    "district": "जिला",
+    "village": "गाँव",
+    "preferredLanguage": "पसंदीदा भाषा",
+    "registerBtn": "मुफ़्त पंजीकरण",
+    "registering": "पंजीकरण हो रहा है…",
+    "haveAccount": "पहले से खाता है?",
+    "verifyTitle": "मोबाइल नंबर सत्यापित करें",
+    "verifySubtitle": "अपना खाता सत्यापित करने के लिए 6-अंकीय OTP दर्ज करें",
+    "otpCode": "OTP कोड",
+    "verifyBtn": "OTP सत्यापित करें",
+    "resendOtp": "OTP पुनः भेजें",
+    "skip": "अभी छोड़ें →"
   }
 }

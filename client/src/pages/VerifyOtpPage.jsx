@@ -3,12 +3,15 @@
  */
 import { useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import LanguageSwitcher from '../components/common/LanguageSwitcher';
 import toast from 'react-hot-toast';
 import { FiShield, FiCheckCircle } from 'react-icons/fi';
 
 export default function VerifyOtpPage() {
   const { user, verifyOtp, sendOtp } = useAuth();
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -56,15 +59,18 @@ export default function VerifyOtpPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-green-50 px-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-green-50 px-4">
+      <div className="fixed top-4 right-4 z-20">
+        <LanguageSwitcher />
+      </div>
       <div className="w-full max-w-md card">
         <div className="text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600">
             <FiShield size={24} />
           </div>
-          <h1 className="mt-3 text-2xl font-bold text-gray-900">Verify Mobile Number</h1>
+          <h1 className="mt-3 text-2xl font-bold text-gray-900">{t('auth.verifyTitle')}</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Enter the 6-digit OTP to verify your AgriConnect AI account
+            {t('auth.verifySubtitle')}
           </p>
         </div>
 

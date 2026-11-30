@@ -239,5 +239,33 @@
     "headline2": "One Agricultural Marketplace.",
     "startSelling": "Start Selling",
     "startBuying": "Start Buying"
+  },
+  "auth": {
+    "loginSubtitle": "Login to your account",
+    "mobile": "Mobile Number",
+    "mobilePlaceholder": "Enter 10-digit mobile",
+    "passwordOptional": "Password (optional)",
+    "passwordPlaceholder": "Enter password",
+    "otpHint": "Leave blank for OTP-only login",
+    "loginBtn": "Login",
+    "loggingIn": "Logging in…",
+    "noAccount": "Don't have an account?",
+    "registerTitle": "Register on AgriConnect AI",
+    "registerSubtitle": "Free registration for farmers",
+    "iAmA": "I am a",
+    "fullName": "Full Name",
+    "state": "State",
+    "district": "District",
+    "village": "Village",
+    "preferredLanguage": "Preferred Language",
+    "registerBtn": "Register Free",
+    "registering": "Registering…",
+    "haveAccount": "Already have an account?",
+    "verifyTitle": "Verify Mobile Number",
+    "verifySubtitle": "Enter the 6-digit OTP to verify your AgriConnect AI account",
+    "otpCode": "OTP Code",
+    "verifyBtn": "Verify OTP",
+    "resendOtp": "Resend OTP",
+    "skip": "Skip for now →"
   }
 }

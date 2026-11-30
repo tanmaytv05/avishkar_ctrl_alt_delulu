@@ -3,7 +3,9 @@
  */
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import LanguageSwitcher from '../components/common/LanguageSwitcher';
 import toast from 'react-hot-toast';
 
 const INDIAN_STATES = [
@@ -33,6 +35,7 @@ const LANGUAGES = [
 
 export default function RegisterPage() {
   const { register, loading } = useAuth();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const defaultRole = searchParams.get('role') || 'farmer';
@@ -45,10 +48,16 @@ export default function RegisterPage() {
     state: '',
     district: '',
     village: '',
-    preferredLanguage: 'en',
+    preferredLanguage: i18n.language?.slice(0, 2) || 'en',
   });
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (name === 'preferredLanguage' && ['en', 'hi', 'kn'].includes(value)) {
+      i18n.changeLanguage(value);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -67,17 +76,24 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-green-50 px-4 py-8">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-green-50 px-4 py-8">
+      {/* Consistent Top-Right Language Switcher */}
+      <div className="fixed top-4 right-4 z-20">
+        <LanguageSwitcher
+          onLanguageSelect={(lang) => setForm((prev) => ({ ...prev, preferredLanguage: lang }))}
+        />
+      </div>
+
       <div className="w-full max-w-lg card">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-primary-700">🌾 Register on AgriConnect AI</h1>
-          <p className="mt-1 text-sm text-gray-500">Free registration for farmers</p>
+          <h1 className="text-2xl font-bold text-primary-700">🌾 {t('auth.registerTitle')}</h1>
+          <p className="mt-1 text-sm text-gray-500">{t('auth.registerSubtitle')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           {/* Role */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">I am a</label>
+            <label className="block text-sm font-medium text-gray-700">{t('auth.iAmA')}</label>
             <select name="role" value={form.role} onChange={handleChange} className="input-field mt-1">
               <option value="farmer">Farmer</option>
               <option value="buyer">Buyer / Trader</option>

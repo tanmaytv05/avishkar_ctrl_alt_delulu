@@ -239,5 +239,33 @@
     "headline2": "ಒಂದು ಕೃಷಿ ಮಾರುಕಟ್ಟೆ.",
     "startSelling": "ಮಾರಾಟ ಪ್ರಾರಂಭಿಸಿ",
     "startBuying": "ಖರೀದಿ ಪ್ರಾರಂಭಿಸಿ"
+  },
+  "auth": {
+    "loginSubtitle": "ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗಿನ್ ಆಗಿ",
+    "mobile": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "mobilePlaceholder": "10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
+    "passwordOptional": "ಪಾಸ್‌ವರ್ಡ್ (ಐಚ್ಛಿಕ)",
+    "passwordPlaceholder": "ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+    "otpHint": "OTP ಲಾಗಿನ್‌ಗಾಗಿ ಖಾಲಿ ಬಿಡಿ",
+    "loginBtn": "ಲಾಗಿನ್",
+    "loggingIn": "ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ…",
+    "noAccount": "ಖಾತೆ ಇಲ್ಲವೇ?",
+    "registerTitle": "AgriConnect AI ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ",
+    "registerSubtitle": "ರೈತರಿಗೆ ಉಚಿತ ನೋಂದಣಿ",
+    "iAmA": "ನಾನು",
+    "fullName": "ಪೂರ್ಣ ಹೆಸರು",
+    "state": "ರಾಜ್ಯ",
+    "district": "ಜಿಲ್ಲೆ",
+    "village": "ಗ್ರಾಮ",
+    "preferredLanguage": "ಆದ್ಯತೆಯ ಭಾಷೆ",
+    "registerBtn": "ಉಚಿತ ನೋಂದಣಿ",
+    "registering": "ನೋಂದಾಯಿಸಲಾಗುತ್ತಿದೆ…",
+    "haveAccount": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?",
+    "verifyTitle": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ದೃಢೀಕರಿಸಿ",
+    "verifySubtitle": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಲು 6-ಅಂಕಿಯ OTP ನಮೂದಿಸಿ",
+    "otpCode": "OTP ಕೋಡ್",
+    "verifyBtn": "OTP ದೃಢೀಕರಿಸಿ",
+    "resendOtp": "OTP ಮರುಕಳುಹಿಸಿ",
+    "skip": "ಈಗ ಬಿಡಿ →"
   }
 }
