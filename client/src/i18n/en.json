@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "marketplace": "Marketplace",
+    "auctions": "Live Auctions",
+    "marketIntel": "Market Intel",
+    "aiAssistant": "AI Assistant",
+    "messages": "Voice Chat",
+    "easyMode": "Easy Mode",
+    "transactions": "Transactions",
+    "profile": "My Profile",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "listCrop": "+ List Crop",
+    "browseMarketplace": "Browse Marketplace"
+  }
+}

@@ -23,6 +23,8 @@ import AuctionDetailPage from './pages/AuctionDetailPage';
 import TransactionsPage from './pages/TransactionsPage';
 import MarketIntelligencePage from './pages/MarketIntelligencePage';
 import AiAssistantPage from './pages/AiAssistantPage';
+import MessagesPage from './pages/MessagesPage';
+import EasyModePage from './pages/EasyModePage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -61,6 +63,8 @@ function App() {
         <Route path="transactions" element={<TransactionsPage />} />
         <Route path="market-intelligence" element={<MarketIntelligencePage />} />
         <Route path="ai-assistant" element={<AiAssistantPage />} />
+        <Route path="messages" element={<MessagesPage />} />
+        <Route path="easy-mode" element={<EasyModePage />} />
         {/* Future child routes will be added per module */}
       </Route>
 

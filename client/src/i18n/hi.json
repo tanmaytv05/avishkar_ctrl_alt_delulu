@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "marketplace": "बाज़ार",
+    "auctions": "लाइव नीलामी",
+    "marketIntel": "मंडी भाव",
+    "aiAssistant": "AI सहायक",
+    "messages": "आवाज़ चैट",
+    "easyMode": "आसान मोड",
+    "transactions": "लेन-देन",
+    "profile": "मेरी प्रोफ़ाइल",
+    "logout": "लॉग आउट"
+  },
+  "dashboard": {
+    "welcome": "नमस्ते",
+    "listCrop": "+ फसल बेचें",
+    "browseMarketplace": "फसलें देखें"
+  }
+}

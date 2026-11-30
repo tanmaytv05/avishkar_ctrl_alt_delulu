@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "marketplace": "ಮಾರುಕಟ್ಟೆ",
+    "auctions": "ಲೈವ್ ಹರಾಜು",
+    "marketIntel": "ಮಾರುಕಟ್ಟೆ ದರ",
+    "aiAssistant": "AI ಸಹಾಯಕ",
+    "messages": "ಧ್ವನಿ ಚಾಟ್",
+    "easyMode": "ಸುಲಭ ಮೋಡ್",
+    "transactions": "ವಹಿವಾಟುಗಳು",
+    "profile": "ನನ್ನ ಪ್ರೊಫೈಲ್",
+    "logout": "ಲಾಗ್ ಔಟ್"
+  },
+  "dashboard": {
+    "welcome": "ಸ್ವಾಗತ",
+    "listCrop": "+ ಬೆಳೆ ಸೇರಿಸಿ",
+    "browseMarketplace": "ಮಾರುಕಟ್ಟೆ ನೋಡಿ"
+  }
+}

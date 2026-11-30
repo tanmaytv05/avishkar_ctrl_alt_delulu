@@ -7,24 +7,28 @@ import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
   FiMenu, FiX, FiUser, FiFileText, FiTrendingUp, FiCpu,
+  FiMessageSquare, FiMic,
 } from 'react-icons/fi';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const navItems = [
-  { label: 'Dashboard', path: '/dashboard', icon: FiHome },
-  { label: 'Marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
-  { label: 'Live Auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
-  { label: 'Market Intel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
-  { label: 'AI Assistant', path: '/dashboard/ai-assistant', icon: FiCpu },
-  { label: 'Transactions', path: '/dashboard/transactions', icon: FiFileText },
-  { label: 'My Profile', path: '/dashboard/profile', icon: FiUser },
-  // { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
+  { key: 'nav.dashboard', path: '/dashboard', icon: FiHome },
+  { key: 'nav.easyMode', path: '/dashboard/easy-mode', icon: FiMic },
+  { key: 'nav.marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
+  { key: 'nav.auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
+  { key: 'nav.marketIntel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
+  { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
+  { key: 'nav.messages', path: '/dashboard/messages', icon: FiMessageSquare },
+  { key: 'nav.transactions', path: '/dashboard/transactions', icon: FiFileText },
+  { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
 ];
 
 export default function MainLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { t, i18n } = useTranslation();
 
   const handleLogout = () => {
     logout();
@@ -57,7 +61,7 @@ export default function MainLayout() {
               className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-700 transition-colors"
             >
               <item.icon size={18} />
-              {item.label}
+              {t(item.key)}
             </Link>
           ))}
         </nav>
@@ -68,7 +72,7 @@ export default function MainLayout() {
             className="flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-700 transition-colors"
           >
             <FiLogOut size={18} />
-            Logout
+            {t('nav.logout')}
           </button>
         </div>
       </aside>
@@ -91,6 +95,16 @@ export default function MainLayout() {
           <div className="hidden lg:block" />
 
           <div className="flex items-center gap-4">
+            <select
+              value={i18n.language?.slice(0, 2) || 'en'}
+              onChange={(e) => i18n.changeLanguage(e.target.value)}
+              className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-medium text-gray-700"
+              aria-label="Interface language"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
             <span className="text-sm text-gray-600">
               {user?.name} <span className="text-xs capitalize text-gray-400">({user?.role})</span>
             </span>

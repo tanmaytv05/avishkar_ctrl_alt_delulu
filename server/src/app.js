@@ -21,6 +21,8 @@ import auctionRoutes from './modules/auctions/auction.routes.js';
 import transactionRoutes from './modules/transactions/transaction.routes.js';
 import marketDataRoutes from './modules/market-data/marketData.routes.js';
 import aiRoutes from './modules/ai/ai.routes.js';
+import languageRoutes from './modules/languages/language.routes.js';
+import messageRoutes from './modules/messages/message.routes.js';
 
 const app = express();
 
@@ -70,6 +72,8 @@ app.use('/api/auctions', auctionRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/market-data', marketDataRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/languages', languageRoutes);
+app.use('/api/messages', messageRoutes);
 // Future routes will be registered here as modules are built:
 // app.use('/api/listings', listingRoutes);
 // app.use('/api/auctions', auctionRoutes);

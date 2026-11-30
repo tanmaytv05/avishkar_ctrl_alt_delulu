@@ -81,27 +81,27 @@ export default function DashboardPage() {
           )}
           {user?.role === 'farmer' && (
             <>
-              <Link to="/dashboard/listings/new" className="btn-primary text-sm">+ List Crop</Link>
+              <Link to="/dashboard/easy-mode" className="btn-primary text-sm">🎤 Easy Mode</Link>
+              <Link to="/dashboard/listings/new" className="btn-secondary text-sm">+ List Crop</Link>
               <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
-              <Link to="/dashboard/market-intelligence" className="btn-secondary text-sm">Market Prices</Link>
-              <Link to="/dashboard/ai-assistant" className="btn-secondary text-sm">AI Assistant</Link>
+              <Link to="/dashboard/messages" className="btn-secondary text-sm">Voice Chat</Link>
             </>
           )}
           {user?.role === 'buyer' && (
             <>
               <Link to="/dashboard/marketplace" className="btn-primary text-sm">Browse Marketplace</Link>
               <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
-              <Link to="/dashboard/market-intelligence" className="btn-secondary text-sm">Market Prices</Link>
+              <Link to="/dashboard/messages" className="btn-secondary text-sm">Voice Chat</Link>
             </>
           )}
         </div>
       </div>
 
-      {/* Phase 4 Notice */}
+      {/* Phase 5 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 4 – AI & Market Intelligence Active.</strong> Compare Government MSP, Mandi modal prices,
-          and live bids, forecast trends, calculate deterministic net returns, and chat with the AI Assistant.
+          <strong>Phase 5 – Multilingual & Voice Communication Active.</strong> Switch UI languages (English, Hindi, Kannada),
+          use Farmer Easy Mode voice crop listing, and chat across languages with translated text & audio replay.
         </p>
       </div>
     </div>
