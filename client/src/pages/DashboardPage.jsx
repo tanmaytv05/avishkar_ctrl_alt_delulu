@@ -83,24 +83,25 @@ export default function DashboardPage() {
             <>
               <Link to="/dashboard/listings/new" className="btn-primary text-sm">+ List Crop</Link>
               <Link to="/dashboard/my-listings" className="btn-secondary text-sm">My Listings</Link>
-              <Link to="/dashboard/marketplace" className="btn-secondary text-sm">Browse Marketplace</Link>
-              <button className="btn-secondary text-sm" disabled>AI Assistant (Phase 4)</button>
+              <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
+              <Link to="/dashboard/transactions" className="btn-secondary text-sm">Transactions</Link>
             </>
           )}
           {user?.role === 'buyer' && (
             <>
               <Link to="/dashboard/marketplace" className="btn-primary text-sm">Browse Marketplace</Link>
-              <button className="btn-secondary text-sm" disabled>Add Funds (Phase 6)</button>
+              <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
+              <Link to="/dashboard/transactions" className="btn-secondary text-sm">Transactions</Link>
             </>
           )}
         </div>
       </div>
 
-      {/* Phase 2 Notice */}
+      {/* Phase 3 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 2 – Direct Marketplace Active.</strong> Farmers can publish crop listings, and buyers
-          can search, filter, and atomically reserve produce lots.
+          <strong>Phase 3 – Live Bidding Engine Active.</strong> Farmers can launch auctions from any crop listing,
+          buyers compete in real time via Socket.IO, and farmer bid acceptance creates verified transactions.
         </p>
       </div>
     </div>

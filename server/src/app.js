@@ -17,6 +17,8 @@ import authRoutes from './modules/auth/auth.routes.js';
 import farmerRoutes from './modules/farmers/farmer.routes.js';
 import buyerRoutes from './modules/buyers/buyer.routes.js';
 import listingRoutes from './modules/listings/listing.routes.js';
+import auctionRoutes from './modules/auctions/auction.routes.js';
+import transactionRoutes from './modules/transactions/transaction.routes.js';
 
 const app = express();
 
@@ -62,6 +64,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/farmers', farmerRoutes);
 app.use('/api/buyers', buyerRoutes);
 app.use('/api/listings', listingRoutes);
+app.use('/api/auctions', auctionRoutes);
+app.use('/api/transactions', transactionRoutes);
 // Future routes will be registered here as modules are built:
 // app.use('/api/listings', listingRoutes);
 // app.use('/api/auctions', auctionRoutes);

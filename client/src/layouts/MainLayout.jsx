@@ -6,16 +6,16 @@ import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
-  FiMenu, FiX, FiUser,
+  FiMenu, FiX, FiUser, FiFileText,
 } from 'react-icons/fi';
 import { useState } from 'react';
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: FiHome },
   { label: 'Marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
+  { label: 'Live Auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
+  { label: 'Transactions', path: '/dashboard/transactions', icon: FiFileText },
   { label: 'My Profile', path: '/dashboard/profile', icon: FiUser },
-  // These will be enabled as modules are built:
-  // { label: 'Auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
   // { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
 ];
 

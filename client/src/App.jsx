@@ -18,6 +18,9 @@ import MarketplacePage from './pages/MarketplacePage';
 import CreateListingPage from './pages/CreateListingPage';
 import ListingDetailPage from './pages/ListingDetailPage';
 import MyListingsPage from './pages/MyListingsPage';
+import AuctionsPage from './pages/AuctionsPage';
+import AuctionDetailPage from './pages/AuctionDetailPage';
+import TransactionsPage from './pages/TransactionsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -51,6 +54,9 @@ function App() {
         <Route path="my-listings" element={<MyListingsPage />} />
         <Route path="listings/new" element={<CreateListingPage />} />
         <Route path="listings/:id" element={<ListingDetailPage />} />
+        <Route path="auctions" element={<AuctionsPage />} />
+        <Route path="auctions/:id" element={<AuctionDetailPage />} />
+        <Route path="transactions" element={<TransactionsPage />} />
         {/* Future child routes will be added per module */}
       </Route>
 

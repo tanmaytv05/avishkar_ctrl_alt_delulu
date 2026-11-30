@@ -16,6 +16,9 @@ export default function ListingDetailPage() {
   const [listing, setListing] = useState(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
+  const [showAuctionForm, setShowAuctionForm] = useState(false);
+  const [auctionHours, setAuctionHours] = useState('24');
+  const [minIncrement, setMinIncrement] = useState('50');
 
   const fetchListing = async () => {
     try {
@@ -41,6 +44,26 @@ export default function ListingDetailPage() {
       toast.success('Lot reserved successfully!');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not reserve lot');
+    } finally {
+      setActing(false);
+    }
+  };
+
+  const handleStartAuction = async (e) => {
+    e.preventDefault();
+    setActing(true);
+    try {
+      const endTime = new Date(Date.now() + Number(auctionHours) * 60 * 60 * 1000).toISOString();
+      const res = await api.post('/auctions', {
+        listingId: id,
+        startingPrice: listing.minimumAcceptablePrice,
+        minBidIncrement: Number(minIncrement) || 50,
+        endTime,
+      });
+      toast.success('Live auction started!');
+      navigate(`/dashboard/auctions/${res.data.data.auction._id}`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to start auction');
     } finally {
       setActing(false);
     }
@@ -185,8 +208,12 @@ export default function ListingDetailPage() {
 
             {isOwner && listing.status === 'AVAILABLE' && (
               <>
-                <button className="btn-accent text-sm" disabled title="Available in Phase 3">
-                  Start Live Auction (Phase 3)
+                <button
+                  onClick={() => setShowAuctionForm((v) => !v)}
+                  disabled={acting}
+                  className="btn-accent text-sm"
+                >
+                  Start Live Auction
                 </button>
                 <button
                   onClick={handleCancel}
@@ -199,6 +226,52 @@ export default function ListingDetailPage() {
             )}
           </div>
         </div>
+
+        {showAuctionForm && isOwner && listing.status === 'AVAILABLE' && (
+          <form onSubmit={handleStartAuction} className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
+            <h3 className="font-semibold text-amber-900">Launch Live Auction</h3>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div>
+                <label className="block text-xs font-medium text-gray-700">Starting Price (₹/{listing.unit})</label>
+                <input
+                  type="text"
+                  value={`₹${listing.minimumAcceptablePrice}`}
+                  disabled
+                  className="input-field mt-1 bg-gray-100 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-700">Min Bid Increment (₹)</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={minIncrement}
+                  onChange={(e) => setMinIncrement(e.target.value)}
+                  className="input-field mt-1 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-700">Duration (Hours)</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="168"
+                  value={auctionHours}
+                  onChange={(e) => setAuctionHours(e.target.value)}
+                  className="input-field mt-1 text-sm"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setShowAuctionForm(false)} className="btn-secondary text-xs">
+                Close
+              </button>
+              <button type="submit" disabled={acting} className="btn-primary text-xs">
+                {acting ? 'Launching…' : 'Launch Auction Now'}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );
