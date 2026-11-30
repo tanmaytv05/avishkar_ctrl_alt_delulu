@@ -31,6 +31,8 @@ import WalletPage from './pages/WalletPage';
 import QualityPage from './pages/QualityPage';
 import LogisticsPage from './pages/LogisticsPage';
 import CommunityPage from './pages/CommunityPage';
+import DisputesPage from './pages/DisputesPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -77,6 +79,8 @@ function App() {
         <Route path="quality" element={<QualityPage />} />
         <Route path="logistics" element={<LogisticsPage />} />
         <Route path="community" element={<CommunityPage />} />
+        <Route path="disputes" element={<DisputesPage />} />
+        <Route path="admin" element={<AdminDashboardPage />} />
         {/* Future child routes will be added per module */}
       </Route>
 

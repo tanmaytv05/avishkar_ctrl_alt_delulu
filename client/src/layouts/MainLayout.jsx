@@ -8,7 +8,7 @@ import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
   FiMenu, FiX, FiUser, FiFileText, FiTrendingUp, FiCpu,
   FiMessageSquare, FiMic, FiTool, FiCreditCard, FiCheckCircle,
-  FiTruck, FiUsers,
+  FiTruck, FiUsers, FiAlertTriangle, FiShield,
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,8 @@ const navItems = [
   { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
   { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
   { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
+  { label: 'Disputes', path: '/dashboard/disputes', icon: FiAlertTriangle },
+  { label: 'Admin Panel', path: '/dashboard/admin', icon: FiShield, roles: ['admin'] },
   { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
 ];
 

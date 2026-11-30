@@ -97,11 +97,12 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Phase 7 Notice */}
+      {/* Phase 8 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 7 – Quality, Logistics & Farmer Community Active.</strong> Generate digital Lot IDs
-          for quality verification, track shipments from pickup to completion, and connect in cross-state translated communities.
+          <strong>All 8 Phases Complete!</strong> AgriConnect AI is fully operational with direct trading,
+          live Socket.IO bidding, AI market intelligence, 22-language registry, Kannada-Hindi voice chat,
+          rewards, equipment store, buyer sandbox wallet, quality lots, logistics, farmer community, and admin governance.
         </p>
       </div>
     </div>

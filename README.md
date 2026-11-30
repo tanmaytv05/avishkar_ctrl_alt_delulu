@@ -118,20 +118,24 @@ Open **http://localhost:5173** in your browser.
 ## Development Phases
 
 - [x] **Phase 0** – Foundation: project structure, auth, database, health check
-- [ ] **Phase 1** – Authentication: profiles, OTP, role dashboards
-- [ ] **Phase 2** – Marketplace: crop listings, search, filters
-- [ ] **Phase 3** – Live Bidding: auctions, real-time bids, transactions
-- [ ] **Phase 4** – AI & Market Intelligence: assistant, price data, recommendations
-- [ ] **Phase 5** – Multilingual: i18n, BHASHINI voice translation
-- [ ] **Phase 6** – Financial: rewards, equipment store, buyer wallet
-- [ ] **Phase 7** – Advanced: quality, logistics, communities, disputes
-- [ ] **Phase 8** – Admin dashboard, testing, deployment
+- [x] **Phase 1** – Authentication: profiles, OTP, role dashboards
+- [x] **Phase 2** – Marketplace: crop listings, search, filters, atomic reservation
+- [x] **Phase 3** – Live Bidding: auctions, real-time Socket.IO bids, transactions
+- [x] **Phase 4** – AI & Market Intelligence: assistant, price data, net-return recommendations
+- [x] **Phase 5** – Multilingual: 22-language registry, i18n, Kannada-Hindi voice chat, Easy Mode
+- [x] **Phase 6** – Financial: rewards, equipment store, buyer prepaid wallet sandbox
+- [x] **Phase 7** – Advanced: quality verification & lot QR, logistics, farmer community
+- [x] **Phase 8** – Admin dashboard, disputes, rule-based fraud review, demo seed & testing
 
 ---
 
-## Demo Credentials
+## Demo Seed & Credentials
 
-For development, the demo OTP is `123456`. Register with any valid Indian mobile number format (10 digits starting with 6-9).
+Run `npm run seed` inside `server/` to populate demo accounts and reference market prices:
+- **Farmer (Kannada):** `9876543210`
+- **Buyer (Hindi):** `9876543211`
+- **Admin:** `9999999999`
+- **Demo OTP:** `123456`
 
 ---
 
