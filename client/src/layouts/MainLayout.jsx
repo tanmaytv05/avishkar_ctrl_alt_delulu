@@ -155,14 +155,20 @@ export default function MainLayout() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <span className="text-sm text-gray-600">
-              {user?.name} <span className="text-xs capitalize text-gray-400">({user?.role})</span>
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-              <FiUser size={18} />
-            </div>
+            <Link
+              to="/dashboard/profile"
+              title={t('nav.profile')}
+              className="flex items-center gap-2.5 rounded-full py-1 pl-3 pr-1 hover:bg-gray-100 transition-colors"
+            >
+              <span className="hidden sm:inline text-sm text-gray-700 font-medium">
+                {user?.name} <span className="text-xs capitalize text-gray-400">({user?.role})</span>
+              </span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-100 text-primary-700 ring-2 ring-primary-200">
+                <FiUser size={18} />
+              </div>
+            </Link>
           </div>
         </header>
 
