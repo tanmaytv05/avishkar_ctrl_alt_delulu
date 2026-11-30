@@ -98,15 +98,15 @@ export default function MarketplacePage() {
               name="q"
               value={filters.q}
               onChange={handleFilterChange}
-              placeholder="Search crop, variety, district…"
+              placeholder={t('marketplace.searchPlaceholder')}
               className="input-field pl-9"
             />
           </div>
 
           <select name="category" value={filters.category} onChange={handleFilterChange} className="input-field">
-            <option value="">All Crops</option>
+            <option value="">{t('marketplace.allCrops')}</option>
             {CROP_CATEGORIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>{t(`crops.${c}`, c)}</option>
             ))}
           </select>
 
@@ -114,53 +114,51 @@ export default function MarketplacePage() {
             name="state"
             value={filters.state}
             onChange={handleFilterChange}
-            placeholder="State (e.g. Karnataka)"
+            placeholder={t('marketplace.statePlaceholder')}
             className="input-field"
           />
 
           <select name="qualityGrade" value={filters.qualityGrade} onChange={handleFilterChange} className="input-field">
-            <option value="">All Grades</option>
-            <option value="A">Grade A</option>
-            <option value="B">Grade B</option>
-            <option value="C">Grade C</option>
-            <option value="Standard">Standard</option>
-            <option value="Organic">Organic</option>
+            <option value="">{t('marketplace.allGrades')}</option>
+            {['A', 'B', 'C', 'Standard', 'Organic'].map((g) => (
+              <option key={g} value={g}>{t(`grades.${g}`, g)}</option>
+            ))}
           </select>
 
           <select name="sort" value={filters.sort} onChange={handleFilterChange} className="input-field">
-            <option value="newest">Newest First</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="qty_desc">Quantity: High to Low</option>
+            <option value="newest">{t('marketplace.sortNewest')}</option>
+            <option value="price_asc">{t('marketplace.sortPriceAsc')}</option>
+            <option value="price_desc">{t('marketplace.sortPriceDesc')}</option>
+            <option value="qty_desc">{t('marketplace.sortQtyDesc')}</option>
           </select>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
           <div className="flex items-center gap-2">
             <FiFilter />
-            <span>Max Expected Price (₹/unit):</span>
+            <span>{t('marketplace.maxPriceLabel')}</span>
             <input
               type="number"
               name="maxPrice"
               value={filters.maxPrice}
               onChange={handleFilterChange}
-              placeholder="Any"
+              placeholder={t('marketplace.any')}
               className="w-24 rounded border border-gray-300 px-2 py-1 text-sm"
             />
           </div>
           <button type="button" onClick={resetFilters} className="font-medium text-primary-600 hover:underline">
-            Reset Filters
+            {t('marketplace.resetFilters')}
           </button>
         </div>
       </div>
 
       {/* Listings Grid */}
       {loading ? (
-        <div className="py-12 text-center text-gray-500">Loading crop listings…</div>
+        <div className="py-12 text-center text-gray-500">{t('marketplace.loading')}</div>
       ) : listings.length === 0 ? (
         <div className="card py-12 text-center">
-          <p className="text-gray-600 font-medium">No crop listings match your search.</p>
-          <p className="mt-1 text-sm text-gray-400">Try clearing filters or check back soon.</p>
+          <p className="text-gray-600 font-medium">{t('marketplace.emptyTitle')}</p>
+          <p className="mt-1 text-sm text-gray-400">{t('marketplace.emptySubtitle')}</p>
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,10 +168,10 @@ export default function MarketplacePage() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="inline-block rounded bg-primary-50 px-2 py-0.5 text-xs font-semibold text-primary-700">
-                      {item.category}
+                      {t(`crops.${item.category}`, item.category)}
                     </span>
                     <h3 className="mt-1 text-lg font-bold text-gray-900">
-                      {item.cropName} {item.variety ? `(${item.variety})` : ''}
+                      {t(`crops.${item.cropName}`, item.cropName)} {item.variety ? `(${item.variety})` : ''}
                     </h3>
                   </div>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGES[item.status] || 'bg-gray-100'}`}>
@@ -183,23 +181,23 @@ export default function MarketplacePage() {
 
                 <div className="mt-4 grid grid-cols-2 gap-3 rounded-lg bg-gray-50 p-3 text-sm">
                   <div>
-                    <p className="text-xs text-gray-500">Quantity</p>
+                    <p className="text-xs text-gray-500">{t('marketplace.quantity')}</p>
                     <p className="font-semibold text-gray-900">
-                      {item.quantity} {item.unit}
+                      {item.quantity} {t(`units.${item.unit}`, item.unit)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Expected Price</p>
+                    <p className="text-xs text-gray-500">{t('marketplace.expectedPrice')}</p>
                     <p className="font-bold text-primary-700">
-                      ₹{item.expectedPrice.toLocaleString('en-IN')}/{item.unit}
+                      ₹{item.expectedPrice.toLocaleString('en-IN')}/{t(`units.${item.unit}`, item.unit)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Quality</p>
-                    <p className="font-medium text-gray-800">{item.qualityGrade}</p>
+                    <p className="text-xs text-gray-500">{t('marketplace.quality')}</p>
+                    <p className="font-medium text-gray-800">{t(`grades.${item.qualityGrade}`, item.qualityGrade)}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Min Price</p>
+                    <p className="text-xs text-gray-500">{t('marketplace.minPrice')}</p>
                     <p className="font-medium text-gray-700">
                       ₹{item.minimumAcceptablePrice.toLocaleString('en-IN')}
                     </p>
@@ -216,7 +214,7 @@ export default function MarketplacePage() {
                 </div>
 
                 <div className="mt-2 flex items-center gap-1.5 text-xs text-gray-600">
-                  <span>Seller: <strong>{item.farmer?.name || 'Farmer'}</strong></span>
+                  <span>{t('marketplace.seller')}: <strong>{item.farmer?.name || 'Farmer'}</strong></span>
                   {item.farmer?.isVerified && (
                     <FiCheckCircle className="text-green-600" title="Verified Account" />
                   )}
@@ -228,7 +226,7 @@ export default function MarketplacePage() {
                   to={`/dashboard/listings/${item._id}`}
                   className="btn-primary block w-full text-center text-sm"
                 >
-                  View Details
+                  {t('marketplace.viewDetails')}
                 </Link>
               </div>
             </div>

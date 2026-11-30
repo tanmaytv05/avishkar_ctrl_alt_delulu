@@ -56,7 +56,7 @@ export default function MarketIntelligencePage() {
             className="input-field w-40"
           >
             {CROPS.map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>{t(`crops.${c}`, c)}</option>
             ))}
           </select>
           <input

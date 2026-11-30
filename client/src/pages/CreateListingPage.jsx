@@ -109,7 +109,7 @@ export default function CreateListingPage() {
               <label className="block text-sm font-medium text-gray-700">Crop Category</label>
               <select name="category" value={form.category} onChange={handleChange} className="input-field mt-1">
                 {CROP_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>{t(`crops.${c}`, c)}</option>
                 ))}
               </select>
             </div>
@@ -139,9 +139,9 @@ export default function CreateListingPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700">Unit</label>
               <select name="unit" value={form.unit} onChange={handleChange} className="input-field mt-1">
-                <option value="quintal">Quintal</option>
-                <option value="kg">Kilogram (kg)</option>
-                <option value="ton">Ton</option>
+                <option value="quintal">{t('units.quintal')}</option>
+                <option value="kg">{t('units.kg')}</option>
+                <option value="ton">{t('units.ton')}</option>
               </select>
             </div>
             <div>
@@ -170,11 +170,9 @@ export default function CreateListingPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700">Declared Grade</label>
               <select name="qualityGrade" value={form.qualityGrade} onChange={handleChange} className="input-field mt-1">
-                <option value="A">Grade A</option>
-                <option value="B">Grade B</option>
-                <option value="C">Grade C</option>
-                <option value="Standard">Standard</option>
-                <option value="Organic">Organic</option>
+                {['A', 'B', 'C', 'Standard', 'Organic'].map((g) => (
+                  <option key={g} value={g}>{t(`grades.${g}`, g)}</option>
+                ))}
               </select>
             </div>
             <div>

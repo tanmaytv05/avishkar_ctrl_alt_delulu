@@ -159,7 +159,7 @@ export default function AiAssistantPage() {
               <label className="block text-xs font-medium text-gray-600">Crop</label>
               <select value={crop} onChange={(e) => setCrop(e.target.value)} className="input-field mt-1 text-sm">
                 {['Maize', 'Rice', 'Wheat', 'Tomato', 'Onion', 'Cotton'].map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>{t(`crops.${c}`, c)}</option>
                 ))}
               </select>
             </div>
