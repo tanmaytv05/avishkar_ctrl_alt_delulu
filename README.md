@@ -1,0 +1,144 @@
+# 🌾 AgriConnect AI
+
+> **One Nation. Many Languages. One Agricultural Marketplace.**
+
+An AI-powered agricultural trading and bidding platform that connects Indian farmers directly with buyers through transparent competitive bidding, multilingual voice communication, AI market intelligence, rewards and more.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| Frontend | React 18, Vite 5, Tailwind CSS 3, React Router 6, Axios, Socket.IO Client, Recharts, react-i18next |
+| Backend | Node.js, Express 4, Mongoose 8, Socket.IO 4, JWT, bcrypt, express-validator |
+| Database | MongoDB |
+| AI / ML | Gemini API, BHASHINI APIs (planned) |
+| Payments | Razorpay test mode (planned) |
+
+---
+
+## Project Structure
+
+```
+agriconnect/
+├── client/              # React frontend (Vite)
+│   ├── src/
+│   │   ├── components/  # Reusable UI components
+│   │   ├── context/     # React context providers
+│   │   ├── features/    # Feature modules (auth, marketplace, bidding…)
+│   │   ├── hooks/       # Custom React hooks
+│   │   ├── layouts/     # Page layouts
+│   │   ├── pages/       # Route-level pages
+│   │   ├── services/    # API client
+│   │   └── utils/       # Utility functions
+│   └── package.json
+├── server/              # Express backend
+│   ├── src/
+│   │   ├── config/      # DB, env configuration
+│   │   ├── middleware/   # Auth, validation, error handling
+│   │   ├── modules/     # Feature modules (auth, listings, auctions…)
+│   │   ├── services/    # Shared services
+│   │   ├── sockets/     # Socket.IO handlers
+│   │   └── utils/       # Utility functions
+│   ├── .env.example
+│   └── package.json
+├── docs/                # Documentation
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Prerequisites
+
+- **Node.js** ≥ 18
+- **MongoDB** running on `localhost:27017` (or a cloud connection string)
+- **pnpm** (recommended) or npm
+
+---
+
+## Installation
+
+### 1. Clone and enter the project
+```bash
+cd agriconnect
+```
+
+### 2. Install backend dependencies
+```bash
+cd server
+pnpm install
+```
+
+### 3. Configure environment
+```bash
+cp .env.example .env
+# Edit .env with your MongoDB URI and secrets
+```
+
+### 4. Install frontend dependencies
+```bash
+cd ../client
+pnpm install
+```
+
+---
+
+## Running the Application
+
+### Start the backend (port 5000)
+```bash
+cd server
+pnpm run dev
+```
+
+### Start the frontend (port 5173)
+```bash
+cd client
+pnpm run dev
+```
+
+Open **http://localhost:5173** in your browser.
+
+---
+
+## API Endpoints (Phase 0)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/health` | Health check |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/verify-otp` | Verify OTP |
+| GET | `/api/auth/me` | Get current user (protected) |
+
+---
+
+## Development Phases
+
+- [x] **Phase 0** – Foundation: project structure, auth, database, health check
+- [ ] **Phase 1** – Authentication: profiles, OTP, role dashboards
+- [ ] **Phase 2** – Marketplace: crop listings, search, filters
+- [ ] **Phase 3** – Live Bidding: auctions, real-time bids, transactions
+- [ ] **Phase 4** – AI & Market Intelligence: assistant, price data, recommendations
+- [ ] **Phase 5** – Multilingual: i18n, BHASHINI voice translation
+- [ ] **Phase 6** – Financial: rewards, equipment store, buyer wallet
+- [ ] **Phase 7** – Advanced: quality, logistics, communities, disputes
+- [ ] **Phase 8** – Admin dashboard, testing, deployment
+
+---
+
+## Demo Credentials
+
+For development, the demo OTP is `123456`. Register with any valid Indian mobile number format (10 digits starting with 6-9).
+
+---
+
+## License
+
+MIT
+
+---
+
+*Built for Indian Farmers 🇮🇳*

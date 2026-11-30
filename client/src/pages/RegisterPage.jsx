@@ -1,0 +1,146 @@
+/**
+ * Registration page.
+ */
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
+
+const INDIAN_STATES = [
+  'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh',
+  'Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand',
+  'Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur',
+  'Meghalaya','Mizoram','Nagaland','Odisha','Punjab',
+  'Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura',
+  'Uttar Pradesh','Uttarakhand','West Bengal',
+];
+
+const LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'hi', label: 'हिन्दी (Hindi)' },
+  { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'ta', label: 'தமிழ் (Tamil)' },
+  { code: 'te', label: 'తెలుగు (Telugu)' },
+  { code: 'mr', label: 'मराठी (Marathi)' },
+  { code: 'bn', label: 'বাংলা (Bengali)' },
+  { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
+  { code: 'ml', label: 'മലയാളം (Malayalam)' },
+  { code: 'pa', label: 'ਪੰਜਾਬੀ (Punjabi)' },
+  { code: 'or', label: 'ଓଡ଼ିଆ (Odia)' },
+  { code: 'as', label: 'অসমীয়া (Assamese)' },
+  { code: 'ur', label: 'اردو (Urdu)' },
+];
+
+export default function RegisterPage() {
+  const { register, loading } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const defaultRole = searchParams.get('role') || 'farmer';
+
+  const [form, setForm] = useState({
+    name: '',
+    mobile: '',
+    password: '',
+    role: defaultRole,
+    state: '',
+    district: '',
+    village: '',
+    preferredLanguage: 'en',
+  });
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await register(form);
+      toast.success(res.message || 'Registration successful!');
+      if (res.data?.demoOtp) {
+        toast(`Demo OTP: ${res.data.demoOtp}`, { icon: '🔑', duration: 8000 });
+      }
+      navigate('/dashboard');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Registration failed');
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-green-50 px-4 py-8">
+      <div className="w-full max-w-lg card">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-primary-700">🌾 Register on AgriConnect AI</h1>
+          <p className="mt-1 text-sm text-gray-500">Free registration for farmers</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          {/* Role */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">I am a</label>
+            <select name="role" value={form.role} onChange={handleChange} className="input-field mt-1">
+              <option value="farmer">Farmer</option>
+              <option value="buyer">Buyer / Trader</option>
+              <option value="company">Agricultural Company</option>
+              <option value="fpo">FPO / Farmer Organization</option>
+              <option value="transporter">Transporter</option>
+            </select>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Full Name</label>
+              <input name="name" value={form.name} onChange={handleChange} required className="input-field mt-1" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Mobile Number</label>
+              <input
+                type="tel" name="mobile" value={form.mobile} onChange={handleChange}
+                maxLength={10} required placeholder="10-digit mobile" className="input-field mt-1"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Password (optional)</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange} className="input-field mt-1" />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">State</label>
+              <select name="state" value={form.state} onChange={handleChange} className="input-field mt-1">
+                <option value="">Select</option>
+                {INDIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">District</label>
+              <input name="district" value={form.district} onChange={handleChange} className="input-field mt-1" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Village</label>
+              <input name="village" value={form.village} onChange={handleChange} className="input-field mt-1" />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Preferred Language</label>
+            <select name="preferredLanguage" value={form.preferredLanguage} onChange={handleChange} className="input-field mt-1">
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+            </select>
+          </div>
+
+          <button type="submit" disabled={loading} className="btn-primary w-full mt-2">
+            {loading ? 'Registering…' : 'Register Free'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-500">
+          Already have an account?{' '}
+          <Link to="/login" className="font-medium text-primary-600 hover:text-primary-500">
+            Login
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

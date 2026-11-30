@@ -1,0 +1,75 @@
+/**
+ * AgriConnect AI – Express Application Setup
+ *
+ * Central Express app configuration including middleware, routes and error handling.
+ */
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
+
+import config from './config/env.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+
+// Route imports (will be added as modules are implemented)
+import authRoutes from './modules/auth/auth.routes.js';
+
+const app = express();
+
+// --------------- SECURITY MIDDLEWARE ---------------
+app.use(helmet());
+app.use(cors({
+  origin: config.CLIENT_URL,
+  credentials: true,
+}));
+
+// Rate limiting – general API
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many requests. Please try again later.' },
+});
+app.use('/api/', apiLimiter);
+
+// --------------- BODY PARSING ---------------
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// --------------- LOGGING ---------------
+if (config.NODE_ENV === 'development') {
+  app.use(morgan('dev'));
+}
+
+// --------------- HEALTH CHECK ---------------
+app.get('/api/health', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'AgriConnect AI server is running',
+    environment: config.NODE_ENV,
+    timestamp: new Date().toISOString(),
+    version: '1.0.0',
+  });
+});
+
+// --------------- API ROUTES ---------------
+app.use('/api/auth', authRoutes);
+// Future routes will be registered here as modules are built:
+// app.use('/api/listings', listingRoutes);
+// app.use('/api/auctions', auctionRoutes);
+// app.use('/api/ai', aiRoutes);
+// app.use('/api/languages', languageRoutes);
+// app.use('/api/rewards', rewardRoutes);
+// app.use('/api/equipment', equipmentRoutes);
+// app.use('/api/wallet', walletRoutes);
+// app.use('/api/shipments', logisticsRoutes);
+// app.use('/api/community', communityRoutes);
+// app.use('/api/admin', adminRoutes);
+
+// --------------- ERROR HANDLING ---------------
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
