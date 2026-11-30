@@ -3,27 +3,44 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiFileText, FiCheckCircle } from 'react-icons/fi';
+import { FiFileText, FiCheckCircle, FiCreditCard } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 export default function TransactionsPage() {
+  const { user } = useAuth();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [payingId, setPayingId] = useState(null);
+
+  const load = async () => {
+    try {
+      const res = await api.get('/transactions/my');
+      setTransactions(res.data.data.transactions);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to load transactions');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await api.get('/transactions/my');
-        setTransactions(res.data.data.transactions);
-      } catch (err) {
-        toast.error(err.response?.data?.message || 'Failed to load transactions');
-      } finally {
-        setLoading(false);
-      }
-    };
     load();
   }, []);
+
+  const handlePayWallet = async (transactionId) => {
+    setPayingId(transactionId);
+    try {
+      const res = await api.post('/wallet/pay-transaction', { transactionId });
+      toast.success(res.data.message);
+      await load();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Payment failed');
+    } finally {
+      setPayingId(null);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -64,14 +81,27 @@ export default function TransactionsPage() {
                 </p>
               </div>
 
-              <div className="text-left sm:text-right">
-                <p className="text-xs text-gray-500">Agreed Total</p>
-                <p className="text-2xl font-extrabold text-primary-700">
-                  ₹{txn.totalAmount.toLocaleString('en-IN')}
-                </p>
-                <p className="text-xs text-gray-500">
-                  (₹{txn.agreedPricePerUnit.toLocaleString('en-IN')}/{txn.unit})
-                </p>
+              <div className="text-left sm:text-right space-y-2">
+                <div>
+                  <p className="text-xs text-gray-500">Agreed Total</p>
+                  <p className="text-2xl font-extrabold text-primary-700">
+                    ₹{txn.totalAmount.toLocaleString('en-IN')}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    (₹{txn.agreedPricePerUnit.toLocaleString('en-IN')}/{txn.unit})
+                  </p>
+                </div>
+                {txn.status === 'PENDING_PAYMENT' &&
+                  (user?.id === txn.buyer?._id || user?._id === txn.buyer?._id) && (
+                    <button
+                      onClick={() => handlePayWallet(txn._id)}
+                      disabled={payingId === txn._id}
+                      className="btn-primary inline-flex items-center gap-1.5 text-xs py-1.5 px-3"
+                    >
+                      <FiCreditCard />
+                      {payingId === txn._id ? 'Paying…' : 'Pay via Wallet (Sandbox)'}
+                    </button>
+                  )}
               </div>
             </div>
           ))}

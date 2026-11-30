@@ -97,11 +97,11 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Phase 5 Notice */}
+      {/* Phase 6 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 5 – Multilingual & Voice Communication Active.</strong> Switch UI languages (English, Hindi, Kannada),
-          use Farmer Easy Mode voice crop listing, and chat across languages with translated text & audio replay.
+          <strong>Phase 6 – Rewards, Equipment Store & Buyer Wallet Active.</strong> Farmers earn loyalty points
+          and redeem them on agricultural inputs; buyers can manage sandbox prepaid funds and settle deals.
         </p>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
   FiMenu, FiX, FiUser, FiFileText, FiTrendingUp, FiCpu,
-  FiMessageSquare, FiMic,
+  FiMessageSquare, FiMic, FiTool, FiCreditCard,
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,9 @@ const navItems = [
   { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
   { key: 'nav.messages', path: '/dashboard/messages', icon: FiMessageSquare },
   { key: 'nav.transactions', path: '/dashboard/transactions', icon: FiFileText },
+  { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
+  { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
+  { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
   { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
 ];
 
@@ -52,18 +55,20 @@ export default function MainLayout() {
           </button>
         </div>
 
-        <nav className="mt-6 space-y-1 px-3">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-700 transition-colors"
-            >
-              <item.icon size={18} />
-              {t(item.key)}
-            </Link>
-          ))}
+        <nav className="mt-4 space-y-1 px-3 overflow-y-auto max-h-[calc(100vh-140px)]">
+          {navItems
+            .filter((item) => !item.roles || item.roles.includes(user?.role))
+            .map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setSidebarOpen(false)}
+                className="flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium hover:bg-primary-700 transition-colors"
+              >
+                <item.icon size={18} />
+                {item.key ? t(item.key) : item.label}
+              </Link>
+            ))}
         </nav>
 
         <div className="absolute bottom-6 left-0 w-full px-3">

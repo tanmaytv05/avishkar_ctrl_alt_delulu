@@ -23,6 +23,9 @@ import marketDataRoutes from './modules/market-data/marketData.routes.js';
 import aiRoutes from './modules/ai/ai.routes.js';
 import languageRoutes from './modules/languages/language.routes.js';
 import messageRoutes from './modules/messages/message.routes.js';
+import rewardRoutes from './modules/rewards/reward.routes.js';
+import equipmentRoutes from './modules/equipment/equipment.routes.js';
+import walletRoutes from './modules/wallet/wallet.routes.js';
 
 const app = express();
 
@@ -74,6 +77,9 @@ app.use('/api/market-data', marketDataRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/languages', languageRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/rewards', rewardRoutes);
+app.use('/api/equipment', equipmentRoutes);
+app.use('/api/wallet', walletRoutes);
 // Future routes will be registered here as modules are built:
 // app.use('/api/listings', listingRoutes);
 // app.use('/api/auctions', auctionRoutes);
