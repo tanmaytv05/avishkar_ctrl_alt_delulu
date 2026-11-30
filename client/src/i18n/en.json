@@ -238,7 +238,18 @@
     "headline1": "One Nation. Many Languages.",
     "headline2": "One Agricultural Marketplace.",
     "startSelling": "Start Selling",
-    "startBuying": "Start Buying"
+    "startBuying": "Start Buying",
+    "heroDesc": "Sell your crops directly to buyers across India through transparent competitive bidding. Communicate in your own language. Get AI-powered market insights. Earn rewards.",
+    "whyTitle": "Why AgriConnect AI?",
+    "f1Title": "Live Bidding",
+    "f1Desc": "Stock-market-style competitive bidding for your crops.",
+    "f2Title": "22 Languages",
+    "f2Desc": "Trade in your language – Kannada, Hindi, Tamil, Telugu and more.",
+    "f3Title": "Voice First",
+    "f3Desc": "List crops and trade using voice commands in your language.",
+    "f4Title": "Transparent & Secure",
+    "f4Desc": "Compare bids, net returns and choose the best buyer.",
+    "footer": "AgriConnect AI. Built for Indian Farmers."
   },
   "auth": {
     "loginSubtitle": "Login to your account",
