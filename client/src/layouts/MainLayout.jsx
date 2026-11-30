@@ -2,7 +2,7 @@
  * Main layout with sidebar navigation and top bar.
  * Wraps all authenticated pages.
  */
-import { Outlet, Link, useNavigate } from 'react-router-dom';
+import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
@@ -13,24 +13,39 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const navItems = [
-  { key: 'nav.dashboard', path: '/dashboard', icon: FiHome },
-  { key: 'nav.easyMode', path: '/dashboard/easy-mode', icon: FiMic },
-  { key: 'nav.marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
-  { key: 'nav.auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
-  { key: 'nav.marketIntel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
-  { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
-  { key: 'nav.messages', path: '/dashboard/messages', icon: FiMessageSquare },
-  { key: 'nav.transactions', path: '/dashboard/transactions', icon: FiFileText },
-  { label: 'Quality & QR', path: '/dashboard/quality', icon: FiCheckCircle },
-  { label: 'Logistics', path: '/dashboard/logistics', icon: FiTruck },
-  { label: 'Community', path: '/dashboard/community', icon: FiUsers },
-  { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
-  { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
-  { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
-  { label: 'Disputes', path: '/dashboard/disputes', icon: FiAlertTriangle },
-  { label: 'Admin Panel', path: '/dashboard/admin', icon: FiShield, roles: ['admin'] },
-  { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
+const navSections = [
+  {
+    title: 'Trading',
+    items: [
+      { key: 'nav.dashboard', path: '/dashboard', icon: FiHome, end: true },
+      { key: 'nav.easyMode', path: '/dashboard/easy-mode', icon: FiMic },
+      { key: 'nav.marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
+      { key: 'nav.auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
+      { key: 'nav.transactions', path: '/dashboard/transactions', icon: FiFileText },
+    ],
+  },
+  {
+    title: 'AI & Voice',
+    items: [
+      { key: 'nav.marketIntel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
+      { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
+      { key: 'nav.messages', path: '/dashboard/messages', icon: FiMessageSquare },
+    ],
+  },
+  {
+    title: 'Services & Account',
+    items: [
+      { label: 'Quality & QR', path: '/dashboard/quality', icon: FiCheckCircle },
+      { label: 'Logistics', path: '/dashboard/logistics', icon: FiTruck },
+      { label: 'Community', path: '/dashboard/community', icon: FiUsers },
+      { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
+      { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
+      { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
+      { label: 'Disputes', path: '/dashboard/disputes', icon: FiAlertTriangle },
+      { label: 'Admin Panel', path: '/dashboard/admin', icon: FiShield, roles: ['admin'] },
+      { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
+    ],
+  },
 ];
 
 export default function MainLayout() {
@@ -48,42 +63,67 @@ export default function MainLayout() {
     <div className="flex h-screen overflow-hidden bg-gray-50">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 transform bg-primary-800 text-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-gradient-to-b from-primary-900 to-primary-800 text-white shadow-xl transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between px-6">
-          <Link to="/dashboard" className="text-xl font-bold tracking-wide">
-            🌾 AgriConnect AI
+        {/* Brand Header */}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <Link to="/dashboard" className="text-lg font-bold tracking-wide flex items-center gap-2">
+            <span>🌾</span>
+            <span>AgriConnect AI</span>
           </Link>
-          <button className="lg:hidden" onClick={() => setSidebarOpen(false)}>
-            <FiX size={22} />
+          <button className="lg:hidden rounded-lg p-1 hover:bg-white/10" onClick={() => setSidebarOpen(false)}>
+            <FiX size={20} />
           </button>
         </div>
 
-        <nav className="mt-4 space-y-1 px-3 overflow-y-auto max-h-[calc(100vh-140px)]">
-          {navItems
-            .filter((item) => !item.roles || item.roles.includes(user?.role))
-            .map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setSidebarOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium hover:bg-primary-700 transition-colors"
-              >
-                <item.icon size={18} />
-                {item.key ? t(item.key) : item.label}
-              </Link>
-            ))}
+        {/* Scrollable Navigation */}
+        <nav className="sidebar-scroll flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {navSections.map((section) => {
+            const visibleItems = section.items.filter(
+              (item) => !item.roles || item.roles.includes(user?.role)
+            );
+            if (visibleItems.length === 0) return null;
+
+            return (
+              <div key={section.title}>
+                <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-wider text-primary-200/70">
+                  {section.title}
+                </p>
+                <div className="space-y-0.5">
+                  {visibleItems.map((item) => (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      end={item.end}
+                      onClick={() => setSidebarOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                          isActive
+                            ? 'bg-white/15 font-semibold text-white shadow-sm'
+                            : 'font-medium text-primary-100 hover:bg-white/10 hover:text-white'
+                        }`
+                      }
+                    >
+                      <item.icon size={17} className="shrink-0" />
+                      <span className="truncate">{item.key ? t(item.key) : item.label}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
-        <div className="absolute bottom-6 left-0 w-full px-3">
+        {/* Fixed Footer (no overlap) */}
+        <div className="shrink-0 border-t border-white/10 p-3">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-700 transition-colors"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary-100 hover:bg-red-500/20 hover:text-white transition-colors"
           >
-            <FiLogOut size={18} />
-            {t('nav.logout')}
+            <FiLogOut size={17} />
+            <span>{t('nav.logout')}</span>
           </button>
         </div>
       </aside>
@@ -99,7 +139,7 @@ export default function MainLayout() {
       {/* Main content area */}
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* Top bar */}
-        <header className="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-8">
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-8">
           <button className="lg:hidden" onClick={() => setSidebarOpen(true)}>
             <FiMenu size={22} />
           </button>
