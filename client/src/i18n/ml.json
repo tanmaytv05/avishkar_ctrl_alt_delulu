@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "വ്യാപാരം",
+    "aiVoice": "AI & ശബ്ദം",
+    "services": "സേവനങ്ങൾ",
+    "dashboard": "ഡാഷ്ബോർഡ്",
+    "marketplace": "വിപണി",
+    "auctions": "തത്സമയ ലേലം",
+    "marketIntel": "വിപണി വില",
+    "aiAssistant": "AI സഹായി",
+    "messages": "വോയ്‌സ് ചാറ്റ്",
+    "easyMode": "ലളിത മോഡ്",
+    "transactions": "ഇടപാടുകൾ",
+    "quality": "ഗുണമേന്മ & QR",
+    "logistics": "ഗതാഗതം",
+    "community": "കർഷക സമൂഹം",
+    "rewards": "റിവാർഡുകൾ",
+    "equipment": "ഉപകരണ സ്റ്റോർ",
+    "wallet": "വാലറ്റ്",
+    "disputes": "പരാതികൾ",
+    "admin": "അഡ്മിൻ",
+    "profile": "പ്രൊഫൈൽ",
+    "logout": "ലോഗ് ഔട്ട്"
+  },
+  "landing": {
+    "login": "ലോഗിൻ",
+    "register": "സൗജന്യ രജിസ്ട്രേഷൻ",
+    "headline1": "ഒരു രാജ്യം. പല ഭാഷകൾ.",
+    "headline2": "ഒരു കാർഷിക വിപണി.",
+    "startSelling": "വിൽപ്പന തുടങ്ങുക",
+    "startBuying": "വാങ്ങൽ തുടങ്ങുക",
+    "whyTitle": "എന്തുകൊണ്ട് AgriConnect AI?"
+  },
+  "dashboard": {
+    "welcome": "സ്വാഗതം",
+    "quickActions": "വേഗത്തിലുള്ള പ്രവർത്തനങ്ങൾ"
+  },
+  "marketplace": {
+    "title": "കാർഷിക വിപണി",
+    "listCrop": "വിള ചേർക്കുക",
+    "allCrops": "എല്ലാ വിളകളും",
+    "allGrades": "എല്ലാ ഗ്രേഡുകളും"
+  },
+  "crops": {
+    "Rice": "നെല്ല് / അരി",
+    "Wheat": "ഗോതമ്പ്",
+    "Maize": "ചോളം",
+    "Tomato": "തക്കാളി",
+    "Onion": "ഉള്ളി",
+    "Cotton": "പരുത്തി",
+    "Sugarcane": "കരിമ്പ്",
+    "Potato": "ഉരുളക്കിഴങ്ങ്",
+    "Pulses": "പയർവർഗ്ഗങ്ങൾ",
+    "Fruits": "പഴങ്ങൾ",
+    "Vegetables": "പച്ചക്കറികൾ",
+    "Other": "മറ്റുള്ളവ"
+  },
+  "grades": {
+    "A": "ഗ്രേഡ് A",
+    "B": "ഗ്രേഡ് B",
+    "C": "ഗ്രേഡ് C",
+    "Standard": "സാധാരണ",
+    "Organic": "ജൈവ"
+  },
+  "units": {
+    "quintal": "ക്വിന്റൽ",
+    "kg": "കിലോ",
+    "ton": "ടൺ"
+  }
+}

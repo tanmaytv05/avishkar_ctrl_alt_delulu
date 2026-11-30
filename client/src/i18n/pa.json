@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "ਵਪਾਰ",
+    "aiVoice": "AI ਅਤੇ ਆਵਾਜ਼",
+    "services": "ਸੇਵਾਵਾਂ ਅਤੇ ਖਾਤਾ",
+    "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+    "marketplace": "ਮੰਡੀ",
+    "auctions": "ਲਾਈਵ ਬੋਲੀ",
+    "marketIntel": "ਮੰਡੀ ਭਾਅ",
+    "aiAssistant": "AI ਸਹਾਇਕ",
+    "messages": "ਵੌਇਸ ਚੈਟ",
+    "easyMode": "ਆਸਾਨ ਮੋਡ",
+    "transactions": "ਲੈਣ-ਦੇਣ",
+    "quality": "ਗੁਣਵੱਤਾ ਅਤੇ QR",
+    "logistics": "ਢੋਆ-ਢੁਆਈ",
+    "community": "ਕਿਸਾਨ ਭਾਈਚਾਰਾ",
+    "rewards": "ਇਨਾਮ",
+    "equipment": "ਖੇਤੀ ਸੰਦ",
+    "wallet": "ਵਾਲੇਟ",
+    "disputes": "ਸ਼ਿਕਾਇਤਾਂ",
+    "admin": "ਐਡਮਿਨ",
+    "profile": "ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ",
+    "logout": "ਲੌਗ ਆਊਟ"
+  },
+  "landing": {
+    "login": "ਲੌਗਇਨ",
+    "register": "ਮੁਫ਼ਤ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+    "headline1": "ਇੱਕ ਦੇਸ਼। ਕਈ ਭਾਸ਼ਾਵਾਂ।",
+    "headline2": "ਇੱਕ ਖੇਤੀਬਾੜੀ ਮੰਡੀ।",
+    "startSelling": "ਵੇਚਣਾ ਸ਼ੁਰੂ ਕਰੋ",
+    "startBuying": "ਖਰੀਦਣਾ ਸ਼ੁਰੂ ਕਰੋ",
+    "whyTitle": "AgriConnect AI ਕਿਉਂ?"
+  },
+  "dashboard": {
+    "welcome": "ਜੀ ਆਇਆਂ ਨੂੰ",
+    "quickActions": "ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ"
+  },
+  "marketplace": {
+    "title": "ਖੇਤੀਬਾੜੀ ਮੰਡੀ",
+    "listCrop": "ਫ਼ਸਲ ਜੋੜੋ",
+    "allCrops": "ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ",
+    "allGrades": "ਸਾਰੇ ਗ੍ਰੇਡ"
+  },
+  "crops": {
+    "Rice": "ਝੋਨਾ / ਚੌਲ",
+    "Wheat": "ਕਣਕ",
+    "Maize": "ਮੱਕੀ",
+    "Tomato": "ਟਮਾਟਰ",
+    "Onion": "ਪਿਆਜ਼",
+    "Cotton": "ਨਰਮਾ / ਕਪਾਹ",
+    "Sugarcane": "ਗੰਨਾ",
+    "Potato": "ਆਲੂ",
+    "Pulses": "ਦਾਲਾਂ",
+    "Fruits": "ਫਲ",
+    "Vegetables": "ਸਬਜ਼ੀਆਂ",
+    "Other": "ਹੋਰ"
+  },
+  "grades": {
+    "A": "ਗ੍ਰੇਡ A",
+    "B": "ਗ੍ਰੇਡ B",
+    "C": "ਗ੍ਰੇਡ C",
+    "Standard": "ਮਿਆਰੀ",
+    "Organic": "ਜੈਵਿਕ"
+  },
+  "units": {
+    "quintal": "ਕੁਇੰਟਲ",
+    "kg": "ਕਿਲੋ",
+    "ton": "ਟਨ"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "व्यापार",
+    "aiVoice": "AI आणि आवाज",
+    "services": "सेवा आणि खाते",
+    "dashboard": "डॅशबोर्ड",
+    "marketplace": "बाजारपेठ",
+    "auctions": "थेट लिलाव",
+    "marketIntel": "बाजारभाव",
+    "aiAssistant": "AI सहाय्यक",
+    "messages": "आवाज चॅट",
+    "easyMode": "सोपा मोड",
+    "transactions": "व्यवहार",
+    "quality": "गुणवत्ता व QR",
+    "logistics": "वाहतूक",
+    "community": "शेतकरी समुदाय",
+    "rewards": "बक्षिसे",
+    "equipment": "कृषी अवजारे",
+    "wallet": "वॉलेट",
+    "disputes": "तक्रारी",
+    "admin": "अॅडमिन",
+    "profile": "माझे प्रोफाइल",
+    "logout": "लॉग आउट"
+  },
+  "landing": {
+    "login": "लॉगिन",
+    "register": "मोफत नोंदणी",
+    "headline1": "एक राष्ट्र. अनेक भाषा.",
+    "headline2": "एक कृषी बाजारपेठ.",
+    "startSelling": "विक्री सुरू करा",
+    "startBuying": "खरेदी सुरू करा",
+    "whyTitle": "AgriConnect AI का?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत आहे",
+    "quickActions": "त्वरित कृती"
+  },
+  "marketplace": {
+    "title": "कृषी बाजारपेठ",
+    "listCrop": "पीक जोडा",
+    "allCrops": "सर्व पिके",
+    "allGrades": "सर्व श्रेणी"
+  },
+  "crops": {
+    "Rice": "तांदूळ / भात",
+    "Wheat": "गहू",
+    "Maize": "मका",
+    "Tomato": "टोमॅटो",
+    "Onion": "कांदा",
+    "Cotton": "कापूस",
+    "Sugarcane": "ऊस",
+    "Potato": "बटाटा",
+    "Pulses": "कडधान्ये",
+    "Fruits": "फळे",
+    "Vegetables": "भाज्या",
+    "Other": "इतर"
+  },
+  "grades": {
+    "A": "ग्रेड A",
+    "B": "ग्रेड B",
+    "C": "ग्रेड C",
+    "Standard": "मानक",
+    "Organic": "सेंद्रिय"
+  },
+  "units": {
+    "quintal": "क्विंटल",
+    "kg": "किलो",
+    "ton": "टन"
+  }
+}

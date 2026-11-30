@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "বাণিজ্য",
+    "aiVoice": "AI ও ভয়েস",
+    "services": "সেবা ও অ্যাকাউন্ট",
+    "dashboard": "ড্যাশবোর্ড",
+    "marketplace": "বাজার",
+    "auctions": "লাইভ নিলাম",
+    "marketIntel": "বাজার দর",
+    "aiAssistant": "AI সহায়ক",
+    "messages": "ভয়েস চ্যাট",
+    "easyMode": "সহজ মোড",
+    "transactions": "লেনদেন",
+    "quality": "মান ও QR",
+    "logistics": "পরিবহন",
+    "community": "কৃষক সমাজ",
+    "rewards": "পুরস্কার",
+    "equipment": "কৃষি সরঞ্জাম",
+    "wallet": "ওয়ালেট",
+    "disputes": "অভিযোগ",
+    "admin": "অ্যাডমিন",
+    "profile": "আমার প্রোফাইল",
+    "logout": "লগ আউট"
+  },
+  "landing": {
+    "login": "লগইন",
+    "register": "বিনামূল্যে নিবন্ধন",
+    "headline1": "এক দেশ। বহু ভাষা।",
+    "headline2": "এক কৃষি বাজার।",
+    "startSelling": "বিক্রি শুরু করুন",
+    "startBuying": "কেনাকাটা শুরু করুন",
+    "whyTitle": "কেন AgriConnect AI?"
+  },
+  "dashboard": {
+    "welcome": "স্বাগতম",
+    "quickActions": "দ্রুত পদক্ষেপ"
+  },
+  "marketplace": {
+    "title": "কৃষি বাজার",
+    "listCrop": "ফসল যোগ করুন",
+    "allCrops": "সব ফসল",
+    "allGrades": "সব গ্রেড"
+  },
+  "crops": {
+    "Rice": "ধান / চাল",
+    "Wheat": "গম",
+    "Maize": "ভুট্টা",
+    "Tomato": "টমেটো",
+    "Onion": "পেঁয়াজ",
+    "Cotton": "তুলা",
+    "Sugarcane": "আখ",
+    "Potato": "আলু",
+    "Pulses": "ডাল",
+    "Fruits": "ফল",
+    "Vegetables": "সবজি",
+    "Other": "অন্যান্য"
+  },
+  "grades": {
+    "A": "গ্রেড A",
+    "B": "গ্রেড B",
+    "C": "গ্রেড C",
+    "Standard": "সাধারণ",
+    "Organic": "জৈব"
+  },
+  "units": {
+    "quintal": "কুইন্টাল",
+    "kg": "কেজি",
+    "ton": "টন"
+  }
+}

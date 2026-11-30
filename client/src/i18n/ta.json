@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "வணிகம்",
+    "aiVoice": "AI & குரல்",
+    "services": "சேவைகள் & கணக்கு",
+    "dashboard": "டாஷ்போர்டு",
+    "marketplace": "சந்தை",
+    "auctions": "நேரடி ஏலம்",
+    "marketIntel": "சந்தை விலை",
+    "aiAssistant": "AI உதவியாளர்",
+    "messages": "குரல் அரட்டை",
+    "easyMode": "எளிய முறை",
+    "transactions": "பரிவர்த்தனைகள்",
+    "quality": "தரம் & QR",
+    "logistics": "போக்குவரத்து",
+    "community": "விவசாயி சமூகம்",
+    "rewards": "வெகுமதிகள்",
+    "equipment": "கருவிகள் கடை",
+    "wallet": "வாலெட்",
+    "disputes": "புகார்கள்",
+    "admin": "நிர்வாகம்",
+    "profile": "என் சுயவிவரம்",
+    "logout": "வெளியேறு"
+  },
+  "landing": {
+    "login": "உள்நுழைக",
+    "register": "இலவச பதிவு",
+    "headline1": "ஒரு நாடு. பல மொழிகள்.",
+    "headline2": "ஒரு வேளாண் சந்தை.",
+    "startSelling": "விற்பனை தொடங்கு",
+    "startBuying": "கொள்முதல் தொடங்கு",
+    "whyTitle": "ஏன் AgriConnect AI?"
+  },
+  "dashboard": {
+    "welcome": "வரவேற்கிறோம்",
+    "quickActions": "விரைவு செயல்கள்"
+  },
+  "marketplace": {
+    "title": "வேளாண் சந்தை",
+    "listCrop": "பயிர் சேர்க்க",
+    "allCrops": "அனைத்து பயிர்கள்",
+    "allGrades": "அனைத்து தரங்கள்"
+  },
+  "crops": {
+    "Rice": "நெல் / அரிசி",
+    "Wheat": "கோதுமை",
+    "Maize": "மக்காச்சோளம்",
+    "Tomato": "தக்காளி",
+    "Onion": "வெங்காயம்",
+    "Cotton": "பருத்தி",
+    "Sugarcane": "கரும்பு",
+    "Potato": "உருளைக்கிழங்கு",
+    "Pulses": "பருப்பு வகைகள்",
+    "Fruits": "பழங்கள்",
+    "Vegetables": "காய்கறிகள்",
+    "Other": "மற்றவை"
+  },
+  "grades": {
+    "A": "தரம் A",
+    "B": "தரம் B",
+    "C": "தரம் C",
+    "Standard": "சாதாரண",
+    "Organic": "இயற்கை"
+  },
+  "units": {
+    "quintal": "குவிண்டால்",
+    "kg": "கிலோ",
+    "ton": "டன்"
+  }
+}

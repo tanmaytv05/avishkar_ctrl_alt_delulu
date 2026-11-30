@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "వ్యాపారం",
+    "aiVoice": "AI & వాయిస్",
+    "services": "సేవలు & ఖాతా",
+    "dashboard": "డాష్‌బోర్డ్",
+    "marketplace": "మార్కెట్",
+    "auctions": "లైవ్ వేలం",
+    "marketIntel": "మార్కెట్ ధరలు",
+    "aiAssistant": "AI సహాయకుడు",
+    "messages": "వాయిస్ చాట్",
+    "easyMode": "సులభ మోడ్",
+    "transactions": "లావాదేవీలు",
+    "quality": "నాణ్యత & QR",
+    "logistics": "రవాణా",
+    "community": "రైతు సంఘం",
+    "rewards": "రివార్డులు",
+    "equipment": "పరికరాల స్టోర్",
+    "wallet": "వాలెట్",
+    "disputes": "వివాదాలు",
+    "admin": "అడ్మిన్",
+    "profile": "నా ప్రొఫైల్",
+    "logout": "లాగ్ అవుట్"
+  },
+  "landing": {
+    "login": "లాగిన్",
+    "register": "ఉచిత నమోదు",
+    "headline1": "ఒకే దేశం. ఎన్నో భాషలు.",
+    "headline2": "ఒకే వ్యవసాయ మార్కెట్.",
+    "startSelling": "అమ్మకం ప్రారంభించండి",
+    "startBuying": "కొనుగోలు ప్రారంభించండి",
+    "whyTitle": "AgriConnect AI ఎందుకు?"
+  },
+  "dashboard": {
+    "welcome": "స్వాగతం",
+    "quickActions": "త్వరిత చర్యలు"
+  },
+  "marketplace": {
+    "title": "వ్యవసాయ మార్కెట్",
+    "listCrop": "పంటను చేర్చండి",
+    "allCrops": "అన్ని పంటలు",
+    "allGrades": "అన్ని గ్రేడ్‌లు"
+  },
+  "crops": {
+    "Rice": "వరి / బియ్యం",
+    "Wheat": "గోధుమ",
+    "Maize": "మొక్కజొన్న",
+    "Tomato": "టమాటో",
+    "Onion": "ఉల్లిపాయ",
+    "Cotton": "పత్తి",
+    "Sugarcane": "చెరకు",
+    "Potato": "బంగాళాదుంప",
+    "Pulses": "పప్పుధాన్యాలు",
+    "Fruits": "పండ్లు",
+    "Vegetables": "కూరగాయలు",
+    "Other": "ఇతర"
+  },
+  "grades": {
+    "A": "గ్రేడ్ A",
+    "B": "గ్రేడ్ B",
+    "C": "గ్రేడ్ C",
+    "Standard": "సాధారణ",
+    "Organic": "సేంద్రీయ"
+  },
+  "units": {
+    "quintal": "క్వింటాల్",
+    "kg": "కిలో",
+    "ton": "టన్"
+  }
+}

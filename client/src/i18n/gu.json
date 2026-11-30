@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "વેપાર",
+    "aiVoice": "AI અને અવાજ",
+    "services": "સેવાઓ અને ખાતું",
+    "dashboard": "ડેશબોર્ડ",
+    "marketplace": "બજાર",
+    "auctions": "લાઇવ હરાજી",
+    "marketIntel": "બજાર ભાવ",
+    "aiAssistant": "AI સહાયક",
+    "messages": "વૉઇસ ચેટ",
+    "easyMode": "સરળ મોડ",
+    "transactions": "વ્યવહારો",
+    "quality": "ગુણવત્તા અને QR",
+    "logistics": "પરિવહન",
+    "community": "ખેડૂત સમુદાય",
+    "rewards": "પુરસ્કારો",
+    "equipment": "સાધન સ્ટોર",
+    "wallet": "વૉલેટ",
+    "disputes": "વિવાદો",
+    "admin": "એડમિન",
+    "profile": "મારી પ્રોફાઇલ",
+    "logout": "લૉગ આઉટ"
+  },
+  "landing": {
+    "login": "લૉગિન",
+    "register": "મફત નોંધણી",
+    "headline1": "એક રાષ્ટ્ર. અનેક ભાષાઓ.",
+    "headline2": "એક કૃષિ બજાર.",
+    "startSelling": "વેચાણ શરૂ કરો",
+    "startBuying": "ખરીદી શરૂ કરો",
+    "whyTitle": "AgriConnect AI કેમ?"
+  },
+  "dashboard": {
+    "welcome": "સ્વાગત છે",
+    "quickActions": "ઝડપી ક્રિયાઓ"
+  },
+  "marketplace": {
+    "title": "કૃષિ બજાર",
+    "listCrop": "પાક ઉમેરો",
+    "allCrops": "બધા પાક",
+    "allGrades": "બધા ગ્રેડ"
+  },
+  "crops": {
+    "Rice": "ડાંગર / ચોખા",
+    "Wheat": "ઘઉં",
+    "Maize": "મકાઈ",
+    "Tomato": "ટામેટા",
+    "Onion": "ડુંગળી",
+    "Cotton": "કપાસ",
+    "Sugarcane": "શેરડી",
+    "Potato": "બટાકા",
+    "Pulses": "કઠોળ",
+    "Fruits": "ફળો",
+    "Vegetables": "શાકભાજી",
+    "Other": "અન્ય"
+  },
+  "grades": {
+    "A": "ગ્રેડ A",
+    "B": "ગ્રેડ B",
+    "C": "ગ્રેડ C",
+    "Standard": "સામાન્ય",
+    "Organic": "ઓર્ગેનિક"
+  },
+  "units": {
+    "quintal": "ક્વિન્ટલ",
+    "kg": "કિલો",
+    "ton": "ટન"
+  }
+}

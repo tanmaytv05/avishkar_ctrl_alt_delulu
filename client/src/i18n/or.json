@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "trading": "ବାଣିଜ୍ୟ",
+    "aiVoice": "AI ଓ ସ୍ୱର",
+    "services": "ସେବା ଓ ଖାତା",
+    "dashboard": "ଡ୍ୟାସବୋର୍ଡ",
+    "marketplace": "ବଜାର",
+    "auctions": "ଲାଇଭ୍ ନିଲାମ",
+    "marketIntel": "ବଜାର ଦର",
+    "aiAssistant": "AI ସହାୟକ",
+    "messages": "ଭଏସ୍ ଚାଟ୍",
+    "easyMode": "ସହଜ ମୋଡ୍",
+    "transactions": "କାରବାର",
+    "quality": "ଗୁଣବତ୍ତା ଓ QR",
+    "logistics": "ପରିବହନ",
+    "community": "କୃଷକ ସମାଜ",
+    "rewards": "ପୁରସ୍କାର",
+    "equipment": "ଯନ୍ତ୍ରପାତି ଷ୍ଟୋର୍",
+    "wallet": "ୱାଲେଟ୍",
+    "disputes": "ଅଭିଯୋଗ",
+    "admin": "ଆଡମିନ୍",
+    "profile": "ମୋ ପ୍ରୋଫାଇଲ୍",
+    "logout": "ଲଗ୍ ଆଉଟ୍"
+  },
+  "landing": {
+    "login": "ଲଗଇନ୍",
+    "register": "ମାଗଣା ପଞ୍ଜୀକରଣ",
+    "headline1": "ଗୋଟିଏ ଦେଶ। ଅନେକ ଭାଷା।",
+    "headline2": "ଗୋଟିଏ କୃଷି ବଜାର।",
+    "startSelling": "ବିକ୍ରି ଆରମ୍ଭ କରନ୍ତୁ",
+    "startBuying": "କିଣା ଆରମ୍ଭ କରନ୍ତୁ",
+    "whyTitle": "AgriConnect AI କାହିଁକି?"
+  },
+  "dashboard": {
+    "welcome": "ସ୍ୱାଗତ",
+    "quickActions": "ତ୍ୱରିତ କାର୍ଯ୍ୟ"
+  },
+  "marketplace": {
+    "title": "କୃଷି ବଜାର",
+    "listCrop": "ଫସଲ ଯୋଡ଼ନ୍ତୁ",
+    "allCrops": "ସମସ୍ତ ଫସଲ",
+    "allGrades": "ସମସ୍ତ ଗ୍ରେଡ୍"
+  },
+  "crops": {
+    "Rice": "ଧାନ / ଚାଉଳ",
+    "Wheat": "ଗହମ",
+    "Maize": "ମକା",
+    "Tomato": "ଟମାଟୋ",
+    "Onion": "ପିଆଜ",
+    "Cotton": "କପା",
+    "Sugarcane": "ଆଖୁ",
+    "Potato": "ଆଳୁ",
+    "Pulses": "ଡାଲି",
+    "Fruits": "ଫଳ",
+    "Vegetables": "ପନିପରିବା",
+    "Other": "ଅନ୍ୟାନ୍ୟ"
+  },
+  "grades": {
+    "A": "ଗ୍ରେଡ୍ A",
+    "B": "ଗ୍ରେଡ୍ B",
+    "C": "ଗ୍ରେଡ୍ C",
+    "Standard": "ସାଧାରଣ",
+    "Organic": "ଜୈବିକ"
+  },
+  "units": {
+    "quintal": "କ୍ୱିଣ୍ଟାଲ୍",
+    "kg": "କିଲୋ",
+    "ton": "ଟନ୍"
+  }
+}
