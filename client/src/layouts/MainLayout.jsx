@@ -12,10 +12,11 @@ import {
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import api from '../services/api';
 
 const navSections = [
   {
-    title: 'Trading',
+    titleKey: 'nav.trading',
     items: [
       { key: 'nav.dashboard', path: '/dashboard', icon: FiHome, end: true },
       { key: 'nav.easyMode', path: '/dashboard/easy-mode', icon: FiMic },
@@ -25,7 +26,7 @@ const navSections = [
     ],
   },
   {
-    title: 'AI & Voice',
+    titleKey: 'nav.aiVoice',
     items: [
       { key: 'nav.marketIntel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
       { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
@@ -33,26 +34,36 @@ const navSections = [
     ],
   },
   {
-    title: 'Services & Account',
+    titleKey: 'nav.services',
     items: [
-      { label: 'Quality & QR', path: '/dashboard/quality', icon: FiCheckCircle },
-      { label: 'Logistics', path: '/dashboard/logistics', icon: FiTruck },
-      { label: 'Community', path: '/dashboard/community', icon: FiUsers },
-      { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
-      { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
-      { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
-      { label: 'Disputes', path: '/dashboard/disputes', icon: FiAlertTriangle },
-      { label: 'Admin Panel', path: '/dashboard/admin', icon: FiShield, roles: ['admin'] },
+      { key: 'nav.quality', path: '/dashboard/quality', icon: FiCheckCircle },
+      { key: 'nav.logistics', path: '/dashboard/logistics', icon: FiTruck },
+      { key: 'nav.community', path: '/dashboard/community', icon: FiUsers },
+      { key: 'nav.rewards', path: '/dashboard/rewards', icon: FiAward },
+      { key: 'nav.equipment', path: '/dashboard/equipment', icon: FiTool },
+      { key: 'nav.wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },
+      { key: 'nav.disputes', path: '/dashboard/disputes', icon: FiAlertTriangle },
+      { key: 'nav.admin', path: '/dashboard/admin', icon: FiShield, roles: ['admin'] },
       { key: 'nav.profile', path: '/dashboard/profile', icon: FiUser },
     ],
   },
 ];
 
 export default function MainLayout() {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { t, i18n } = useTranslation();
+
+  const handleLanguageChange = async (newLang) => {
+    await i18n.changeLanguage(newLang);
+    updateUser({ preferredLanguage: newLang });
+    try {
+      await api.patch('/auth/language-preference', { preferredLanguage: newLang });
+    } catch {
+      // Non-blocking: UI language still switches immediately
+    }
+  };
 
   const handleLogout = () => {
     logout();
@@ -87,9 +98,9 @@ export default function MainLayout() {
             if (visibleItems.length === 0) return null;
 
             return (
-              <div key={section.title}>
+              <div key={section.titleKey}>
                 <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-wider text-primary-200/70">
-                  {section.title}
+                  {t(section.titleKey)}
                 </p>
                 <div className="space-y-0.5">
                   {visibleItems.map((item) => (
@@ -157,7 +168,7 @@ export default function MainLayout() {
           <div className="flex items-center gap-4">
             <select
               value={i18n.language?.slice(0, 2) || 'en'}
-              onChange={(e) => i18n.changeLanguage(e.target.value)}
+              onChange={(e) => handleLanguageChange(e.target.value)}
               className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-medium text-gray-700"
               aria-label="Interface language"
             >

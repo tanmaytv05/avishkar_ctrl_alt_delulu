@@ -1,5 +1,8 @@
 {
   "nav": {
+    "trading": "व्यापार",
+    "aiVoice": "AI और आवाज़",
+    "services": "सेवाएं और खाता",
     "dashboard": "डैशबोर्ड",
     "marketplace": "बाज़ार",
     "auctions": "लाइव नीलामी",
@@ -8,12 +11,41 @@
     "messages": "आवाज़ चैट",
     "easyMode": "आसान मोड",
     "transactions": "लेन-देन",
+    "quality": "गुणवत्ता और QR",
+    "logistics": "परिवहन",
+    "community": "किसान समुदाय",
+    "rewards": "पुरस्कार",
+    "equipment": "कृषि उपकरण",
+    "wallet": "खरीदार वॉलेट",
+    "disputes": "विवाद",
+    "admin": "एडमिन पैनल",
     "profile": "मेरी प्रोफ़ाइल",
     "logout": "लॉग आउट"
   },
   "dashboard": {
     "welcome": "नमस्ते",
+    "farmerSubtitle": "अपनी फसलें बेचें, लाइव बोली देखें और कमाई ट्रैक करें।",
+    "buyerSubtitle": "ताज़ा फसलें खोजें, बोली लगाएं और ऑर्डर प्रबंधित करें।",
+    "adminSubtitle": "प्लेटफ़ॉर्म गतिविधि और उपयोगकर्ताओं की निगरानी करें।",
+    "otherSubtitle": "आपका AgriConnect AI डैशबोर्ड।",
+    "myListings": "मेरी फसलें",
+    "activeAuctions": "सक्रिय नीलामी",
+    "estimatedEarnings": "अनुमानित कमाई",
+    "rewardPoints": "पुरस्कार अंक",
+    "myBids": "मेरी बोलियाँ",
+    "wonAuctions": "जीती हुई नीलामी",
+    "walletBalance": "वॉलेट बैलेंस",
+    "totalUsers": "कुल उपयोगकर्ता",
+    "activeListings": "सक्रिय फसलें",
+    "transactions": "लेन-देन",
+    "totalBids": "कुल बोलियाँ",
+    "quickActions": "त्वरित कार्य",
+    "completeProfile": "प्रोफ़ाइल पूरा करें",
+    "verifyOtp": "मोबाइल सत्यापित करें (OTP)",
+    "easyMode": "आसान मोड",
     "listCrop": "+ फसल बेचें",
-    "browseMarketplace": "फसलें देखें"
+    "liveAuctions": "लाइव नीलामी",
+    "voiceChat": "आवाज़ चैट",
+    "browseMarketplace": "बाज़ार देखें"
   }
 }
