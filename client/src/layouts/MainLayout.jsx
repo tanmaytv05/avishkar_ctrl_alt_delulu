@@ -7,7 +7,8 @@ import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
   FiMenu, FiX, FiUser, FiFileText, FiTrendingUp, FiCpu,
-  FiMessageSquare, FiMic, FiTool, FiCreditCard,
+  FiMessageSquare, FiMic, FiTool, FiCreditCard, FiCheckCircle,
+  FiTruck, FiUsers,
 } from 'react-icons/fi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +22,9 @@ const navItems = [
   { key: 'nav.aiAssistant', path: '/dashboard/ai-assistant', icon: FiCpu },
   { key: 'nav.messages', path: '/dashboard/messages', icon: FiMessageSquare },
   { key: 'nav.transactions', path: '/dashboard/transactions', icon: FiFileText },
+  { label: 'Quality & QR', path: '/dashboard/quality', icon: FiCheckCircle },
+  { label: 'Logistics', path: '/dashboard/logistics', icon: FiTruck },
+  { label: 'Community', path: '/dashboard/community', icon: FiUsers },
   { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },
   { label: 'Equipment Store', path: '/dashboard/equipment', icon: FiTool },
   { label: 'Buyer Wallet', path: '/dashboard/wallet', icon: FiCreditCard, roles: ['buyer', 'fpo', 'company', 'admin'] },

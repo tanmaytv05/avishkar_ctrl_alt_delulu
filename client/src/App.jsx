@@ -28,6 +28,9 @@ import EasyModePage from './pages/EasyModePage';
 import RewardsPage from './pages/RewardsPage';
 import EquipmentStorePage from './pages/EquipmentStorePage';
 import WalletPage from './pages/WalletPage';
+import QualityPage from './pages/QualityPage';
+import LogisticsPage from './pages/LogisticsPage';
+import CommunityPage from './pages/CommunityPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -71,6 +74,9 @@ function App() {
         <Route path="rewards" element={<RewardsPage />} />
         <Route path="equipment" element={<EquipmentStorePage />} />
         <Route path="wallet" element={<WalletPage />} />
+        <Route path="quality" element={<QualityPage />} />
+        <Route path="logistics" element={<LogisticsPage />} />
+        <Route path="community" element={<CommunityPage />} />
         {/* Future child routes will be added per module */}
       </Route>
 

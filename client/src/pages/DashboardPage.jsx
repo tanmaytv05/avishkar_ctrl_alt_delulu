@@ -97,11 +97,11 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Phase 6 Notice */}
+      {/* Phase 7 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 6 – Rewards, Equipment Store & Buyer Wallet Active.</strong> Farmers earn loyalty points
-          and redeem them on agricultural inputs; buyers can manage sandbox prepaid funds and settle deals.
+          <strong>Phase 7 – Quality, Logistics & Farmer Community Active.</strong> Generate digital Lot IDs
+          for quality verification, track shipments from pickup to completion, and connect in cross-state translated communities.
         </p>
       </div>
     </div>

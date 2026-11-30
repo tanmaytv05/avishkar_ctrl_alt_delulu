@@ -26,6 +26,9 @@ import messageRoutes from './modules/messages/message.routes.js';
 import rewardRoutes from './modules/rewards/reward.routes.js';
 import equipmentRoutes from './modules/equipment/equipment.routes.js';
 import walletRoutes from './modules/wallet/wallet.routes.js';
+import qualityRoutes from './modules/quality/quality.routes.js';
+import logisticsRoutes from './modules/logistics/logistics.routes.js';
+import communityRoutes from './modules/community/community.routes.js';
 
 const app = express();
 
@@ -80,6 +83,9 @@ app.use('/api/messages', messageRoutes);
 app.use('/api/rewards', rewardRoutes);
 app.use('/api/equipment', equipmentRoutes);
 app.use('/api/wallet', walletRoutes);
+app.use('/api/quality', qualityRoutes);
+app.use('/api/logistics', logisticsRoutes);
+app.use('/api/community', communityRoutes);
 // Future routes will be registered here as modules are built:
 // app.use('/api/listings', listingRoutes);
 // app.use('/api/auctions', auctionRoutes);
