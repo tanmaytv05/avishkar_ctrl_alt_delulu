@@ -82,26 +82,26 @@ export default function DashboardPage() {
           {user?.role === 'farmer' && (
             <>
               <Link to="/dashboard/listings/new" className="btn-primary text-sm">+ List Crop</Link>
-              <Link to="/dashboard/my-listings" className="btn-secondary text-sm">My Listings</Link>
               <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
-              <Link to="/dashboard/transactions" className="btn-secondary text-sm">Transactions</Link>
+              <Link to="/dashboard/market-intelligence" className="btn-secondary text-sm">Market Prices</Link>
+              <Link to="/dashboard/ai-assistant" className="btn-secondary text-sm">AI Assistant</Link>
             </>
           )}
           {user?.role === 'buyer' && (
             <>
               <Link to="/dashboard/marketplace" className="btn-primary text-sm">Browse Marketplace</Link>
               <Link to="/dashboard/auctions" className="btn-secondary text-sm">Live Auctions</Link>
-              <Link to="/dashboard/transactions" className="btn-secondary text-sm">Transactions</Link>
+              <Link to="/dashboard/market-intelligence" className="btn-secondary text-sm">Market Prices</Link>
             </>
           )}
         </div>
       </div>
 
-      {/* Phase 3 Notice */}
+      {/* Phase 4 Notice */}
       <div className="mt-10 card border-green-200 bg-green-50">
         <p className="text-sm text-green-800">
-          <strong>Phase 3 – Live Bidding Engine Active.</strong> Farmers can launch auctions from any crop listing,
-          buyers compete in real time via Socket.IO, and farmer bid acceptance creates verified transactions.
+          <strong>Phase 4 – AI & Market Intelligence Active.</strong> Compare Government MSP, Mandi modal prices,
+          and live bids, forecast trends, calculate deterministic net returns, and chat with the AI Assistant.
         </p>
       </div>
     </div>

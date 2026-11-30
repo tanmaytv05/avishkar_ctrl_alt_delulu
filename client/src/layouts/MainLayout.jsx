@@ -6,7 +6,7 @@ import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   FiHome, FiShoppingBag, FiBarChart2, FiAward, FiLogOut,
-  FiMenu, FiX, FiUser, FiFileText,
+  FiMenu, FiX, FiUser, FiFileText, FiTrendingUp, FiCpu,
 } from 'react-icons/fi';
 import { useState } from 'react';
 
@@ -14,6 +14,8 @@ const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: FiHome },
   { label: 'Marketplace', path: '/dashboard/marketplace', icon: FiShoppingBag },
   { label: 'Live Auctions', path: '/dashboard/auctions', icon: FiBarChart2 },
+  { label: 'Market Intel', path: '/dashboard/market-intelligence', icon: FiTrendingUp },
+  { label: 'AI Assistant', path: '/dashboard/ai-assistant', icon: FiCpu },
   { label: 'Transactions', path: '/dashboard/transactions', icon: FiFileText },
   { label: 'My Profile', path: '/dashboard/profile', icon: FiUser },
   // { label: 'Rewards', path: '/dashboard/rewards', icon: FiAward },

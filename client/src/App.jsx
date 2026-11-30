@@ -21,6 +21,8 @@ import MyListingsPage from './pages/MyListingsPage';
 import AuctionsPage from './pages/AuctionsPage';
 import AuctionDetailPage from './pages/AuctionDetailPage';
 import TransactionsPage from './pages/TransactionsPage';
+import MarketIntelligencePage from './pages/MarketIntelligencePage';
+import AiAssistantPage from './pages/AiAssistantPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 /** Protected route wrapper */
@@ -57,6 +59,8 @@ function App() {
         <Route path="auctions" element={<AuctionsPage />} />
         <Route path="auctions/:id" element={<AuctionDetailPage />} />
         <Route path="transactions" element={<TransactionsPage />} />
+        <Route path="market-intelligence" element={<MarketIntelligencePage />} />
+        <Route path="ai-assistant" element={<AiAssistantPage />} />
         {/* Future child routes will be added per module */}
       </Route>
 
