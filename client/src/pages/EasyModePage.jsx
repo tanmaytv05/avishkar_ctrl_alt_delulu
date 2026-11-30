@@ -3,6 +3,7 @@
  */
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiMic, FiCheck, FiVolume2, FiShoppingBag, FiTrendingUp, FiMessageSquare } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -10,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function EasyModePage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [transcript, setTranscript] = useState('');
@@ -97,8 +99,8 @@ export default function EasyModePage() {
     <div className="mx-auto max-w-4xl space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">Farmer Easy Mode</h1>
-          <p className="text-base text-gray-600">Large buttons and voice-first trading</p>
+          <h1 className="text-3xl font-extrabold text-gray-900">{t('easyMode.title')}</h1>
+          <p className="text-base text-gray-600">{t('easyMode.subtitle')}</p>
         </div>
         <button
           onClick={() =>
@@ -106,7 +108,7 @@ export default function EasyModePage() {
           }
           className="btn-secondary inline-flex items-center gap-2 text-base"
         >
-          <FiVolume2 size={20} /> Listen Instructions
+          <FiVolume2 size={20} /> {t('easyMode.listenGuide')}
         </button>
       </div>
 
@@ -117,27 +119,27 @@ export default function EasyModePage() {
           className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-blue-600 p-6 text-white shadow hover:bg-blue-700"
         >
           <FiTrendingUp size={36} />
-          <span className="text-lg font-bold">Check Live Bids</span>
+          <span className="text-lg font-bold">{t('easyMode.checkBids')}</span>
         </Link>
         <Link
           to="/dashboard/market-intelligence"
           className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-amber-500 p-6 text-white shadow hover:bg-amber-600"
         >
           <FiShoppingBag size={36} />
-          <span className="text-lg font-bold">Market Prices</span>
+          <span className="text-lg font-bold">{t('easyMode.marketPrices')}</span>
         </Link>
         <Link
           to="/dashboard/messages"
           className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-purple-600 p-6 text-white shadow hover:bg-purple-700"
         >
           <FiMessageSquare size={36} />
-          <span className="text-lg font-bold">Talk to Buyer</span>
+          <span className="text-lg font-bold">{t('easyMode.talkBuyer')}</span>
         </Link>
       </div>
 
       {/* Voice Crop Listing Card */}
       <div className="card space-y-5 border-2 border-primary-200">
-        <h2 className="text-xl font-bold text-gray-900">List Crop Using Your Voice</h2>
+        <h2 className="text-xl font-bold text-gray-900">{t('easyMode.voiceListingTitle')}</h2>
 
         <div className="flex flex-col items-center gap-4 sm:flex-row">
           <button
@@ -148,7 +150,7 @@ export default function EasyModePage() {
             }`}
           >
             <FiMic size={28} />
-            {listening ? 'Listening…' : 'Tap & Speak'}
+            {listening ? t('easyMode.listening') : t('easyMode.tapSpeak')}
           </button>
 
           <button

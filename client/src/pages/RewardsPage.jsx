@@ -3,11 +3,13 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiAward, FiShoppingCart, FiArrowUpRight, FiArrowDownLeft } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 
 export default function RewardsPage() {
+  const { t } = useTranslation();
   const [account, setAccount] = useState(null);
   const [history, setHistory] = useState([]);
   const [note, setNote] = useState('');
@@ -35,30 +37,30 @@ export default function RewardsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Rewards & Loyalty Points</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('rewards.title')}</h1>
           <p className="text-sm text-gray-500">
-            Earn points for completing profiles, listing crops, and closing sales
+            {t('rewards.subtitle')}
           </p>
         </div>
         <Link to="/dashboard/equipment" className="btn-primary inline-flex items-center gap-2 text-sm">
-          <FiShoppingCart /> Redeem in Equipment Store
+          <FiShoppingCart /> {t('rewards.redeemBtn')}
         </Link>
       </div>
 
       {/* Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card border-l-4 border-accent-500">
-          <p className="text-xs font-semibold uppercase text-gray-500">Available Points</p>
+          <p className="text-xs font-semibold uppercase text-gray-500">{t('rewards.available')}</p>
           <p className="mt-2 text-3xl font-extrabold text-primary-700 flex items-center gap-2">
             <FiAward className="text-accent-500" /> {account?.totalPoints ?? 0}
           </p>
         </div>
         <div className="card">
-          <p className="text-xs font-semibold uppercase text-gray-500">Total Earned</p>
+          <p className="text-xs font-semibold uppercase text-gray-500">{t('rewards.earned')}</p>
           <p className="mt-2 text-2xl font-bold text-green-700">{account?.earnedPoints ?? 0}</p>
         </div>
         <div className="card">
-          <p className="text-xs font-semibold uppercase text-gray-500">Total Redeemed</p>
+          <p className="text-xs font-semibold uppercase text-gray-500">{t('rewards.redeemed')}</p>
           <p className="mt-2 text-2xl font-bold text-gray-700">{account?.redeemedPoints ?? 0}</p>
         </div>
       </div>

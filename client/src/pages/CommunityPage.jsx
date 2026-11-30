@@ -2,6 +2,7 @@
  * Cross-State Farmer Community page – crop/state groups, posts, likes, comments & translation.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiUsers, FiHeart, FiGlobe, FiSend, FiMessageCircle } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -9,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function CommunityPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [groups, setGroups] = useState([]);
   const [selectedGroup, setSelectedGroup] = useState('');
   const [posts, setPosts] = useState([]);
@@ -109,9 +111,9 @@ export default function CommunityPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Cross-State Farmer Community</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('community.title')}</h1>
         <p className="text-sm text-gray-500">
-          Connect across Karnataka, Rajasthan, Maharashtra & all India — translate posts to your language
+          {t('community.subtitle')}
         </p>
       </div>
 

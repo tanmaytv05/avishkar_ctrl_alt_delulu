@@ -2,6 +2,7 @@
  * Quality Verification & Digital Lot Tracking page.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiCheckCircle, FiSearch, FiShield, FiRefreshCw } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -9,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function QualityPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [reports, setReports] = useState([]);
   const [myListings, setMyListings] = useState([]);
   const [lookupCode, setLookupCode] = useState('');
@@ -88,9 +90,9 @@ export default function QualityPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Quality Verification & Digital Lot Tracking</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('quality.title')}</h1>
         <p className="text-sm text-gray-500">
-          Separate farmer-declared and verifier-measured quality with unique Lot IDs
+          {t('quality.subtitle')}
         </p>
       </div>
 

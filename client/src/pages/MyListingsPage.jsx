@@ -3,11 +3,13 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiPlus, FiEye } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 
 export default function MyListingsPage() {
+  const { t } = useTranslation();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -29,11 +31,11 @@ export default function MyListingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">My Crop Listings</h1>
-          <p className="text-sm text-gray-500">Manage your produce lots and track reservations</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('myListings.title')}</h1>
+          <p className="text-sm text-gray-500">{t('myListings.subtitle')}</p>
         </div>
         <Link to="/dashboard/listings/new" className="btn-primary inline-flex items-center gap-2 text-sm">
-          <FiPlus /> + List New Crop
+          <FiPlus /> {t('myListings.addBtn')}
         </Link>
       </div>
 

@@ -3,6 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { FiCheckCircle, FiAlertCircle, FiSave, FiUser } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
@@ -35,6 +36,7 @@ const LANGUAGES = [
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [completion, setCompletion] = useState(user?.profileCompletion || 0);
@@ -253,7 +255,7 @@ export default function ProfilePage() {
         {/* Profile Completion Indicator */}
         <div className="mt-6">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-gray-700">Profile Completion</span>
+            <span className="font-medium text-gray-700">{t('profile.completion')}</span>
             <span className="font-bold text-primary-700">{completion}%</span>
           </div>
           <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-gray-200">

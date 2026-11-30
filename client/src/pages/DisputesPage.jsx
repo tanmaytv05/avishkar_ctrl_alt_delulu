@@ -2,11 +2,13 @@
  * Disputes & Support page – raise and track transaction/quality/delivery disputes.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiAlertTriangle, FiSend } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 
 export default function DisputesPage() {
+  const { t } = useTranslation();
   const [disputes, setDisputes] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [form, setForm] = useState({
@@ -55,9 +57,9 @@ export default function DisputesPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dispute Resolution Center</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('disputes.title')}</h1>
         <p className="text-sm text-gray-500">
-          Report quantity, quality, delivery, or payment issues for human administrator review
+          {t('disputes.subtitle')}
         </p>
       </div>
 

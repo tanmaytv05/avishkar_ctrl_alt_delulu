@@ -2,11 +2,13 @@
  * Buyer Prepaid Wallet page (Sandbox / Test Mode).
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiDollarSign, FiPlusCircle, FiShield, FiArrowDownLeft, FiArrowUpRight } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 
 export default function WalletPage() {
+  const { t } = useTranslation();
   const [wallet, setWallet] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [sandboxNotice, setSandboxNotice] = useState('');
@@ -54,8 +56,8 @@ export default function WalletPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Buyer Prepaid Wallet (Sandbox)</h1>
-        <p className="text-sm text-gray-500">Manage simulated funds for crop auction settlements</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t('wallet.title')}</h1>
+        <p className="text-sm text-gray-500">{t('wallet.subtitle')}</p>
       </div>
 
       {sandboxNotice && (

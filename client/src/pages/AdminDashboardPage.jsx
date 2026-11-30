@@ -3,11 +3,13 @@
  * and human-reviewed fraud alerts.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiShield, FiUsers, FiCheckCircle, FiAlertTriangle, FiRefreshCw } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 
 export default function AdminDashboardPage() {
+  const { t } = useTranslation();
   const [metrics, setMetrics] = useState(null);
   const [users, setUsers] = useState([]);
   const [disputes, setDisputes] = useState([]);
@@ -106,11 +108,11 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Administrator Dashboard</h1>
-          <p className="text-sm text-gray-500">Platform-wide monitoring, verification, disputes & trust review</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('admin.title')}</h1>
+          <p className="text-sm text-gray-500">{t('admin.subtitle')}</p>
         </div>
         <button onClick={runFraudScan} className="btn-secondary inline-flex items-center gap-2 text-sm">
-          <FiRefreshCw /> Run Rule-Based Fraud Scan
+          <FiRefreshCw /> {t('admin.scanBtn')}
         </button>
       </div>
 

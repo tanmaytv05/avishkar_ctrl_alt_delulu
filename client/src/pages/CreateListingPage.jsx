@@ -3,6 +3,7 @@
  */
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiArrowLeft, FiCheck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -15,6 +16,7 @@ const CROP_CATEGORIES = [
 
 export default function CreateListingPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
@@ -93,8 +95,8 @@ export default function CreateListingPage() {
           <Link to="/dashboard/marketplace" className="inline-flex items-center gap-1.5 text-sm text-primary-600 hover:underline">
             <FiArrowLeft /> Back to Marketplace
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-gray-900">List Agricultural Produce</h1>
-          <p className="text-sm text-gray-500">Publish your crop lot directly to verified buyers across India</p>
+          <h1 className="mt-2 text-2xl font-bold text-gray-900">{t('createListing.title')}</h1>
+          <p className="text-sm text-gray-500">{t('createListing.subtitle')}</p>
         </div>
       </div>
 

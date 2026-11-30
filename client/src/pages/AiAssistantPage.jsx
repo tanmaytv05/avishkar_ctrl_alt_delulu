@@ -2,6 +2,7 @@
  * AI Assistant & Deterministic Net-Return Engine page.
  */
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiSend, FiCpu, FiDollarSign, FiAward } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -15,6 +16,7 @@ const QUICK_PROMPTS = [
 
 export default function AiAssistantPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -80,9 +82,9 @@ export default function AiAssistantPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">AI Agricultural Assistant & Net-Return Advisor</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('aiAssistant.title')}</h1>
         <p className="text-sm text-gray-500">
-          Grounded in live AgriConnect AI listings, bids, and reference mandi prices
+          {t('aiAssistant.subtitle')}
         </p>
       </div>
 
@@ -91,7 +93,7 @@ export default function AiAssistantPage() {
         <div className="card flex h-[560px] flex-col">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
             <FiCpu className="text-primary-600" size={20} />
-            <h2 className="font-bold text-gray-900">AgriConnect AI Chat</h2>
+            <h2 className="font-bold text-gray-900">{t('aiAssistant.chatTitle')}</h2>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto py-4 pr-1">

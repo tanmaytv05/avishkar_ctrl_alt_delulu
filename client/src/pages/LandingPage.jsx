@@ -2,6 +2,7 @@
  * Landing page – public homepage.
  */
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiShield, FiGlobe, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 const features = [
@@ -12,22 +13,32 @@ const features = [
 ];
 
 export default function LandingPage() {
+  const { t, i18n } = useTranslation();
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary-50 to-white">
       {/* Nav */}
       <nav className="flex items-center justify-between px-6 py-4 lg:px-16">
         <span className="text-2xl font-bold text-primary-700">🌾 AgriConnect AI</span>
-        <div className="flex gap-3">
-          <Link to="/login" className="btn-secondary text-sm">Login</Link>
-          <Link to="/register" className="btn-primary text-sm">Register Free</Link>
+        <div className="flex items-center gap-3">
+          <select
+            value={i18n.language?.slice(0, 2) || 'en'}
+            onChange={(e) => i18n.changeLanguage(e.target.value)}
+            className="rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700"
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          </select>
+          <Link to="/login" className="btn-secondary text-sm">{t('landing.login')}</Link>
+          <Link to="/register" className="btn-primary text-sm">{t('landing.register')}</Link>
         </div>
       </nav>
 
       {/* Hero */}
       <section className="mx-auto mt-12 max-w-4xl text-center px-6">
         <h1 className="text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
-          One Nation. Many Languages.<br />
-          <span className="text-primary-600">One Agricultural Marketplace.</span>
+          {t('landing.headline1')}<br />
+          <span className="text-primary-600">{t('landing.headline2')}</span>
         </h1>
         <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
           Sell your crops directly to buyers across India through transparent competitive bidding. 
@@ -35,10 +46,10 @@ export default function LandingPage() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Link to="/register" className="btn-primary flex items-center gap-2 text-base">
-            Start Selling <FiArrowRight />
+            {t('landing.startSelling')} <FiArrowRight />
           </Link>
           <Link to="/register?role=buyer" className="btn-accent flex items-center gap-2 text-base">
-            Start Buying <FiArrowRight />
+            {t('landing.startBuying')} <FiArrowRight />
           </Link>
         </div>
       </section>

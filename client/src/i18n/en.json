@@ -87,5 +87,121 @@
     "noBids": "No bids yet",
     "totalBids": "Total Bids",
     "enterRoom": "Enter Bidding Room"
+  },
+  "easyMode": {
+    "title": "Farmer Easy Mode",
+    "subtitle": "Large buttons and voice-first trading",
+    "listenGuide": "Listen Instructions",
+    "checkBids": "Check Live Bids",
+    "marketPrices": "Market Prices",
+    "talkBuyer": "Talk to Buyer",
+    "voiceListingTitle": "List Crop Using Your Voice",
+    "tapSpeak": "Tap & Speak",
+    "listening": "Listening…",
+    "extract": "Extract",
+    "confirmPublish": "Confirm & Publish Crop Listing"
+  },
+  "marketIntel": {
+    "title": "AI Market Intelligence",
+    "subtitle": "Compare Government MSP, Mandi reference prices, and live AgriConnect AI buyer bids",
+    "mspTitle": "Government MSP Reference",
+    "mandiTitle": "Mandi Modal Reference",
+    "topBidTitle": "AgriConnect AI Top Bid",
+    "comparisonTitle": "Mandi-Wise Price Comparison"
+  },
+  "aiAssistant": {
+    "title": "AI Agricultural Assistant & Net-Return Advisor",
+    "subtitle": "Grounded in live AgriConnect AI listings, bids, and reference mandi prices",
+    "chatTitle": "AgriConnect AI Chat",
+    "netReturnTitle": "Net-Return & Buyer Matching Engine",
+    "calculateBtn": "Calculate Net Returns & Match Buyers",
+    "send": "Send"
+  },
+  "messages": {
+    "title": "Real-Time Multilingual & Voice Chat",
+    "subtitle": "Communicate across Indian states — Kannada ↔ Hindi ↔ English with original + translated display",
+    "activeChats": "Active Chats",
+    "startNew": "Start New Chat",
+    "send": "Send"
+  },
+  "quality": {
+    "title": "Quality Verification & Digital Lot Tracking",
+    "subtitle": "Separate farmer-declared and verifier-measured quality with unique Lot IDs",
+    "verifyBtn": "Verify Lot Report",
+    "reportsTitle": "Digital Lot Reports"
+  },
+  "logistics": {
+    "title": "Logistics & Transportation",
+    "subtitle": "Coordinate pickup, transport quotes, and milestone-based shipment tracking",
+    "scheduleTitle": "Schedule New Shipment",
+    "scheduleBtn": "Schedule Shipment",
+    "yourShipments": "Your Shipments"
+  },
+  "community": {
+    "title": "Cross-State Farmer Community",
+    "subtitle": "Connect across Karnataka, Rajasthan, Maharashtra & all India — translate posts to your language",
+    "groupsTitle": "Farmer Groups",
+    "postBtn": "Post to Group"
+  },
+  "rewards": {
+    "title": "Rewards & Loyalty Points",
+    "subtitle": "Earn points for completing profiles, listing crops, and closing sales",
+    "redeemBtn": "Redeem in Equipment Store",
+    "available": "Available Points",
+    "earned": "Total Earned",
+    "redeemed": "Total Redeemed",
+    "ledger": "Reward Ledger"
+  },
+  "equipment": {
+    "title": "Agricultural Equipment & Inputs Store",
+    "subtitle": "Tools, seeds, sprayers & irrigation kits — redeem your loyalty points for extra discounts",
+    "addToCart": "Add to Cart",
+    "placeOrder": "Place Order"
+  },
+  "wallet": {
+    "title": "Buyer Prepaid Wallet (Sandbox)",
+    "subtitle": "Manage simulated funds for crop auction settlements",
+    "balanceLabel": "Available Sandbox Balance",
+    "addFundsTitle": "Add Sandbox Funds",
+    "addFundsBtn": "Add Funds (Sandbox)",
+    "ledgerTitle": "Wallet Transaction Ledger"
+  },
+  "disputes": {
+    "title": "Dispute Resolution Center",
+    "subtitle": "Report quantity, quality, delivery, or payment issues for human administrator review",
+    "raiseTitle": "Raise a Dispute",
+    "submitBtn": "Submit Dispute",
+    "yourDisputes": "Your Submitted Disputes"
+  },
+  "admin": {
+    "title": "Administrator Dashboard",
+    "subtitle": "Platform-wide monitoring, verification, disputes & trust review",
+    "scanBtn": "Run Rule-Based Fraud Scan"
+  },
+  "profile": {
+    "completion": "Profile Completion",
+    "personalTitle": "Personal & Location Details",
+    "farmingTitle": "Farming Information",
+    "businessTitle": "Business & Procurement Details",
+    "languageTitle": "Language & Voice Accessibility",
+    "saveBtn": "Save Profile"
+  },
+  "createListing": {
+    "title": "List Agricultural Produce",
+    "subtitle": "Publish your crop lot directly to verified buyers across India",
+    "publishBtn": "Publish Listing"
+  },
+  "myListings": {
+    "title": "My Crop Listings",
+    "subtitle": "Manage your produce lots and track reservations",
+    "addBtn": "+ List New Crop"
+  },
+  "landing": {
+    "login": "Login",
+    "register": "Register Free",
+    "headline1": "One Nation. Many Languages.",
+    "headline2": "One Agricultural Marketplace.",
+    "startSelling": "Start Selling",
+    "startBuying": "Start Buying"
   }
 }

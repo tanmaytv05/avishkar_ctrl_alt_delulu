@@ -2,6 +2,7 @@
  * Logistics & Transportation page – schedule shipments & track delivery milestones.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiTruck, FiMapPin, FiCheckSquare } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -16,6 +17,7 @@ const STATUS_FLOW = [
 ];
 
 export default function LogisticsPage() {
+  const { t } = useTranslation();
   const [shipments, setShipments] = useState([]);
   const [transporters, setTransporters] = useState([]);
   const [transactions, setTransactions] = useState([]);
@@ -84,9 +86,9 @@ export default function LogisticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Logistics & Transportation</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('logistics.title')}</h1>
         <p className="text-sm text-gray-500">
-          Coordinate pickup, transport quotes, and milestone-based shipment tracking
+          {t('logistics.subtitle')}
         </p>
       </div>
 

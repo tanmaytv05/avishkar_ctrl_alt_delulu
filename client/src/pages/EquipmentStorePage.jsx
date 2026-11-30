@@ -3,6 +3,7 @@
  * Supports category filters, shopping cart, farmer discounts, and reward point redemption.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiShoppingCart, FiPlus, FiTrash2, FiTag } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -10,6 +11,7 @@ import api from '../services/api';
 const CATEGORIES = ['All', 'Machinery', 'Tools', 'Seeds', 'Fertilizers', 'Irrigation', 'Sprayers', 'Harvesting'];
 
 export default function EquipmentStorePage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [category, setCategory] = useState('All');
@@ -88,9 +90,9 @@ export default function EquipmentStorePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Agricultural Equipment & Inputs Store</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('equipment.title')}</h1>
         <p className="text-sm text-gray-500">
-          Tools, seeds, sprayers & irrigation kits — redeem your loyalty points for extra discounts
+          {t('equipment.subtitle')}
         </p>
       </div>
 

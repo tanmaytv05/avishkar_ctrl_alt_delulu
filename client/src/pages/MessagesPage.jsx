@@ -4,6 +4,7 @@
  * audio replay, recording consent, and Socket.IO live delivery.
  */
 import { useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FiMic, FiSend, FiVolume2, FiFlag, FiShield, FiMessageSquare } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
@@ -21,6 +22,7 @@ const LANG_SPEECH_MAP = {
 
 export default function MessagesPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [users, setUsers] = useState([]);
   const [conversations, setConversations] = useState([]);
   const [activeConv, setActiveConv] = useState(null);
@@ -160,9 +162,9 @@ export default function MessagesPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Real-Time Multilingual & Voice Chat</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('messages.title')}</h1>
         <p className="text-sm text-gray-500">
-          Communicate across Indian states — Kannada ↔ Hindi ↔ English with original + translated display
+          {t('messages.subtitle')}
         </p>
       </div>
 

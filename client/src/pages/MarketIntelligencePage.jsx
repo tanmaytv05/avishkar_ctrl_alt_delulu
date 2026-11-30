@@ -3,6 +3,7 @@
  * AgriConnect AI live bids, and Recharts price trend & forecast.
  */
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
@@ -14,6 +15,7 @@ import api from '../services/api';
 const CROPS = ['Maize', 'Rice', 'Wheat', 'Tomato', 'Onion', 'Cotton', 'Pulses'];
 
 export default function MarketIntelligencePage() {
+  const { t } = useTranslation();
   const [crop, setCrop] = useState('Maize');
   const [state, setState] = useState('');
   const [data, setData] = useState(null);
@@ -41,9 +43,9 @@ export default function MarketIntelligencePage() {
       {/* Header & Controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">AI Market Intelligence</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('marketIntel.title')}</h1>
           <p className="text-sm text-gray-500">
-            Compare Government MSP, Mandi reference prices, and live AgriConnect AI buyer bids
+            {t('marketIntel.subtitle')}
           </p>
         </div>
 
