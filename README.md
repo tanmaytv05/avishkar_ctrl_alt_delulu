@@ -13,8 +13,10 @@ An AI-powered agricultural trading and bidding platform that connects Indian far
 | Frontend | React 18, Vite 5, Tailwind CSS 3, React Router 6, Axios, Socket.IO Client, Recharts, react-i18next |
 | Backend | Node.js, Express 4, Mongoose 8, Socket.IO 4, JWT, bcrypt, express-validator |
 | Database | MongoDB |
-| AI / ML | Gemini API, BHASHINI APIs (planned) |
-| Payments | Razorpay test mode (planned) |
+| AI / ML | Google Gemini API (`gemini-2.0-flash`) with grounded 22-language template fallback |
+| Translation & Voice | `i18next` (all 22 scheduled Indian languages + English), Sarvam AI (`sarvam-translate:v1`, `bulbul:v3`) + Web Speech API |
+| Payments | Razorpay Sandbox / Test Wallet (`wallet.routes.js`) |
+| Auth & OTP | JWT, bcrypt, SHA-256 random 6-digit OTP (Fast2SMS / Twilio / 2Factor / MSG91 ready) |
 
 ---
 
@@ -103,21 +105,21 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## API Endpoints (Phase 0)
+## Key API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/api/health` | Health check |
-| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/register` | Register a new user (role-locked; generates hashed 6-digit OTP) |
 | POST | `/api/auth/login` | Login |
-| POST | `/api/auth/verify-otp` | Verify OTP |
+| POST | `/api/auth/verify-otp` | Verify OTP (5-attempt limit, 5-minute expiry) |
 | GET | `/api/listings` | Search & filter crop listings |
-| POST | `/api/auctions/:id/bids` | Place live competitive bid |
+| POST | `/api/auctions/:id/bids` | Place live competitive bid (atomic `findOneAndUpdate` + `idempotencyKey`) |
 | POST | `/api/auctions/:id/accept-bid` | Accept bid + auto-generate Invoice & Shipment |
-| POST | `/api/ai/chat` | Conversational AI assistant |
-| POST | `/api/languages/translate` | Sarvam AI 22-language translation |
-| GET | `/api/wallet` | Buyer prepaid wallet (Sandbox) |
-| GET | `/api/admin/dashboard` | Admin platform KPIs & moderation |
+| POST | `/api/ai/chat` | Grounded AI assistant (all 22 Indian languages + English) |
+| POST | `/api/languages/translate` | Sarvam AI 22-language translation (with agri-glossary fallback) |
+| GET | `/api/wallet` | Buyer prepaid wallet (Razorpay Sandbox) |
+| GET | `/api/admin/dashboard` | Admin platform KPIs & moderation (`authorize('admin')`) |
 
 👉 **Full API & Socket.IO reference:** [docs/API.md](./docs/API.md)
 
@@ -147,13 +149,11 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
-## Demo Seed & Credentials
+## Reference Data Seed & Live Deployment
 
-Run `npm run seed` inside `server/` to populate demo accounts and reference market prices:
-- **Farmer (Kannada):** `9876543210`
-- **Buyer (Hindi):** `9876543211`
-- **Admin:** `9999999999`
-- **Demo OTP:** `123456`
+- **Live App (Vercel):** https://avishkar-ctrl-alt-delulu.vercel.app
+- **Seed Reference Market Prices:** Run `npm run seed` inside `server/` to populate baseline AGMARKNET reference market prices (no demo user accounts are created).
+- **OTP & SMS:** Generates a cryptographically random, SHA-256 hashed 6-digit OTP (5-minute expiry, 5-attempt limit, 30s resend cooldown). Configure `FAST2SMS_API_KEY`, `TWILIO_*`, `TWOFACTOR_API_KEY`, or `MSG91_*` in `server/.env` for live SMS delivery; otherwise an in-app verification code is shown during testing.
 
 ---
 
