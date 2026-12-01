@@ -18,10 +18,15 @@ const startServer = async () => {
   // Create HTTP server
   const httpServer = createServer(app);
 
+  const allowedOrigins = (config.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   // Initialise Socket.IO
   const io = new SocketIOServer(httpServer, {
     cors: {
-      origin: config.CLIENT_URL,
+      origin: allowedOrigins,
       methods: ['GET', 'POST'],
       credentials: true,
     },

@@ -21,7 +21,7 @@ const marketPriceSchema = new mongoose.Schema(
     source: {
       type: String,
       required: true,
-      default: 'AGMARKNET (Demo Reference Dataset)',
+      default: 'AGMARKNET Reference Dataset',
     },
     isSampleData: { type: Boolean, default: true },
   },

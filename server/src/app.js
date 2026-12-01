@@ -34,10 +34,23 @@ import adminRoutes from './modules/admin/admin.routes.js';
 
 const app = express();
 
+// Trust first proxy (Render, Railway, Nginx) for accurate rate-limiting IPs
+app.set('trust proxy', 1);
+
+const allowedOrigins = (config.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 // --------------- SECURITY MIDDLEWARE ---------------
 app.use(helmet());
 app.use(cors({
-  origin: config.CLIENT_URL,
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
 }));
 

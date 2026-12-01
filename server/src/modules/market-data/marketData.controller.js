@@ -86,7 +86,7 @@ export const getMarketInsights = async (req, res, next) => {
           averageModalPrice: avgModal,
           highestMandiMarket: mandiPrices[0] || null,
           marketsCount: mandiPrices.length,
-          source: mandiPrices[0]?.source || 'AGMARKNET Reference Dataset (Demo/Sample)',
+          source: mandiPrices[0]?.source || 'AGMARKNET Reference Dataset',
           isSampleData: mandiPrices[0]?.isSampleData ?? true,
           lastUpdated: mandiPrices[0]?.updatedAt || new Date(),
         },

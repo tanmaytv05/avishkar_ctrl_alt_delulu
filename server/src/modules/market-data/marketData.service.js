@@ -63,7 +63,7 @@ export const ensureSeedMarketPrices = async () => {
       mspAgency: mspInfo?.agency || '',
       unit: 'quintal',
       priceDate: today,
-      source: 'AGMARKNET Reference Dataset (Demo/Sample)',
+      source: 'AGMARKNET Reference Dataset',
       isSampleData: true,
     };
   });

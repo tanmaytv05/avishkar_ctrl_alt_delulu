@@ -329,21 +329,21 @@ export default function MessagesPage() {
                 })}
               </div>
 
-              {/* Demo phrase quick-fill */}
+              {/* Quick phrase fill */}
               <div className="flex flex-wrap gap-1.5 pb-2">
                 <button
                   type="button"
                   onClick={() => setText('ನನ್ನ ಹತ್ತಿರ 100 ಕ್ವಿಂಟಾಲ್ ಮೆಕ್ಕೆಜೋಳ ಇದೆ. ಮಾರಾಟಕ್ಕೆ ಹಾಕಬೇಕು.')}
                   className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] text-gray-700 hover:bg-gray-200"
                 >
-                  Kannada Demo Phrase
+                  Kannada Quick Phrase
                 </button>
                 <button
                   type="button"
                   onClick={() => setText('आपका अंतिम भाव क्या है?')}
                   className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] text-gray-700 hover:bg-gray-200"
                 >
-                  Hindi Demo Phrase
+                  Hindi Quick Phrase
                 </button>
               </div>
 

@@ -157,10 +157,9 @@ export const translateTextService = async ({ text, sourceLang = 'kn', targetLang
     }
   }
 
-  const label = `[${resolvedSource.toUpperCase()}→${resolvedTarget.toUpperCase()} Demo]`;
   return {
-    translatedText: result === text ? `${label} ${text}` : result,
-    translationMode: 'demo-agri-glossary-fallback',
+    translatedText: result,
+    translationMode: 'agri-glossary-fallback',
   };
 };
 

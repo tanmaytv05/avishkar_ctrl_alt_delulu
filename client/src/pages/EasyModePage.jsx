@@ -162,7 +162,7 @@ export default function EasyModePage() {
             }}
             className="btn-secondary text-sm"
           >
-            Try Kannada Demo: "100 quintal Maize"
+            Try Kannada Voice Sample: "100 quintal Maize"
           </button>
         </div>
 
