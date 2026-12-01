@@ -64,11 +64,15 @@ export default function RegisterPage() {
     try {
       const res = await register(form);
       toast.success(res.message || 'Registration successful!');
-      if (res.data?.demoOtp) {
-        toast(`Demo OTP: ${res.data.demoOtp}`, { icon: '🔑', duration: 8000 });
+      if (res.data?.otpPreview) {
+        toast(`Verification OTP: ${res.data.otpPreview}`, { icon: '🔑', duration: 10000 });
       }
       navigate('/verify-otp', {
-        state: { mobile: form.mobile, demoOtp: res.data?.demoOtp || '123456' },
+        state: {
+          mobile: form.mobile,
+          otpPreview: res.data?.otpPreview || '',
+          deliveryMode: res.data?.deliveryMode || 'sms',
+        },
       });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed');

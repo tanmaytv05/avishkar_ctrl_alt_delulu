@@ -16,13 +16,13 @@ export default function VerifyOtpPage() {
   const navigate = useNavigate();
 
   const initialMobile = location.state?.mobile || user?.mobile || '';
-  const initialDemoOtp = location.state?.demoOtp || '';
+  const initialOtpPreview = location.state?.otpPreview || '';
 
   const [mobile, setMobile] = useState(initialMobile);
   const [otp, setOtp] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sending, setSending] = useState(false);
-  const [demoHint, setDemoHint] = useState(initialDemoOtp);
+  const [otpPreview, setOtpPreview] = useState(initialOtpPreview);
 
   const handleVerify = async (e) => {
     e.preventDefault();
@@ -46,10 +46,12 @@ export default function VerifyOtpPage() {
     setSending(true);
     try {
       const res = await sendOtp(mobile);
-      toast.success('OTP sent!');
-      if (res.data?.demoOtp) {
-        setDemoHint(res.data.demoOtp);
-        toast(`Demo OTP: ${res.data.demoOtp}`, { icon: '🔑', duration: 8000 });
+      toast.success(res.message || 'OTP sent!');
+      if (res.data?.otpPreview) {
+        setOtpPreview(res.data.otpPreview);
+        toast(`Verification OTP: ${res.data.otpPreview}`, { icon: '🔑', duration: 10000 });
+      } else {
+        setOtpPreview('');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to send OTP');
@@ -74,9 +76,12 @@ export default function VerifyOtpPage() {
           </p>
         </div>
 
-        {demoHint && (
+        {otpPreview && (
           <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-center text-sm text-amber-800">
-            Demo Mode OTP: <strong className="font-mono">{demoHint}</strong>
+            Verification OTP: <strong className="font-mono text-base tracking-widest">{otpPreview}</strong>
+            <p className="mt-0.5 text-[11px] text-amber-700">
+              Expires in 5 minutes (add an SMS key in Render env vars for real SMS delivery).
+            </p>
           </div>
         )}
 

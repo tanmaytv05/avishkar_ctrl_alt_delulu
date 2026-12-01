@@ -21,9 +21,15 @@ const config = {
   JWT_SECRET: process.env.JWT_SECRET || 'agriconnect-dev-secret-change-in-production',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
 
-  // OTP (for demo, we use a fixed OTP; in production, integrate an SMS provider)
+  // OTP & SMS Gateways
   OTP_EXPIRY_MINUTES: parseInt(process.env.OTP_EXPIRY_MINUTES, 10) || 5,
-  DEMO_OTP: process.env.DEMO_OTP || '123456',
+  FAST2SMS_API_KEY: process.env.FAST2SMS_API_KEY || '',
+  TWILIO_ACCOUNT_SID: process.env.TWILIO_ACCOUNT_SID || '',
+  TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN || '',
+  TWILIO_PHONE_NUMBER: process.env.TWILIO_PHONE_NUMBER || '',
+  TWOFACTOR_API_KEY: process.env.TWOFACTOR_API_KEY || '',
+  MSG91_AUTH_KEY: process.env.MSG91_AUTH_KEY || '',
+  MSG91_TEMPLATE_ID: process.env.MSG91_TEMPLATE_ID || '',
 
   // External APIs (keys loaded from env, not hardcoded)
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',

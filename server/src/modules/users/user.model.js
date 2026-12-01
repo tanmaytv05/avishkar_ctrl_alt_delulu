@@ -53,6 +53,8 @@ const userSchema = new mongoose.Schema(
     // OTP fields (transient – not for long-term storage)
     otp: { type: String, select: false },
     otpExpiry: { type: Date, select: false },
+    otpAttempts: { type: Number, default: 0, select: false },
+    otpLastSentAt: { type: Date, select: false },
   },
   {
     timestamps: true,

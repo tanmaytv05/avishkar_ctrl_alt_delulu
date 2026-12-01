@@ -4,6 +4,11 @@
 import jwt from 'jsonwebtoken';
 import config from '../../config/env.js';
 import User from '../users/user.model.js';
+import { generateOtp, hashOtp, verifyOtpHash, sendOtpSms } from './otp.service.js';
+
+const ALLOWED_REGISTER_ROLES = ['farmer', 'buyer', 'fpo', 'transporter', 'verifier'];
+const MAX_OTP_ATTEMPTS = 5;
+const OTP_RESEND_COOLDOWN_MS = 30 * 1000;
 
 /** Generate JWT */
 const signToken = (user) => {
@@ -25,27 +30,33 @@ export const register = async (req, res, next) => {
       return res.status(409).json({ success: false, message: 'Mobile number already registered' });
     }
 
+    const safeRole = ALLOWED_REGISTER_ROLES.includes(role) ? role : 'farmer';
+    const rawOtp = generateOtp();
+
     const user = await User.create({
       name,
       mobile,
       password: password || undefined,
-      role: role || 'farmer',
+      role: safeRole,
       state,
       district,
       village,
       preferredLanguage: preferredLanguage || 'en',
+      otp: hashOtp(rawOtp),
+      otpExpiry: new Date(Date.now() + config.OTP_EXPIRY_MINUTES * 60 * 1000),
+      otpAttempts: 0,
+      otpLastSentAt: new Date(),
     });
 
-    // Generate a demo OTP (in production, send SMS via provider)
-    user.otp = config.DEMO_OTP;
-    user.otpExpiry = new Date(Date.now() + config.OTP_EXPIRY_MINUTES * 60 * 1000);
-    await user.save();
-
+    const smsResult = await sendOtpSms({ mobile, otp: rawOtp });
     const token = signToken(user);
 
     res.status(201).json({
       success: true,
-      message: 'Registration successful. Use the demo OTP to verify.',
+      message:
+        smsResult.deliveredVia === 'sms'
+          ? 'Registration successful. Enter the 6-digit OTP sent via SMS.'
+          : 'Registration successful. Enter the 6-digit verification OTP shown below.',
       data: {
         user: {
           id: user._id,
@@ -58,7 +69,8 @@ export const register = async (req, res, next) => {
           profileCompletion: user.profileCompletion,
         },
         token,
-        demoOtp: config.NODE_ENV === 'development' ? config.DEMO_OTP : undefined,
+        deliveryMode: smsResult.deliveredVia,
+        otpPreview: smsResult.deliveredVia === 'in-app-fallback' ? rawOtp : undefined,
       },
     });
   } catch (error) {
@@ -118,22 +130,46 @@ export const verifyOtp = async (req, res, next) => {
   try {
     const { mobile, otp } = req.body;
 
-    const user = await User.findOne({ mobile }).select('+otp +otpExpiry');
+    const user = await User.findOne({ mobile }).select('+otp +otpExpiry +otpAttempts');
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    if (!user.otp || user.otp !== otp) {
-      return res.status(400).json({ success: false, message: 'Invalid OTP' });
+    if (!user.otp) {
+      return res.status(400).json({ success: false, message: 'No active OTP. Please request a new OTP.' });
     }
 
     if (user.otpExpiry && user.otpExpiry < new Date()) {
-      return res.status(400).json({ success: false, message: 'OTP has expired' });
+      user.otp = undefined;
+      user.otpExpiry = undefined;
+      user.otpAttempts = 0;
+      await user.save();
+      return res.status(400).json({ success: false, message: 'OTP has expired. Please request a new OTP.' });
+    }
+
+    if (!verifyOtpHash(otp, user.otp)) {
+      user.otpAttempts = (user.otpAttempts || 0) + 1;
+      if (user.otpAttempts >= MAX_OTP_ATTEMPTS) {
+        user.otp = undefined;
+        user.otpExpiry = undefined;
+        user.otpAttempts = 0;
+        await user.save();
+        return res.status(429).json({
+          success: false,
+          message: 'Too many incorrect attempts. Please request a new OTP.',
+        });
+      }
+      await user.save();
+      return res.status(400).json({
+        success: false,
+        message: `Invalid OTP (${MAX_OTP_ATTEMPTS - user.otpAttempts} attempts remaining)`,
+      });
     }
 
     user.isVerified = true;
     user.otp = undefined;
     user.otpExpiry = undefined;
+    user.otpAttempts = 0;
     await user.save();
 
     const token = signToken(user);
@@ -177,20 +213,37 @@ export const getMe = async (req, res, next) => {
 export const sendOtp = async (req, res, next) => {
   try {
     const { mobile } = req.body;
-    const user = await User.findOne({ mobile });
+    const user = await User.findOne({ mobile }).select('+otpLastSentAt');
     if (!user) {
       return res.status(404).json({ success: false, message: 'No account found for this mobile number' });
     }
 
-    user.otp = config.DEMO_OTP;
+    if (user.otpLastSentAt && Date.now() - user.otpLastSentAt.getTime() < OTP_RESEND_COOLDOWN_MS) {
+      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (Date.now() - user.otpLastSentAt.getTime())) / 1000);
+      return res.status(429).json({
+        success: false,
+        message: `Please wait ${waitSec}s before requesting another OTP.`,
+      });
+    }
+
+    const rawOtp = generateOtp();
+    user.otp = hashOtp(rawOtp);
     user.otpExpiry = new Date(Date.now() + config.OTP_EXPIRY_MINUTES * 60 * 1000);
+    user.otpAttempts = 0;
+    user.otpLastSentAt = new Date();
     await user.save();
+
+    const smsResult = await sendOtpSms({ mobile, otp: rawOtp });
 
     res.json({
       success: true,
-      message: 'OTP sent successfully (demo mode)',
+      message:
+        smsResult.deliveredVia === 'sms'
+          ? `OTP sent via SMS to +91 ${mobile}`
+          : 'New 6-digit verification OTP generated.',
       data: {
-        demoOtp: config.NODE_ENV === 'development' ? config.DEMO_OTP : undefined,
+        deliveryMode: smsResult.deliveredVia,
+        otpPreview: smsResult.deliveredVia === 'in-app-fallback' ? rawOtp : undefined,
         expiresInMinutes: config.OTP_EXPIRY_MINUTES,
       },
     });
