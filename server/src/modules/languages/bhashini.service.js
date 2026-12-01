@@ -146,11 +146,13 @@ export const translateTextService = async ({ text, sourceLang = 'kn', targetLang
     };
   }
 
-  // 3. Fallback: Word-level agricultural glossary substitution
+  // 3. Fallback: Word-level agricultural glossary substitution (with word boundaries for Latin words)
   let result = text;
   for (const [term, translations] of Object.entries(WORD_GLOSSARY)) {
     if (translations[resolvedTarget]) {
-      const regex = new RegExp(term, 'gi');
+      const isAscii = /^[a-zA-Z0-9]+$/.test(term);
+      const pattern = isAscii ? `\\b${term}\\b` : term;
+      const regex = new RegExp(pattern, 'gi');
       result = result.replace(regex, translations[resolvedTarget]);
     }
   }

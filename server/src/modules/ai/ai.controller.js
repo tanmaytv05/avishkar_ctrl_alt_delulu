@@ -5,7 +5,9 @@ import config from '../../config/env.js';
 import CropListing from '../listings/listing.model.js';
 import Auction from '../auctions/auction.model.js';
 import MarketPrice from '../market-data/marketPrice.model.js';
+import User from '../users/user.model.js';
 import { MSP_REFERENCE, ensureSeedMarketPrices } from '../market-data/marketData.service.js';
+import { translateTextService } from '../languages/bhashini.service.js';
 import { calculateNetReturnRecommendations } from './netReturn.service.js';
 
 /** Extract crop keyword from user message */
@@ -36,18 +38,63 @@ export const recommendBuyers = async (req, res, next) => {
   }
 };
 
+/** Translate an AI reply into the user's selected language when non-English */
+const localizeReply = async (replyText, targetLang) => {
+  if (!targetLang || targetLang === 'en') {
+    return { reply: replyText, translationMode: 'none' };
+  }
+  try {
+    const result = await translateTextService({
+      text: replyText,
+      sourceLang: 'en',
+      targetLang,
+    });
+    return {
+      reply: result?.translatedText || replyText,
+      translationMode: result?.translationMode || 'fallback',
+    };
+  } catch (err) {
+    console.warn('AI reply translation fallback triggered:', err.message);
+    return { reply: replyText, translationMode: 'fallback-error' };
+  }
+};
+
 /** POST /api/ai/chat – Grounded AI Agricultural Assistant */
 export const chatWithAssistant = async (req, res, next) => {
   try {
-    const { message, listingId } = req.body;
+    const { message, listingId, targetLanguage } = req.body;
     if (!message || !message.trim()) {
       return res.status(400).json({ success: false, message: 'Message is required' });
     }
 
+    let resolvedLang = (targetLanguage || '').trim().toLowerCase().split('-')[0];
+    if (!resolvedLang && req.user?.id) {
+      const currentUser = await User.findById(req.user.id).select('preferredLanguage');
+      resolvedLang = (currentUser?.preferredLanguage || 'en').toLowerCase().split('-')[0];
+    }
+    if (!resolvedLang) resolvedLang = 'en';
+
     await ensureSeedMarketPrices();
 
-    // Gather real backend context
-    const detectedCrop = detectCropFromMessage(message) || 'Maize';
+    // Gather real backend context (translate non-English message for crop keyword detection if needed)
+    let messageForDetection = message;
+    let detectedCrop = detectCropFromMessage(messageForDetection);
+    if (!detectedCrop && resolvedLang !== 'en') {
+      try {
+        const translatedInput = await translateTextService({
+          text: message,
+          sourceLang: resolvedLang,
+          targetLang: 'en',
+        });
+        if (translatedInput?.translatedText) {
+          messageForDetection = translatedInput.translatedText;
+          detectedCrop = detectCropFromMessage(messageForDetection);
+        }
+      } catch {
+        // Ignore crop-detection translation errors and fall back to default
+      }
+    }
+    detectedCrop = detectedCrop || 'Maize';
     const [userListings, mandiPrices, netReturnData] = await Promise.all([
       CropListing.find({ farmer: req.user.id }).sort({ createdAt: -1 }).limit(5),
       MarketPrice.find({ crop: new RegExp(`^${detectedCrop}$`, 'i') }).sort({ modalPrice: -1 }).limit(4),
@@ -89,6 +136,7 @@ Rules:
 2. Clearly distinguish Government MSP (support reference, not guaranteed private price) from Mandi modal prices and AgriConnect AI buyer bids.
 3. Never invent unsafe pesticide or chemical dosages; advise consulting a local Krishi Vigyan Kendra (KVK) for chemical advice.
 4. Keep your response concise, practical, and easy to read.
+5. Respond in the user's requested language code: "${resolvedLang}" (e.g., kn=Kannada, hi=Hindi, ta=Tamil, te=Telugu, mr=Marathi, bn=Bengali, gu=Gujarati, ml=Malayalam, pa=Punjabi, or=Odia, as=Assamese, ur=Urdu, etc.). If "${resolvedLang}" is not "en", write the entire reply in that Indian language's native script.
 
 Context JSON:
 ${JSON.stringify(contextSummary, null, 2)}`;
@@ -111,13 +159,15 @@ ${JSON.stringify(contextSummary, null, 2)}`;
 
         if (geminiRes.ok) {
           const geminiData = await geminiRes.json();
-          const reply =
+          const rawReply =
             geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ||
             'Unable to generate response.';
           return res.json({
             success: true,
             data: {
-              reply,
+              reply: rawReply,
+              replyLanguage: resolvedLang,
+              translationMode: resolvedLang === 'en' ? 'none' : 'gemini-native',
               poweredBy: 'gemini-2.0-flash',
               contextUsed: contextSummary,
             },
@@ -161,10 +211,15 @@ ${JSON.stringify(contextSummary, null, 2)}`;
       `\n*Tip: Check the Market Intelligence tab for 7-day trends and use the Net-Return Calculator to compare transport costs before accepting a bid.*`
     );
 
+    const rawReply = lines.join('\n');
+    const { reply, translationMode } = await localizeReply(rawReply, resolvedLang);
+
     res.json({
       success: true,
       data: {
-        reply: lines.join('\n'),
+        reply,
+        replyLanguage: resolvedLang,
+        translationMode,
         poweredBy: 'grounded-rule-assistant (set GEMINI_API_KEY in server/.env for LLM mode)',
         contextUsed: contextSummary,
       },

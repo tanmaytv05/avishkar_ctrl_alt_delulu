@@ -3,12 +3,12 @@
  */
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiSend, FiCpu, FiDollarSign, FiAward } from 'react-icons/fi';
+import { FiSend, FiCpu, FiDollarSign, FiAward, FiVolume2 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
-const QUICK_PROMPTS = [
+const DEFAULT_QUICK_PROMPTS = [
   'I have 100 quintals of maize. Where can I sell it?',
   'Explain the difference between MSP and Mandi modal price.',
   'How do I start a live auction and accept a bid?',
@@ -16,15 +16,22 @@ const QUICK_PROMPTS = [
 
 export default function AiAssistantPage() {
   const { user } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = (i18n.language || 'en').split('-')[0];
+  const defaultWelcome = `Namaste ${user?.name || 'Farmer'}! Ask me about crop prices, MSP, live buyer bids, or net returns after transport costs.`;
+
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: `Namaste ${user?.name || 'Farmer'}! Ask me about crop prices, MSP, live buyer bids, or net returns after transport costs.`,
+      text: defaultWelcome,
+      isWelcome: true,
+      lang: 'en',
     },
   ]);
+  const [quickPrompts, setQuickPrompts] = useState(DEFAULT_QUICK_PROMPTS);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [speakingIdx, setSpeakingIdx] = useState(null);
 
   // Net-Return Calculator state
   const [crop, setCrop] = useState('Maize');
@@ -54,6 +61,79 @@ export default function AiAssistantPage() {
     runNetReturnCalc();
   }, []);
 
+  // Translate initial welcome greeting & quick prompts when user switches to any of the 22 languages
+  useEffect(() => {
+    let cancelled = false;
+    const localizeIntro = async () => {
+      if (currentLang === 'en') {
+        setQuickPrompts(DEFAULT_QUICK_PROMPTS);
+        setMessages((prev) =>
+          prev.map((m) => (m.isWelcome ? { ...m, text: defaultWelcome, lang: 'en' } : m))
+        );
+        return;
+      }
+
+      try {
+        const [welcomeRes, ...promptResList] = await Promise.all([
+          api.post('/languages/translate', {
+            text: defaultWelcome,
+            sourceLang: 'en',
+            targetLang: currentLang,
+          }),
+          ...DEFAULT_QUICK_PROMPTS.map((q) =>
+            api.post('/languages/translate', {
+              text: q,
+              sourceLang: 'en',
+              targetLang: currentLang,
+            })
+          ),
+        ]);
+        if (cancelled) return;
+        const localizedWelcome = welcomeRes.data?.data?.translatedText || defaultWelcome;
+        setMessages((prev) =>
+          prev.map((m) => (m.isWelcome ? { ...m, text: localizedWelcome, lang: currentLang } : m))
+        );
+        setQuickPrompts(
+          promptResList.map((r, idx) => r.data?.data?.translatedText || DEFAULT_QUICK_PROMPTS[idx])
+        );
+      } catch {
+        // Keep existing text if translation fails
+      }
+    };
+    localizeIntro();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLang]);
+
+  const speakMessage = async (text, lang, idx) => {
+    setSpeakingIdx(idx);
+    try {
+      const cleanText = text.replace(/\*\*/g, '').replace(/\*/g, '').slice(0, 500);
+      const res = await api.post('/languages/tts', {
+        text: cleanText,
+        language: lang || currentLang || 'en',
+      });
+      const audioBase64 = res.data?.data?.audioBase64;
+      if (audioBase64) {
+        const audio = new Audio(`data:audio/wav;base64,${audioBase64}`);
+        audio.onended = () => setSpeakingIdx(null);
+        await audio.play();
+        return;
+      }
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.onend = () => setSpeakingIdx(null);
+        window.speechSynthesis.speak(utterance);
+        return;
+      }
+      setSpeakingIdx(null);
+    } catch {
+      setSpeakingIdx(null);
+      toast.error('Voice playback unavailable');
+    }
+  };
+
   const sendMessage = async (textToSend) => {
     const content = (textToSend ?? input).trim();
     if (!content) return;
@@ -63,13 +143,17 @@ export default function AiAssistantPage() {
     setSending(true);
 
     try {
-      const res = await api.post('/ai/chat', { message: content });
+      const res = await api.post('/ai/chat', {
+        message: content,
+        targetLanguage: currentLang,
+      });
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
           text: res.data.data.reply,
           poweredBy: res.data.data.poweredBy,
+          lang: res.data.data.replyLanguage || currentLang,
         },
       ]);
     } catch (err) {
@@ -107,8 +191,24 @@ export default function AiAssistantPage() {
                 }`}
               >
                 {m.text}
-                {m.poweredBy && (
-                  <p className="mt-2 text-[10px] text-gray-500">Engine: {m.poweredBy}</p>
+                {m.role === 'assistant' && (
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    {m.poweredBy ? (
+                      <p className="text-[10px] text-gray-500">Engine: {m.poweredBy}</p>
+                    ) : (
+                      <span />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => speakMessage(m.text, m.lang, i)}
+                      disabled={speakingIdx === i}
+                      className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2 py-0.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
+                      title="Listen"
+                    >
+                      <FiVolume2 size={12} />
+                      {speakingIdx === i ? '...' : 'Listen'}
+                    </button>
+                  </div>
                 )}
               </div>
             ))}
@@ -116,7 +216,7 @@ export default function AiAssistantPage() {
 
           {/* Quick prompts */}
           <div className="flex flex-wrap gap-1.5 pb-2">
-            {QUICK_PROMPTS.map((q) => (
+            {quickPrompts.map((q) => (
               <button
                 key={q}
                 type="button"
