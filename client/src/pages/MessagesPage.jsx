@@ -5,7 +5,7 @@
  */
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiMic, FiSend, FiVolume2, FiFlag, FiShield, FiMessageSquare } from 'react-icons/fi';
+import { FiMic, FiSend, FiVolume2, FiFlag, FiShield, FiMessageSquare, FiArrowLeft } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { getSocket } from '../services/socket';
@@ -198,10 +198,10 @@ export default function MessagesPage() {
         </label>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        {/* Left: Conversations & Contacts */}
-        <div className="card space-y-4 h-[520px] overflow-y-auto">
-          <h2 className="text-sm font-bold uppercase text-gray-500">Active Chats</h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {/* Left: Conversations & Contacts (hidden on mobile when a chat is open) */}
+        <div className={`card space-y-4 h-[520px] overflow-y-auto ${activeConv ? 'hidden md:block' : 'block'}`}>
+          <h2 className="text-sm font-bold uppercase text-gray-500">{t('messages.activeChats')}</h2>
           {conversations.length === 0 ? (
             <p className="text-xs text-gray-400">No conversations yet. Select a user below to start.</p>
           ) : (
@@ -229,7 +229,7 @@ export default function MessagesPage() {
           )}
 
           <h2 className="pt-2 text-sm font-bold uppercase text-gray-500 border-t border-gray-100">
-            Start New Chat
+            {t('messages.startNew')}
           </h2>
           <div className="space-y-1.5">
             {users.map((u) => (
@@ -251,13 +251,37 @@ export default function MessagesPage() {
         </div>
 
         {/* Right: Chat Window */}
-        <div className="lg:col-span-2 card flex h-[520px] flex-col">
+        <div className={`md:col-span-2 card flex h-[520px] flex-col ${activeConv ? 'flex' : 'hidden md:flex'}`}>
           {!activeConv ? (
             <div className="flex flex-1 items-center justify-center text-sm text-gray-400">
               Select a conversation or user on the left to start chatting
             </div>
           ) : (
             <>
+              {/* Active Chat Header */}
+              {(() => {
+                const other = activeConv.participants?.find((p) => p._id !== (user?.id || user?._id));
+                return (
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <div className="flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveConv(null)}
+                        className="md:hidden rounded-lg p-1.5 text-gray-600 hover:bg-gray-100"
+                        aria-label="Back to chats"
+                      >
+                        <FiArrowLeft size={18} />
+                      </button>
+                      <div>
+                        <p className="font-bold text-gray-900">{other?.name || 'Conversation'}</p>
+                        <p className="text-xs text-gray-500 capitalize">
+                          {other?.role} · {other?.state || 'India'} · Lang: {other?.preferredLanguage?.toUpperCase()}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
               <div className="flex-1 space-y-3 overflow-y-auto pr-1 pb-3">
                 {messages.map((m) => {
                   const isMine = (m.sender?._id || m.sender) === (user?.id || user?._id);
