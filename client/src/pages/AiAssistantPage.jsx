@@ -8,30 +8,29 @@ import toast from 'react-hot-toast';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
-const DEFAULT_QUICK_PROMPTS = [
-  'I have 100 quintals of maize. Where can I sell it?',
-  'Explain the difference between MSP and Mandi modal price.',
-  'How do I start a live auction and accept a bid?',
-];
-
 export default function AiAssistantPage() {
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.language || 'en').split('-')[0];
-  const defaultWelcome = `Namaste ${user?.name || 'Farmer'}! Ask me about crop prices, MSP, live buyer bids, or net returns after transport costs.`;
+  const welcomeText = t('aiAssistant.welcome', { name: user?.name || 'Farmer' });
 
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: defaultWelcome,
+      text: welcomeText,
       isWelcome: true,
-      lang: 'en',
+      lang: currentLang,
     },
   ]);
-  const [quickPrompts, setQuickPrompts] = useState(DEFAULT_QUICK_PROMPTS);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState(null);
+
+  const quickPrompts = [
+    t('aiAssistant.quickPrompt1'),
+    t('aiAssistant.quickPrompt2'),
+    t('aiAssistant.quickPrompt3'),
+  ];
 
   // Net-Return Calculator state
   const [crop, setCrop] = useState('Maize');
@@ -61,50 +60,12 @@ export default function AiAssistantPage() {
     runNetReturnCalc();
   }, []);
 
-  // Translate initial welcome greeting & quick prompts when user switches to any of the 22 languages
+  // Keep welcome greeting synced with selected language
   useEffect(() => {
-    let cancelled = false;
-    const localizeIntro = async () => {
-      if (currentLang === 'en') {
-        setQuickPrompts(DEFAULT_QUICK_PROMPTS);
-        setMessages((prev) =>
-          prev.map((m) => (m.isWelcome ? { ...m, text: defaultWelcome, lang: 'en' } : m))
-        );
-        return;
-      }
-
-      try {
-        const [welcomeRes, ...promptResList] = await Promise.all([
-          api.post('/languages/translate', {
-            text: defaultWelcome,
-            sourceLang: 'en',
-            targetLang: currentLang,
-          }),
-          ...DEFAULT_QUICK_PROMPTS.map((q) =>
-            api.post('/languages/translate', {
-              text: q,
-              sourceLang: 'en',
-              targetLang: currentLang,
-            })
-          ),
-        ]);
-        if (cancelled) return;
-        const localizedWelcome = welcomeRes.data?.data?.translatedText || defaultWelcome;
-        setMessages((prev) =>
-          prev.map((m) => (m.isWelcome ? { ...m, text: localizedWelcome, lang: currentLang } : m))
-        );
-        setQuickPrompts(
-          promptResList.map((r, idx) => r.data?.data?.translatedText || DEFAULT_QUICK_PROMPTS[idx])
-        );
-      } catch {
-        // Keep existing text if translation fails
-      }
-    };
-    localizeIntro();
-    return () => {
-      cancelled = true;
-    };
-  }, [currentLang]);
+    setMessages((prev) =>
+      prev.map((m) => (m.isWelcome ? { ...m, text: welcomeText, lang: currentLang } : m))
+    );
+  }, [currentLang, welcomeText]);
 
   const speakMessage = async (text, lang, idx) => {
     setSpeakingIdx(idx);
@@ -203,10 +164,10 @@ export default function AiAssistantPage() {
                       onClick={() => speakMessage(m.text, m.lang, i)}
                       disabled={speakingIdx === i}
                       className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2 py-0.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
-                      title="Listen"
+                      title={t('aiAssistant.listen')}
                     >
                       <FiVolume2 size={12} />
-                      {speakingIdx === i ? '...' : 'Listen'}
+                      {speakingIdx === i ? '...' : t('aiAssistant.listen')}
                     </button>
                   </div>
                 )}
@@ -238,11 +199,11 @@ export default function AiAssistantPage() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about crop prices, buyers, or net earnings…"
+              placeholder={t('aiAssistant.placeholder')}
               className="input-field flex-1"
             />
             <button type="submit" disabled={sending} className="btn-primary flex items-center gap-1.5">
-              <FiSend /> {sending ? '…' : 'Send'}
+              <FiSend /> {sending ? '…' : t('aiAssistant.send')}
             </button>
           </form>
         </div>
@@ -251,12 +212,12 @@ export default function AiAssistantPage() {
         <div className="card space-y-4">
           <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
             <FiDollarSign className="text-green-600" size={20} />
-            <h2 className="font-bold text-gray-900">Net-Return & Buyer Matching Engine</h2>
+            <h2 className="font-bold text-gray-900">{t('aiAssistant.netReturnTitle')}</h2>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-gray-600">Crop</label>
+              <label className="block text-xs font-medium text-gray-600">{t('aiAssistant.crop')}</label>
               <select value={crop} onChange={(e) => setCrop(e.target.value)} className="input-field mt-1 text-sm">
                 {['Maize', 'Rice', 'Wheat', 'Tomato', 'Onion', 'Cotton'].map((c) => (
                   <option key={c} value={c}>{t(`crops.${c}`, c)}</option>
@@ -264,7 +225,7 @@ export default function AiAssistantPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-600">Quantity (qtl)</label>
+              <label className="block text-xs font-medium text-gray-600">{t('aiAssistant.quantityQtl')}</label>
               <input
                 type="number"
                 min="1"
@@ -274,7 +235,7 @@ export default function AiAssistantPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-600">Your State</label>
+              <label className="block text-xs font-medium text-gray-600">{t('aiAssistant.yourState')}</label>
               <input
                 value={farmerState}
                 onChange={(e) => setFarmerState(e.target.value)}
@@ -284,7 +245,7 @@ export default function AiAssistantPage() {
           </div>
 
           <button onClick={runNetReturnCalc} disabled={calcLoading} className="btn-secondary w-full text-sm">
-            {calcLoading ? 'Calculating…' : 'Calculate Net Returns & Match Buyers'}
+            {calcLoading ? t('aiAssistant.calculating') : t('aiAssistant.calculateBtn')}
           </button>
 
           {recommendations && (
@@ -308,7 +269,7 @@ export default function AiAssistantPage() {
 
               <div>
                 <h3 className="text-xs font-semibold uppercase text-gray-500">
-                  Matching Registered Buyers ({recommendations.matchingBuyers.length})
+                  {t('aiAssistant.matchingBuyers')} ({recommendations.matchingBuyers.length})
                 </h3>
                 {recommendations.matchingBuyers.length === 0 ? (
                   <p className="mt-1 text-xs text-gray-400">No additional matching buyer profiles found for {crop}.</p>
@@ -329,7 +290,7 @@ export default function AiAssistantPage() {
                 )}
               </div>
 
-              <p className="text-[11px] text-gray-400">{recommendations.disclaimer}</p>
+              <p className="text-[11px] text-gray-400">{t('aiAssistant.netReturnNote')}</p>
             </div>
           )}
         </div>

@@ -9,12 +9,24 @@ import User from '../users/user.model.js';
 import { MSP_REFERENCE, ensureSeedMarketPrices } from '../market-data/marketData.service.js';
 import { translateTextService } from '../languages/bhashini.service.js';
 import { calculateNetReturnRecommendations } from './netReturn.service.js';
+import {
+  AI_REPLY_TEMPLATES_22,
+  CROP_NAMES_22,
+  renderGroundedReplyInLanguage,
+} from './ai.templates.js';
 
-/** Extract crop keyword from user message */
+/** Extract crop keyword from user message across English and all 22 Indian languages */
 const detectCropFromMessage = (text) => {
   const crops = ['Maize', 'Rice', 'Wheat', 'Tomato', 'Onion', 'Cotton', 'Sugarcane', 'Potato', 'Pulses'];
   const lower = text.toLowerCase();
-  return crops.find((c) => lower.includes(c.toLowerCase())) || null;
+  const enMatch = crops.find((c) => lower.includes(c.toLowerCase()));
+  if (enMatch) return enMatch;
+  for (const langMap of Object.values(CROP_NAMES_22)) {
+    for (const [enCrop, localCrop] of Object.entries(langMap)) {
+      if (localCrop && text.includes(localCrop)) return enCrop;
+    }
+  }
+  return null;
 };
 
 /** POST /api/ai/recommend-buyers */
@@ -212,7 +224,50 @@ ${JSON.stringify(contextSummary, null, 2)}`;
     );
 
     const rawReply = lines.join('\n');
-    const { reply, translationMode } = await localizeReply(rawReply, resolvedLang);
+    const templateKey = resolvedLang === 'raj' ? 'hi' : resolvedLang;
+    let reply = rawReply;
+    let translationMode = 'none';
+
+    if (resolvedLang !== 'en') {
+      if (AI_REPLY_TEMPLATES_22[templateKey]) {
+        reply = renderGroundedReplyInLanguage({
+          lang: resolvedLang,
+          userName: req.user.name,
+          detectedCrop,
+          msp: mspInfo
+            ? {
+                mspPrice: mspInfo.mspPrice,
+                unit: 'quintal',
+                season: mspInfo.season,
+                procurementAgency: mspInfo.agency,
+              }
+            : null,
+          topMandi: mandiPrices[0]
+            ? {
+                dataSourceLabel: mandiPrices[0].source,
+                mandiName: mandiPrices[0].market,
+                state: mandiPrices[0].state,
+                modalPrice: mandiPrices[0].modalPrice,
+                minPrice: mandiPrices[0].minPrice,
+                maxPrice: mandiPrices[0].maxPrice,
+              }
+            : null,
+          netRecs: {
+            buyerRecommendations: (netReturnData.matchingBuyers || []).map((b) => ({
+              buyerName: b.buyerName,
+              city: b.buyerLocation,
+              state: '',
+            })),
+          },
+          userListingsCount: userListings.length,
+        });
+        translationMode = 'grounded-multilingual-template';
+      } else {
+        const localized = await localizeReply(rawReply, resolvedLang);
+        reply = localized.reply;
+        translationMode = localized.translationMode;
+      }
+    }
 
     res.json({
       success: true,

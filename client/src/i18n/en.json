@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "Namaste {{name}}! Ask me about crop prices, MSP, live buyer bids, or net returns after transport costs.",
+    "placeholder": "Ask about crop prices, buyers, or net earnings…",
+    "listen": "Listen",
+    "quickPrompt1": "I have 100 quintals of maize. Where can I sell it?",
+    "quickPrompt2": "Explain the difference between MSP and Mandi modal price.",
+    "quickPrompt3": "How do I start a live auction and accept a bid?",
+    "crop": "Crop",
+    "quantityQtl": "Quantity (qtl)",
+    "yourState": "Your State",
+    "calculating": "Calculating…",
+    "matchingBuyers": "Matching Registered Buyers",
+    "netReturnNote": "Net-return figures use deterministic arithmetic. Transport and handling charges are estimates unless finalized with a transporter.",
+    "engine": "Engine"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

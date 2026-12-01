@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "नमस्ते {{name}}! सस्यमूल्यं, MSP, प्रत्यक्षक्रयमूल्यं, परिवहनव्ययानन्तरं च शुद्धलाभं विषये पृच्छत।",
+    "placeholder": "सस्यमूल्यं, क्रेतारः, शुद्धलाभं वा पृच्छत…",
+    "listen": "शृणुत",
+    "quickPrompt1": "मम समीपे १०० क्विण्टल् मक्का अस्ति। कुत्र विक्रेतुं शक्नोमि?",
+    "quickPrompt2": "MSP तथा आपणमध्यमूल्ययोः भेदं स्पष्टयत।",
+    "quickPrompt3": "प्रत्यक्षनीलामीं कथम् आरभेत मूल्यं च कथं स्वीकुर्यात्?",
+    "crop": "सस्यम्",
+    "quantityQtl": "परिमाणम् (क्विण्टल्)",
+    "yourState": "भवतः राज्यम्",
+    "calculating": "गण्यते…",
+    "matchingBuyers": "सम्बद्धाः पञ्जीकृतक्रेतारः",
+    "netReturnNote": "शुद्धलाभसङ्ख्याः निश्चितगणितेन निर्मिताः। परिवहनव्ययाः अनुमानिताः सन्ति।",
+    "engine": "यन्त्रम्"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

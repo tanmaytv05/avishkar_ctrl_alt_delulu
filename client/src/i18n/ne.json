@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "नमस्ते {{name}}! बाली मूल्य, MSP, लाइभ क्रेता बोली वा ढुवानी खर्चपछिको शुद्ध आम्दानी बारे सोध्नुहोस्।",
+    "placeholder": "बाली मूल्य, क्रेता वा शुद्ध आम्दानी बारे सोध्नुहोस्…",
+    "listen": "सुन्नुहोस्",
+    "quickPrompt1": "मसँग १०० क्विन्टल मकै छ। म कहाँ बेच्न सक्छु?",
+    "quickPrompt2": "MSP र मण्डी मोडल मूल्यबीचको भिन्नता बुझाउनुहोस्।",
+    "quickPrompt3": "लाइभ लिलामी कसरी सुरु गर्ने र बोली स्वीकार गर्ने?",
+    "crop": "बाली",
+    "quantityQtl": "परिमाण (क्विन्टल)",
+    "yourState": "तपाईंको राज्य",
+    "calculating": "गणना हुँदैछ…",
+    "matchingBuyers": "मिल्ने दर्ता भएका क्रेताहरू",
+    "netReturnNote": "शुद्ध आम्दानी अंकहरू सटीक गणितमा आधारित छन्। ढुवानी शुल्क अनुमानित हुन्।",
+    "engine": "इन्जिन"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

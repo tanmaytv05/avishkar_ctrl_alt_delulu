@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "ନମସ୍କାର {{name}}! ଫସଲ ଦର, MSP, ଲାଇଭ୍ କ୍ରେତା ବିଡ୍ କିମ୍ବା ପରିବହନ ଖର୍ଚ୍ଚ ପରେ ନିଟ୍ ଆୟ ବିଷୟରେ ପଚାରନ୍ତୁ।",
+    "placeholder": "ଫସଲ ଦର, କ୍ରେତା କିମ୍ବା ନିଟ୍ ଆୟ ବିଷୟରେ ପଚାରନ୍ତୁ…",
+    "listen": "ଶୁଣନ୍ତୁ",
+    "quickPrompt1": "ମୋ ପାଖରେ ୧୦୦ କ୍ୱିଣ୍ଟାଲ୍ ମକା ଅଛି। କେଉଁଠି ବିକ୍ରି କରିପାରିବି?",
+    "quickPrompt2": "MSP ଏବଂ ମଣ୍ଡି ମଡେଲ୍ ଦର ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ବୁଝାନ୍ତୁ।",
+    "quickPrompt3": "ଲାଇଭ୍ ନିଲାମ କିପରି ଆରମ୍ଭ କରିବି ଏବଂ ବିଡ୍ ଗ୍ରହଣ କରିବି?",
+    "crop": "ଫସଲ",
+    "quantityQtl": "ପରିମାଣ (କ୍ୱିଣ୍ଟାଲ୍)",
+    "yourState": "ଆପଣଙ୍କ ରାଜ୍ୟ",
+    "calculating": "ହିସାବ ହେଉଛି…",
+    "matchingBuyers": "ଉପଯୁକ୍ତ ପଞ୍ଜୀକୃତ କ୍ରେତା",
+    "netReturnNote": "ନିଟ୍ ଆୟ ସଂଖ୍ୟା ସଠିକ୍ ଗଣିତ ବ୍ୟବହାର କରେ। ପରିବହନ ଖର୍ଚ୍ଚ ଆନୁମାନିକ ଅଟେ।",
+    "engine": "ଇଞ୍ଜିନ୍"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

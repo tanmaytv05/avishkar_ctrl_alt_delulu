@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "سلام {{name}}! فصل کی قیمتوں، MSP، لائیو خریدار بولیوں یا ٹرانسپورٹ لاگت کے بعد خالص آمدنی کے بارے میں پوچھیں۔",
+    "placeholder": "فصل کی قیمتوں، خریداروں یا خالص آمدنی کے بارے میں پوچھیں…",
+    "listen": "سنیں",
+    "quickPrompt1": "میرے پاس 100 کوئنٹل مکئی ہے۔ میں اسے کہاں بیچ سکتا ہوں؟",
+    "quickPrompt2": "MSP اور منڈی ماڈل قیمت کے درمیان فرق واضح کریں۔",
+    "quickPrompt3": "لائیو نیلامی کیسے شروع کریں اور بولی کیسے قبول کریں؟",
+    "crop": "فصل",
+    "quantityQtl": "مقدار (کوئنٹل)",
+    "yourState": "آپ کی ریاست",
+    "calculating": "حساب ہو رہا ہے…",
+    "matchingBuyers": "متعلقہ رجسٹرڈ خریدار",
+    "netReturnNote": "خالص آمدنی کے اعداد و شمار درست حساب پر مبنی ہیں۔ ٹرانسپورٹ چارجز تخمینی ہیں۔",
+    "engine": "انجن"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

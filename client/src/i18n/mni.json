@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "খুরুমজরি {{name}}! মহৈ-মরোংগী মমল, MSP, লাইভ বায়র বিদ নত্ত্রগা ত্রান্সপোর্ত খরচগী মতুংদা ফংগদবা শেন্দোংগী মতাংদা হংবিয়ু।",
+    "placeholder": "মহৈ-মরোংগী মমল, বায়র নত্ত্রগা শেন্দোংগী মতাংদা হংবিয়ু…",
+    "listen": "তাবিয়ু",
+    "quickPrompt1": "ঐঙোন্দা চুজাক কুইন্তাল ১০০ লৈ। কদায়দা য়োনবা য়াগনি?",
+    "quickPrompt2": "MSP অমসুং মন্দি মোদেল মমলগী মরক্তা লৈবা খেন্নবা তাকপিয়ু।",
+    "quickPrompt3": "লাইভ ওক্সন করম্না হৌগনি অমসুং বিদ করম্না লৌগনি?",
+    "crop": "মহৈ-মরোং",
+    "quantityQtl": "চাং (কুইন্তাল)",
+    "yourState": "নহাক্কী স্তেত",
+    "calculating": "হিসাব তৌরি…",
+    "matchingBuyers": "রজিস্তর তৌরবা বায়রশিং",
+    "netReturnNote": "নেত-রিতর্ন মশিংশিং অসি চপ চাবা হিসাব শিজিন্নৈ। ত্রান্সপোর্ত খরচদি চাউরাকপনি।",
+    "engine": "ইঞ্জিন"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

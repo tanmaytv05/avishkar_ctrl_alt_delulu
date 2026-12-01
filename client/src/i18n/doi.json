@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "नमस्ते {{name}}! फसल दे भाऽ, MSP, लाइव खरीदार बोलियां जां ढुलाई खर्चे दे बाद शुद्ध आमदन बारे पुच्छो।",
+    "placeholder": "फसल दे भाऽ, खरीदारें जां शुद्ध आमदन बारे पुच्छो…",
+    "listen": "सुनो",
+    "quickPrompt1": "मेरे कोल 100 क्विंटल मक्की ऐ। मैं इत्थूं कुत्थूं बेच सकदा आं?",
+    "quickPrompt2": "MSP ते मंडी मॉडल भाऽ विच अंतर समझाओ।",
+    "quickPrompt3": "लाइव नीलामी किवें शुरू करिए ते बोली किवें स्वीकार करिए?",
+    "crop": "फसल",
+    "quantityQtl": "मात्रा (क्विंटल)",
+    "yourState": "तुंदा राज्य",
+    "calculating": "हिसाब लगदा ऐ…",
+    "matchingBuyers": "मेल खांदे पंजीकृत खरीदार",
+    "netReturnNote": "शुद्ध आमदन दे आंकड़े पक्के गणित पर आधारित न। ढुलाई खर्चे अंदाजन न।",
+    "engine": "इंजन"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

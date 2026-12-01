@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "ᱡᱚᱦᱟᱨ {{name}}! ᱪᱟᱥ ᱫᱟᱢ, MSP, ᱞᱟᱭᱤᱵᱷ ᱠᱤᱨᱤᱧᱤᱡ ᱵᱤᱰ ᱥᱮ ᱥᱟᱜᱟᱲ ᱠᱷᱚᱨᱚᱪ ᱛᱟᱭᱚᱢ ᱱᱤᱴ ᱟᱢᱫᱟᱱᱤ ᱵᱟᱵᱚᱛ ᱠᱩᱞᱤ ᱢᱮ।",
+    "placeholder": "ᱪᱟᱥ ᱫᱟᱢ, ᱠᱤᱨᱤᱧᱤᱡ ᱥᱮ ᱱᱤᱴ ᱟᱢᱫᱟᱱᱤ ᱵᱟᱵᱚᱛ ᱠᱩᱞᱤ ᱢᱮ…",
+    "listen": "ᱟᱸᱡᱚᱢ ᱢᱮ",
+    "quickPrompt1": "ᱤᱧ ᱴᱷᱮᱱ 100 ᱠᱩᱭᱤᱱᱴᱟᱞ ᱡᱚᱸᱰᱨᱟ ᱢᱮᱱᱟᱜᱼᱟ। ᱚᱠᱟᱨᱮᱧ ᱟᱹᱠᱷᱨᱤᱧ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ?",
+    "quickPrompt2": "MSP ᱟᱨ ᱢᱟᱱᱰᱤ ᱢᱳᱰᱮᱞ ᱫᱟᱢ ᱛᱟᱞᱟ ᱨᱮᱱᱟᱜ ᱯᱷᱟᱨᱟᱠ ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ।",
+    "quickPrompt3": "ᱞᱟᱭᱤᱵᱷ ᱱᱤᱞᱟᱢ ᱪᱮᱫ ᱞᱮᱠᱟᱛᱮ ᱮᱛᱚᱦᱚᱵ ᱟᱨ ᱵᱤᱰ ᱦᱟᱛᱟᱣ ᱦᱩᱭᱩᱜᱼᱟ?",
+    "crop": "ᱪᱟᱥ",
+    "quantityQtl": "ᱢᱟᱛᱨᱟ (ᱠᱩᱭᱤᱱᱴᱟᱞ)",
+    "yourState": "ᱟᱢᱟᱜ ᱯᱚᱱᱚᱛ",
+    "calculating": "ᱦᱤᱥᱟᱹᱵᱽ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…",
+    "matchingBuyers": "ᱨᱮᱡᱤᱥᱴᱟᱨ ᱠᱤᱨᱤᱧᱤᱡ ᱠᱚ",
+    "netReturnNote": "ᱱᱤᱴ ᱟᱢᱫᱟᱱᱤ ᱮᱞ ᱫᱚ ᱴᱷᱤᱠ ᱦᱤᱥᱟᱹᱵᱽ ᱛᱮ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱱᱟ। ᱥᱟᱜᱟᱲ ᱠᱷᱚᱨᱚᱪ ᱫᱚ ᱟᱱᱩᱢᱟᱱ ᱜᱮᱭᱟ।",
+    "engine": "ᱤᱧᱡᱤᱱ"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "खुलुमबाय {{name}}! फसलनि बेसेन, MSP, लाइभ बायग्रा बिड एबा रोगायनाय खस्थनि उनाव निट आयनि सोमोन्दै सों।",
+    "placeholder": "फसलनि बेसेन, बायग्रा एबा निट आयनि सोमोन्दै सों…",
+    "listen": "खोनासं",
+    "quickPrompt1": "आंनाव 100 कुइन्टल मका दं। आं बबेयाव फाननो हायो?",
+    "quickPrompt2": "MSP आरो मन्दि मडेल बेसेननि गेजेराव फारागखौ बुजाय।",
+    "quickPrompt3": "लाइभ निलाम माबोरै जागायनो आरो बिड गनायनो?",
+    "crop": "फसल",
+    "quantityQtl": "बिबां (कुइन्टल)",
+    "yourState": "नोंथांनि राइजो",
+    "calculating": "सानखांबाय दं…",
+    "matchingBuyers": "गोरोबनाय मुं थिसनजानाय बायग्रा",
+    "netReturnNote": "निट आयनि हिसाबआ थार सानखांथि बाहायो। रोगायनाय खस्थआ अंदाजि लसो।",
+    "engine": "इन्जिन"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

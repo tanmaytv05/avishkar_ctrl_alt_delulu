@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "سلام {{name}}! فصل جي قيمت، MSP، لائيو خريدار بولي يا ٽرانسپورٽ خرچ کان پوءِ خالص آمدني بابت پڇو.",
+    "placeholder": "فصل جي قيمت، خريدار يا خالص آمدني بابت پڇو…",
+    "listen": "ٻڌو",
+    "quickPrompt1": "مون وٽ 100 ڪوئنٽل مڪئي آھي. مان ڪٿي وڪڻي سگھان ٿو؟",
+    "quickPrompt2": "MSP ۽ منڊي ماڊل قيمت جي وچ ۾ فرق سمجھائو.",
+    "quickPrompt3": "لائيو نيلامي ڪيئن شروع ڪجي ۽ بولي ڪيئن قبول ڪجي؟",
+    "crop": "فصل",
+    "quantityQtl": "مقدار (ڪوئنٽل)",
+    "yourState": "توھان جي رياست",
+    "calculating": "ڳڻپ ٿي رھي آھي…",
+    "matchingBuyers": "رجسٽرڊ خريدار",
+    "netReturnNote": "خالص آمدني جا انگ اکر پڪي حساب تي ٻڌل آھن. ٽرانسپورٽ خرچ اندازي مطابق آھن.",
+    "engine": "انجن"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

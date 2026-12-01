@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "प्रणाम {{name}}! फसलक दाम, MSP, लाइव खरीदार बोली आ परिवहन खर्चक बाद शुद्ध आयक बारे मे पूछू।",
+    "placeholder": "फसलक दाम, खरीदार वा शुद्ध आयक बारे मे पूछू…",
+    "listen": "सुनू",
+    "quickPrompt1": "हमरा लग 100 क्विंटल मकई अछि। कतय बेचि सकैत छी?",
+    "quickPrompt2": "MSP आ मंडी मॉडल दामक बीच अंतर बुझाउ।",
+    "quickPrompt3": "लाइव नीलामी कोना शुरू करू आ बोली कोना स्वीकार करू?",
+    "crop": "फसल",
+    "quantityQtl": "मात्रा (क्विंटल)",
+    "yourState": "अहाँक राज्य",
+    "calculating": "गणना भ रहल अछि…",
+    "matchingBuyers": "पंजीकृत खरीदार",
+    "netReturnNote": "शुद्ध आयक आंकड़ा सटीक गणित पर आधारित अछि। परिवहन खर्च अनुमानित अछि।",
+    "engine": "इंजन"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",

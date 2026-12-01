@@ -151,7 +151,20 @@
     "chatTitle": "AgriConnect AI Chat",
     "netReturnTitle": "Net-Return & Buyer Matching Engine",
     "calculateBtn": "Calculate Net Returns & Match Buyers",
-    "send": "Send"
+    "send": "Send",
+    "welcome": "नमस्कार {{name}}! पिकांचे दर, MSP, थेट खरेदीदार बोली वा येरादारी खर्चा उपरांत निव्वळ उत्पन्नाविशीं विचारात.",
+    "placeholder": "पिकांचे दर, खरेदीदार वा निव्वळ उत्पन्नाविशीं विचारात…",
+    "listen": "आयकात",
+    "quickPrompt1": "म्हजेकडेन १०० क्विंटल मको आसा. हांव खंय विकूं शकता?",
+    "quickPrompt2": "MSP आनी मंडी सरासरी दरांतलो फरक सांगात.",
+    "quickPrompt3": "थेट लिलाव कसो सुरू करचो आनी बोली कशी मानून घेवची?",
+    "crop": "पीक",
+    "quantityQtl": "प्रमाण (क्विंटल)",
+    "yourState": "तुमचें राज्य",
+    "calculating": "गणना चालू आसा…",
+    "matchingBuyers": "जुळपी नोंदणीकृत खरेदीदार",
+    "netReturnNote": "निव्वळ उत्पन्नाचे आंकडे नेमक्या गणिताचेर आदारल्यात. येरादारी खर्च अंदाजीत आसात.",
+    "engine": "इंजिन"
   },
   "messages": {
     "title": "Real-Time Multilingual & Voice Chat",
