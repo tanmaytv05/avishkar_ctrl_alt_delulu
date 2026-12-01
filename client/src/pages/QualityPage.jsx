@@ -2,8 +2,9 @@
  * Quality Verification & Digital Lot Tracking page.
  */
 import { useEffect, useState } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiCheckCircle, FiSearch, FiShield, FiRefreshCw } from 'react-icons/fi';
+import { FiCheckCircle, FiSearch, FiShield, FiRefreshCw, FiExternalLink } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -11,9 +12,11 @@ import { useAuth } from '../context/AuthContext';
 export default function QualityPage() {
   const { user } = useAuth();
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [reports, setReports] = useState([]);
   const [myListings, setMyListings] = useState([]);
-  const [lookupCode, setLookupCode] = useState('');
+  const [lookupCode, setLookupCode] = useState(searchParams.get('lot') || '');
   const [lookupResult, setLookupResult] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -34,15 +37,43 @@ export default function QualityPage() {
     }
   };
 
+  const openLotReport = async (code) => {
+    const clean = (code || '').trim();
+    if (!clean) return;
+    setLookupCode(clean);
+    setSearchParams({ lot: clean });
+    try {
+      const res = await api.get(`/quality/lots/${clean}`);
+      setLookupResult(res.data.data.report);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setLookupResult(null);
+      toast.error('Lot code not found');
+    }
+  };
+
   useEffect(() => {
     loadData();
   }, [user?.role]);
 
+  useEffect(() => {
+    const lotParam = searchParams.get('lot');
+    if (lotParam) {
+      setLookupCode(lotParam);
+      api
+        .get(`/quality/lots/${lotParam}`)
+        .then((res) => setLookupResult(res.data.data.report))
+        .catch(() => setLookupResult(null));
+    }
+  }, [searchParams]);
+
   const handleGenerateLot = async (listingId) => {
     try {
       const res = await api.post('/quality/lots', { listingId });
-      toast.success(`Lot ID ${res.data.data.report.lotCode} ready!`);
+      const lotCode = res.data.data.report.lotCode;
+      toast.success(`Lot ID ${lotCode} ready!`);
       await loadData();
+      await openLotReport(lotCode);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to generate lot');
     }
@@ -50,14 +81,7 @@ export default function QualityPage() {
 
   const handleLookup = async (e) => {
     e.preventDefault();
-    if (!lookupCode.trim()) return;
-    try {
-      const res = await api.get(`/quality/lots/${lookupCode.trim()}`);
-      setLookupResult(res.data.data.report);
-    } catch {
-      setLookupResult(null);
-      toast.error('Lot code not found');
-    }
+    await openLotReport(lookupCode);
   };
 
   const handleVerifyLot = async (lotCode) => {
@@ -132,7 +156,16 @@ export default function QualityPage() {
       {/* Farmer: Generate Lot for Existing Listings */}
       {myListings.length > 0 && (
         <div className="card space-y-3">
-          <h2 className="text-base font-bold text-gray-900">Generate Lot ID for Your Listings</h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-gray-900">Generate Lot ID for Your Listings</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard/listings')}
+              className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 hover:underline"
+            >
+              View Listings <FiExternalLink size={12} />
+            </button>
+          </div>
           <div className="flex flex-wrap gap-2">
             {myListings.map((l) => (
               <button
@@ -157,9 +190,15 @@ export default function QualityPage() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
             {reports.map((r) => (
-              <div key={r._id} className="rounded-xl border border-gray-200 p-4 space-y-2 text-sm">
+              <div
+                key={r._id}
+                onClick={() => openLotReport(r.lotCode)}
+                className="cursor-pointer rounded-xl border border-gray-200 p-4 space-y-2 text-sm transition hover:border-primary-300 hover:shadow-sm"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-primary-700">{r.lotCode}</span>
+                  <span className="font-mono font-bold text-primary-700 underline-offset-2 hover:underline">
+                    {r.lotCode}
+                  </span>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                       r.verificationStatus === 'VERIFIED'
@@ -180,7 +219,14 @@ export default function QualityPage() {
                 </div>
                 <p className="text-[11px] text-gray-400 font-mono">QR Path: {r.qrVerificationPath}</p>
 
-                <div className="flex gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    onClick={() => openLotReport(r.lotCode)}
+                    className="btn-secondary inline-flex items-center gap-1 text-xs py-1.5 px-3"
+                  >
+                    <FiSearch size={12} /> View Report
+                  </button>
                   {['verifier', 'admin'].includes(user?.role) && r.verificationStatus !== 'VERIFIED' && (
                     <button onClick={() => handleVerifyLot(r.lotCode)} className="btn-primary text-xs py-1.5 px-3">
                       Submit Verification
