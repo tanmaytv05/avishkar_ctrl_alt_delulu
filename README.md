@@ -6,6 +6,20 @@ An AI-powered agricultural trading and bidding platform that connects Indian far
 
 ---
 
+## Problem Statement
+
+Indian farmers frequently lose income due to fragmented local mandis, middleman price opacity, lack of real-time comparison between **Government MSP** and mandi rates, hidden transport costs that shrink net profit, and **language barriers** across India's 22 scheduled languages.
+
+## Solution — AgriConnect AI
+
+AgriConnect AI provides an end-to-end digital trading ecosystem for **Farmers, Buyers, Companies, FPOs, Quality Verifiers, Transporters, and Admins**:
+- **Competitive Live Bidding:** Stock-market-style real-time auctions over Socket.IO with atomic MongoDB concurrency control (`findOneAndUpdate` + `idempotencyKey`).
+- **All 22 Scheduled Indian Languages + English:** Full UI, Easy Voice Mode, auto-translated Buyer–Farmer chat, and 22-language AI Assistant replies.
+- **Grounded AI & Net-Return Engine:** Compares Government MSP, AGMARKNET reference mandi prices, and buyer offers **net of estimated transport costs**.
+- **Trust & Financial Suite:** Digital Lot IDs (`LOT-...`) with independent quality verification, 6-stage shipment milestone tracking, automated invoices, Razorpay Sandbox buyer wallet, farmer rewards, and equipment discounts.
+
+---
+
 ## Tech Stack
 
 | Layer | Technologies |
