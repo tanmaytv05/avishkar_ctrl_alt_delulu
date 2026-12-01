@@ -79,9 +79,6 @@ export default function VerifyOtpPage() {
         {otpPreview && (
           <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-center text-sm text-amber-800">
             Verification OTP: <strong className="font-mono text-base tracking-widest">{otpPreview}</strong>
-            <p className="mt-0.5 text-[11px] text-amber-700">
-              Expires in 5 minutes (add an SMS key in Render env vars for real SMS delivery).
-            </p>
           </div>
         )}
 
