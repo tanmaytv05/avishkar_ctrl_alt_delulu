@@ -14,7 +14,7 @@ An AI-powered agricultural trading and bidding platform that connects Indian far
 | Backend | Node.js, Express 4, Mongoose 8, Socket.IO 4, JWT, bcrypt, express-validator |
 | Database | MongoDB |
 | AI / ML | Google Gemini API (`gemini-2.0-flash`) with grounded 22-language template fallback |
-| Translation & Voice | `i18next` (all 22 scheduled Indian languages + English), Sarvam AI (`sarvam-translate:v1`, `bulbul:v3`) + Web Speech API |
+| Translation & Voice | `i18next` (all 22 scheduled Indian languages + English), Sarvam AI (`SARVAM_API_KEY` with `sarvam-translate:v1` & `bulbul:v3`) + Web Speech API |
 | Payments | Razorpay Sandbox / Test Wallet (`wallet.routes.js`) |
 | Auth & OTP | JWT, bcrypt, SHA-256 random 6-digit OTP (Fast2SMS / Twilio / 2Factor / MSG91 ready) |
 
@@ -129,7 +129,7 @@ Open **http://localhost:5173** in your browser.
 
 - **AGMARKNET (Directorate of Marketing & Inspection, Govt. of India):** Reference mandi min/max/modal price structure (`server/src/modules/market-data/marketData.service.js`). Sample demonstration records are explicitly marked `isSampleData: true`.
 - **data.gov.in & e-NAM:** Agricultural market dataset references and MSP procurement agency metadata.
-- **Sarvam AI (`sarvam-translate:v1` & `bulbul:v3`):** Indian-language machine translation and text-to-speech across the 22 constitutionally scheduled languages.
+- **Sarvam AI (`SARVAM_API_KEY` — `sarvam-translate:v1` & `bulbul:v3`):** Configured via `SARVAM_API_KEY` in `server/.env` to power Indian-language machine translation and text-to-speech across all 22 constitutionally scheduled languages (with native 22-language UI & template fallbacks).
 - **Google Gemini API (`gemini-2.0-flash`):** Optional conversational AI engine (with deterministic grounded fallback).
 - **Razorpay Sandbox:** Payment gateway integration boundary for buyer prepaid wallet demonstration.
 
