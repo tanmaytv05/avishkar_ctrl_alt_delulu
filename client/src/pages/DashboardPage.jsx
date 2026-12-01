@@ -1,16 +1,21 @@
 /**
- * Dashboard page – role-aware home after login (fully localized).
+ * Dashboard page – role-aware home after login (clickable cards + live stats + localized).
  */
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
 import {
   FiPackage, FiDollarSign, FiAward, FiUsers,
   FiTrendingUp, FiShoppingCart, FiUserCheck, FiAlertCircle,
 } from 'react-icons/fi';
 
-const StatCard = ({ icon: Icon, label, value, color }) => (
-  <div className="card flex items-center gap-4">
+const StatCard = ({ icon: Icon, label, value, color, to }) => (
+  <Link
+    to={to}
+    className="card flex items-center gap-4 hover:shadow-md hover:border-primary-300 transition-all cursor-pointer"
+  >
     <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${color}`}>
       <Icon size={22} className="text-white" />
     </div>
@@ -18,32 +23,87 @@ const StatCard = ({ icon: Icon, label, value, color }) => (
       <p className="text-sm text-gray-500">{label}</p>
       <p className="text-xl font-bold text-gray-900">{value}</p>
     </div>
-  </div>
+  </Link>
 );
 
 export default function DashboardPage() {
   const { user } = useAuth();
   const { t } = useTranslation();
 
+  const [live, setLive] = useState({
+    listingsCount: 0,
+    activeAuctions: 0,
+    earnings: 0,
+    rewardPoints: 0,
+    walletBalance: 0,
+    transactionsCount: 0,
+    totalUsers: 0,
+    totalBids: 0,
+  });
+
+  useEffect(() => {
+    const loadStats = async () => {
+      try {
+        if (user?.role === 'farmer') {
+          const [lRes, aRes, tRes, rRes] = await Promise.allSettled([
+            api.get('/listings/my'),
+            api.get('/auctions', { params: { status: 'ACTIVE' } }),
+            api.get('/transactions/my'),
+            api.get('/rewards'),
+          ]);
+          const listingsCount = lRes.status === 'fulfilled' ? lRes.value.data.data.listings.length : 0;
+          const activeAuctions = aRes.status === 'fulfilled' ? aRes.value.data.data.auctions.length : 0;
+          const txns = tRes.status === 'fulfilled' ? tRes.value.data.data.transactions : [];
+          const earnings = txns.reduce((sum, x) => sum + (x.totalAmount || 0), 0);
+          const rewardPoints = rRes.status === 'fulfilled' ? rRes.value.data.data.account?.totalPoints || 0 : 0;
+          setLive((p) => ({ ...p, listingsCount, activeAuctions, earnings, rewardPoints }));
+        } else if (user?.role === 'buyer') {
+          const [aRes, tRes, wRes] = await Promise.allSettled([
+            api.get('/auctions', { params: { status: 'ACTIVE' } }),
+            api.get('/transactions/my'),
+            api.get('/wallet'),
+          ]);
+          const activeAuctions = aRes.status === 'fulfilled' ? aRes.value.data.data.auctions.length : 0;
+          const transactionsCount = tRes.status === 'fulfilled' ? tRes.value.data.data.transactions.length : 0;
+          const walletBalance = wRes.status === 'fulfilled' ? wRes.value.data.data.wallet?.balance || 0 : 0;
+          setLive((p) => ({ ...p, activeAuctions, transactionsCount, walletBalance }));
+        } else if (user?.role === 'admin') {
+          const res = await api.get('/admin/dashboard');
+          const m = res.data.data.metrics;
+          setLive((p) => ({
+            ...p,
+            totalUsers: m.totalUsers,
+            listingsCount: m.activeListings,
+            transactionsCount: m.completedTransactions,
+            totalBids: m.totalBids,
+          }));
+        }
+      } catch {
+        // Non-blocking fallback to 0s
+      }
+    };
+    loadStats();
+  }, [user?.role]);
+
   const farmerStats = [
-    { icon: FiPackage, label: t('dashboard.myListings'), value: '0', color: 'bg-primary-500' },
-    { icon: FiTrendingUp, label: t('dashboard.activeAuctions'), value: '0', color: 'bg-blue-500' },
-    { icon: FiDollarSign, label: t('dashboard.estimatedEarnings'), value: '₹0', color: 'bg-green-500' },
-    { icon: FiAward, label: t('dashboard.rewardPoints'), value: '0', color: 'bg-accent-500' },
+    { icon: FiPackage, label: t('dashboard.myListings'), value: String(live.listingsCount), color: 'bg-primary-500', to: '/dashboard/my-listings' },
+    { icon: FiTrendingUp, label: t('dashboard.activeAuctions'), value: String(live.activeAuctions), color: 'bg-blue-500', to: '/dashboard/auctions' },
+    { icon: FiDollarSign, label: t('dashboard.estimatedEarnings'), value: `₹${live.earnings.toLocaleString('en-IN')}`, color: 'bg-green-500', to: '/dashboard/transactions' },
+    { icon: FiAward, label: t('dashboard.rewardPoints'), value: String(live.rewardPoints), color: 'bg-accent-500', to: '/dashboard/rewards' },
   ];
 
   const buyerStats = [
-    { icon: FiShoppingCart, label: t('dashboard.myBids'), value: '0', color: 'bg-primary-500' },
-    { icon: FiPackage, label: t('dashboard.wonAuctions'), value: '0', color: 'bg-blue-500' },
-    { icon: FiDollarSign, label: t('dashboard.walletBalance'), value: '₹0', color: 'bg-green-500' },
-    { icon: FiUsers, label: t('dashboard.activeAuctions'), value: '0', color: 'bg-accent-500' },
+    { icon: FiShoppingCart, label: t('dashboard.myBids'), value: String(live.activeAuctions), color: 'bg-primary-500', to: '/dashboard/auctions' },
+    { icon: FiPackage, label: t('dashboard.wonAuctions'), value: String(live.transactionsCount), color: 'bg-blue-500', to: '/dashboard/transactions' },
+    { icon: FiDollarSign, label: t('dashboard.walletBalance'), value: `₹${live.walletBalance.toLocaleString('en-IN')}`, color: 'bg-green-500', to: '/dashboard/wallet' },
+    { icon: FiUsers, label: t('dashboard.activeAuctions'), value: String(live.activeAuctions), color: 'bg-accent-500', to: '/dashboard/auctions' },
   ];
 
   const adminStats = [
-    { icon: FiUsers, label: t('dashboard.totalUsers'), value: '0', color: 'bg-primary-500' },
-    { icon: FiPackage, label: t('dashboard.activeListings'), value: '0', color: 'bg-blue-500' },
-    { icon: FiTrendingUp, label: t('dashboard.transactions'), value: '0', color: 'bg-green-500' },
-    { icon: FiDollarSign, label: t('dashboard.totalBids'), value: '0', color: 'bg-accent-500' },
+    { icon: FiUsers, label: t('dashboard.totalUsers'), value: String(live.totalUsers), color: 'bg-primary-500', to: '/dashboard/admin' },
+    { icon: FiPackage, label: t('dashboard.activeListings'), value: String(live.listingsCount), color: 'bg-blue-500', to: '/dashboard/admin' },
+    { icon: FiTrendingUp, label: t('dashboard.transactions'), value: String(live.transactionsCount), color: 'bg-green-500', to: '/dashboard/admin' },
+    { icon: FiDollarSign, label: t('dashboard.totalBids'), value: String(live.totalBids), color: 'bg-accent-500', to: '/dashboard/admin' },
   ];
 
   const stats =
@@ -65,7 +125,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      {/* Stats grid */}
+      {/* Stats grid – clickable cards */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <StatCard key={s.label} {...s} />
