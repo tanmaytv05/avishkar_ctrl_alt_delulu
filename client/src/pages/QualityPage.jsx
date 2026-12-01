@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiCheckCircle, FiSearch, FiShield, FiRefreshCw, FiExternalLink } from 'react-icons/fi';
+import { FiCheckCircle, FiSearch, FiShield, FiRefreshCw, FiExternalLink, FiCopy } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -217,7 +217,31 @@ export default function QualityPage() {
                   <div>Declared Moisture: <strong>{r.declaredMoisturePercent ?? 'N/A'}%</strong></div>
                   <div>Measured Moisture: <strong>{r.measuredMoisturePercent ?? 'Pending'}%</strong></div>
                 </div>
-                <p className="text-[11px] text-gray-400 font-mono">QR Path: {r.qrVerificationPath}</p>
+                <div
+                  className="flex items-center justify-between gap-2 text-[11px] font-mono text-gray-500"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => openLotReport(r.lotCode)}
+                    className="truncate text-left text-primary-700 hover:underline"
+                    title="Open digital lot verification report"
+                  >
+                    Verify Link: /dashboard/quality?lot={r.lotCode}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const url = `${window.location.origin}/dashboard/quality?lot=${r.lotCode}`;
+                      navigator.clipboard?.writeText(url);
+                      toast.success('Verification link copied!');
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-600 hover:bg-gray-50"
+                    title="Copy verification link"
+                  >
+                    <FiCopy size={10} /> Copy
+                  </button>
+                </div>
 
                 <div className="flex flex-wrap gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
                   <button
